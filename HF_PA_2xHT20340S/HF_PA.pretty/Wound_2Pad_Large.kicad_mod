@@ -3,7 +3,7 @@
 	(generator "hfpa_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "Pola lutownicze (6x6 mm) pod dławik nawijany (toroid) wysokoprądowy")
+	(descr "Pola lutownicze (6x6 mm) pod dławik nawijany (toroid) wysokoprądowy, montaż pionowy. Obrys: Micrometals T106-26 po powłoce OD 27,43 x wys. 11,73 mm max + drut 1,5 mm2 -> ok. 30,5 x 15 mm")
 	(tags "choke toroid pads")
 	(property "Reference" "REF**"
 		(at 0 -9.5 0)
@@ -53,8 +53,8 @@
 	)
 	(attr smd)
 	(fp_rect
-		(start -14 -8)
-		(end 14 8)
+		(start -15.5 -8)
+		(end 15.5 8)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -64,8 +64,8 @@
 		(uuid "2d02cf5f-3ea6-5723-b06d-a981176750d8")
 	)
 	(fp_rect
-		(start -14 -8)
-		(end 14 8)
+		(start -15.5 -8)
+		(end 15.5 8)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -75,8 +75,8 @@
 		(uuid "89f594b9-850a-5183-b1bf-2343685d74a3")
 	)
 	(fp_rect
-		(start -14.5 -8.5)
-		(end 14.5 8.5)
+		(start -16 -8.5)
+		(end 16 8.5)
 		(stroke
 			(width 0.05)
 			(type solid)

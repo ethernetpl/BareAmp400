@@ -9,7 +9,7 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
 - **Zasilanie:** +50 V DC na J4/J5 (zaciski M5, przewód ≥2,5 mm²), ok. 10 A DC na każdą gałąź dławika przy pełnej mocy; C48 100 µF/100 V przy wejściu.
   Osobno +12 V i PTT na J3. Bias: L7805 (z diodą w nóżce GND, ok. 5,6 V) → IRF9520N (przełącznik PTT) → trymery RV1/RV2 z R16/R17 (zakres do ok. 4,1 V).
   Iq całkowite ok. 1,2 A (ok. 0,6 A na tranzystor). Dopuszczalne: Vdd 50 V (max 55 V), VGS −5…+10 V.
-- **Główne układy i datasheety (muszą być w `review/datasheets/`):** HT20340S, L7805CV, IRF9520NPBF, 1N4148W.
+- **Główne układy i datasheety (muszą być w `review/datasheets/`):** HT20340S, L7805CV (ST), IRF9520NPBF, PWR220T-20, T106-26, 3296; brak 1N4148W i kart rdzeni T1–T4.
 - **Interfejsy:** J1 BNC 50 Ω wejście; J2 pigtail 50 Ω wyjście (kabel PTFE do gniazda N/UHF na panelu); J3 zacisk 3-pin (+12V, PTT zwierany do masy przy TX, GND).
 - **Chłodzenie:** Q1/Q2 (źródło = tył obudowy) na miedzianym rozpraszaczu z dobrą masą RF; R1–R3 (TO-220, 20 W) na radiatorze; L7805 izolowany od radiatora.
 - **Środowisko pracy / EMC / wymagania prawne:** DO UZUPEŁNIENIA.
@@ -41,7 +41,7 @@ się w generatorze, a nie ręcznie w pliku `.kicad_sch`.
   (Wariant „tab na płytce + przelotki” odrzucony: Rth(j-c) 0,5 °C/W, ok. 160–200 W strat na tranzystor,
   przez FR-4 z przelotkami ok. 1,5–2 K/W → +250–350 K.) Wymiary rozpraszacza: DO POTWIERDZENIA
   (na rysunku Dwgs.User: 78 × 71 mm, x 24–102, y 6–77 we współrzędnych płytki; grubość, materiał, gwinty M3).
-- **R1–R3:** w oknie nad tym samym rozpraszaczem (izolacja taba PWR220T-20: brak karty, DO POTWIERDZENIA).
+- **R1–R3:** w oknie nad tym samym rozpraszaczem. Tab PWR220T-20 izolowany (karta: 2 kV AC, Rthj 6,5 °C/W); przy R2 5,7 W ok. +37 K złącze–tab.
 - **U1 (L7805):** poza rozpraszaczem, bez radiatora masy (tab = pin GND podniesiony diodą D1).
 - **Złącza:** J1 BNC na lewej krawędzi; J2 (pigtail) po prawej, 14 mm od krawędzi (korytarz na szynę +50 V);
   J4/J5 (M5) i C48 w prawym górnym rogu; J3 przy dolnej krawędzi po lewej.

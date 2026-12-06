@@ -3,7 +3,7 @@
 	(generator "hfpa_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "TO-220-2 (rezystor mocy) w oknie PCB, tab na rozpraszaczu pod plytka; nozki przyciete i lutowane plasko na polach SMD. Geometria wg TO-220-2 KiCada; potwierdzic w karcie PWR220T-20")
+	(descr "TO-220-2 (Bourns PWR220T-20) w oknie PCB, tab izolowany na rozpraszaczu pod plytka; nozki (0,72 mm, raster 5,08) przyciete i lutowane plasko na polach SMD (os nozek ok. 0,65 mm nad F.Cu). Wymiary: karta PWR220T-20 s. 2")
 	(tags "TO-220 cutout heatsink smd leads")
 	(property "Reference" "REF**"
 		(at 0 3.8 0)
@@ -75,7 +75,7 @@
 		(uuid "86510041-4174-550b-812d-61c0d2d5a3e0")
 	)
 	(fp_rect
-		(start -2.51 -19.51)
+		(start -2.51 -18.39)
 		(end 7.59 -3.76)
 		(stroke
 			(width 0.1)
@@ -86,8 +86,8 @@
 		(uuid "4d6e1ad3-1271-5f5f-9f6f-1ec1e647ec48")
 	)
 	(fp_rect
-		(start -0.42 -3.76)
-		(end 0.42 2.0)
+		(start -0.36 -3.76)
+		(end 0.36 2.0)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -97,8 +97,8 @@
 		(uuid "bfb3a2fb-b70a-5173-9494-3b6de0aa762f")
 	)
 	(fp_rect
-		(start 4.66 -3.76)
-		(end 5.5 2.0)
+		(start 4.72 -3.76)
+		(end 5.44 2.0)
 		(stroke
 			(width 0.1)
 			(type solid)

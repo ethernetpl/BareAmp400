@@ -19,8 +19,8 @@ J2;1;RF OUT 600W;HF_PA:Coax_Pigtail_Pads;pigtail do gniazda N/UHF na panelu (kab
 J3;1;+12V/PTT/GND;TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal;1=+12V 2=PTT (zwierany do masy przy TX) 3=GND;;TAK
 J4;1;+50V;MountingHole:MountingHole_5.3mm_M5_Pad;zacisk M5 (Keystone / oczko), przewód ≥2,5 mm2;;TAK
 J5;1;GND;MountingHole:MountingHole_5.3mm_M5_Pad;zacisk M5 (Keystone / oczko), przewód ≥2,5 mm2;;TAK
-L1;1;Dławik A;HF_PA:Wound_2Pad_Large;"dławik zasilania drenu, ~10 A DC; np. 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (~4-5 uH) - sprawdzić nasycenie";nawijany;TAK
-L2;1;Dławik B;HF_PA:Wound_2Pad_Large;"dławik zasilania drenu, ~10 A DC; np. 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (~4-5 uH) - sprawdzić nasycenie";nawijany;TAK
+L1;1;Dławik A;HF_PA:Wound_2Pad_Large;"dławik zasilania drenu, 10 A DC; 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (AL 93 nH/zw2: 4,56 uH, przy 10 A ok. 92 % = 4,2 uH wg karty); montaż pionowy, rdzeń OD 27,4 x 11,7 mm; straty rdzenia przy KF do sprawdzenia";nawijany;TAK
+L2;1;Dławik B;HF_PA:Wound_2Pad_Large;"dławik zasilania drenu, 10 A DC; 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (AL 93 nH/zw2: 4,56 uH, przy 10 A ok. 92 % = 4,2 uH wg karty); montaż pionowy, rdzeń OD 27,4 x 11,7 mm; straty rdzenia przy KF do sprawdzenia";nawijany;TAK
 Q1, Q2;2;HT20340S;HF_PA:TO-247-3_Cutout;"TO-247-3L: 1=G 2=S 3=D, tył=źródło (na miedziany rozpraszacz); VGS -5...+10 V; Vdd 50 V (max 55 V)";HOLTO HT20340S;TAK
 Q3;1;IRF9520N;Package_TO_SOT_THT:TO-220-3_Vertical;"P-MOSFET TO-220AB: 1=G 2=D 3=S; prąd obciążenia ok. 12 mA";Infineon IRF9520NPBF;TAK
 R1;1;220;HF_PA:TO-220-2_Cutout;"20 W, TO-220 grubowarstwowy bezindukcyjny, na radiator; P=4,5 W przy 20 W";np. Bourns PWR220T-20-2200F;TAK

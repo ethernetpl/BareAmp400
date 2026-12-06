@@ -165,7 +165,7 @@ s.text('%s-%s, %s-%s:\n100 pF C0G 1 kV (4x100 pF/dren)' % (dcaps[0], dcaps[3], d
 # ======================================================================= DRAIN FEED: separate chokes A / B, common +50V
 s.label('D_A', ((XD + 12.5) * U, DA_Y * U))
 s.label('D_B', ((XD + 12.5) * U, DB_Y * U))
-LS = 'dławik zasilania drenu, ~10 A DC; np. 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (~4-5 uH) - sprawdzić nasycenie'
+LS = ('dławik zasilania drenu, 10 A DC; 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (AL 93 nH/zw2: 4,56 uH, przy 10 A ok. 92 % = 4,2 uH wg karty); montaż pionowy, rdzeń OD 27,4 x 11,7 mm; straty rdzenia przy KF do sprawdzenia')
 for lref, net, y, side in (('L1', '+50V', DA_Y, 1), ('L2', '+50V', DB_Y, -1)):
     L = s.part('L', 'L?', 'Dławik ' + ('A' if side > 0 else 'B'), 81.5, y, rot=90, fp=FP_W2, Spec=LS, MPN='nawijany')
     if side > 0:

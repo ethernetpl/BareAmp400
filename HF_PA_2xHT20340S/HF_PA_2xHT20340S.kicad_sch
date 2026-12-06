@@ -9248,7 +9248,7 @@
 				)
 			)
 		)
-		(property "Spec" "dławik zasilania drenu, ~10 A DC; np. 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (~4-5 uH) - sprawdzić nasycenie"
+		(property "Spec" "dławik zasilania drenu, 10 A DC; 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (AL 93 nH/zw2: 4,56 uH, przy 10 A ok. 92 % = 4,2 uH wg karty); montaż pionowy, rdzeń OD 27,4 x 11,7 mm; straty rdzenia przy KF do sprawdzenia"
 			(at 214.63 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -9760,7 +9760,7 @@
 				)
 			)
 		)
-		(property "Spec" "dławik zasilania drenu, ~10 A DC; np. 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (~4-5 uH) - sprawdzić nasycenie"
+		(property "Spec" "dławik zasilania drenu, 10 A DC; 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (AL 93 nH/zw2: 4,56 uH, przy 10 A ok. 92 % = 4,2 uH wg karty); montaż pionowy, rdzeń OD 27,4 x 11,7 mm; straty rdzenia przy KF do sprawdzenia"
 			(at 214.63 142.24 0)
 			(hide yes)
 			(show_name no)

@@ -59,9 +59,11 @@ def write_all(d):
             (-16, -12, 16, 12), (-16.5, -12.5, 16.5, 12.5), -13.5, 13.5,
             notes=[('1', -12, -12.2), ('2', 12, -12.2), ('3', -12, 12.2), ('4', 12, 12.2)]),
         'Wound_2Pad_Large': _fp(
-            'Wound_2Pad_Large', 'Pola lutownicze (6x6 mm) pod dławik nawijany (toroid) wysokoprądowy', 'choke toroid pads',
+            'Wound_2Pad_Large', 'Pola lutownicze (6x6 mm) pod dławik nawijany (toroid) wysokoprądowy, montaż pionowy. '
+            'Obrys: Micrometals T106-26 po powłoce OD 27,43 x wys. 11,73 mm max + drut 1,5 mm2 -> ok. 30,5 x 15 mm',
+            'choke toroid pads',
             [('1', -10, 0, 6, 6), ('2', 10, 0, 6, 6)],
-            (-14, -8, 14, 8), (-14.5, -8.5, 14.5, 8.5), -9.5, 9.5,
+            (-15.5, -8, 15.5, 8), (-16, -8.5, 16, 8.5), -9.5, 9.5,
             notes=[('1', -10, -4.2), ('2', 10, -4.2)]),
         # Montaz w oknie PCB (rev H): tab na rozpraszaczu pod plytka, nozki przyciete i lutowane plasko na F.Cu.
         # TO-247-3L wg karty HT20340S s. 5-6: raster G 5,44; nozka F 1,2 (max 1,4); korpus A 16,1 x B 22,2 max.
@@ -73,15 +75,16 @@ def write_all(d):
             [('1', 0, 0, 2.5, 5), ('2', 5.44, 0, 2.5, 5), ('3', 10.88, 0, 2.5, 5)],
             (-1.75, -3.0, 12.63, 3.0), (-3.0, -27.6, 13.9, 3.3), 4.3, -16,
             fab=[(-2.61, -27.23, 13.49, -5.03), (-0.6, -5.03, 0.6, 2.5), (4.84, -5.03, 6.04, 2.5), (10.28, -5.03, 11.48, 2.5)]),
-        # TO-220-2 (R1-R3, PWR220T-20): geometria z biblioteki KiCada TO-220-2 (raster 5,08, korpus 10,1 x 15,75);
-        # karty PWR220T-20 brak w review/datasheets: sprawdzic dlugosc i szerokosc nozek przed zamowieniem.
+        # TO-220-2 (R1-R3, Bourns PWR220T-20, karta s. 2): raster 5,08; nozka 0,72; korpus 10,1 x 14,63
+        # (tab 6,0 + obudowa 8,63), grubosc 4,0; os nozek ok. 2,25 mm od tylu; tab izolowany (2 kV AC).
         'TO-220-2_Cutout': _fp(
-            'TO-220-2_Cutout', 'TO-220-2 (rezystor mocy) w oknie PCB, tab na rozpraszaczu pod plytka; nozki przyciete i '
-            'lutowane plasko na polach SMD. Geometria wg TO-220-2 KiCada; potwierdzic w karcie PWR220T-20',
+            'TO-220-2_Cutout', 'TO-220-2 (Bourns PWR220T-20) w oknie PCB, tab izolowany na rozpraszaczu pod plytka; nozki '
+            '(0,72 mm, raster 5,08) przyciete i lutowane plasko na polach SMD (os nozek ok. 0,65 mm nad F.Cu). '
+            'Wymiary: karta PWR220T-20 s. 2',
             'TO-220 cutout heatsink smd leads',
             [('1', 0, 0, 2.0, 4.0), ('2', 5.08, 0, 2.0, 4.0)],
             (-1.5, -2.5, 6.58, 2.5), (-2.9, -19.9, 8.0, 2.8), 3.8, -12,
-            fab=[(-2.51, -19.51, 7.59, -3.76), (-0.42, -3.76, 0.42, 2.0), (4.66, -3.76, 5.5, 2.0)]),
+            fab=[(-2.51, -18.39, 7.59, -3.76), (-0.36, -3.76, 0.36, 2.0), (4.72, -3.76, 5.44, 2.0)]),
         'Coax_Pigtail_Pads': _fp(
             'Coax_Pigtail_Pads', 'Pola pod przylutowanie kabla koncentrycznego: 1 = żyła, 2 = ekran (dwa pola)',
             'coax pigtail',

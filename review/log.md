@@ -51,3 +51,10 @@ Runda 3 | R1-007 | minor | przyjęta (akcja użytkownika) | Brakujące karty: T1
 Runda 3 | (własna) | major | naprawiona | Commit d4c8a46 przywrócił gen.py rev F (bez R15 1k, C45 G-S, C41 330n, D3, C48 470u); każda regeneracja cofnęłaby decyzje rundy 1. gen.py przywrócony z dad1d70 (rev G) + zmiany rev H. filecheck: 85 elementów, 33 sieci, identical: True.
 
 ## Runda 4 (etap place, bramka DRC: pass, 0 błędów, 19 ostrzeżeń sitodruku)
+Weryfikacja nowych kart (przed recenzją rundy 4):
+- PWR220T-20 (s. 1–2): rezystor izolowany od taba (2 kV AC), montaż R1–R3 na rozpraszaczu masy poprawny. Rthj 6,5 °C/W: R2 5,7 W → ok. +37 K. Napięcie robocze √(P·R) ≤ 250 V: R1 220 Ω przy 4,5 W → 31 V. Footprint TO-220-2_Cutout: opis i rysunek Fab wg karty (nóżka 0,72, korpus 10,1 × 14,63); okno bez zmian (biblioteczny TO-220 jest większy).
+- T106-26: AL 93 nH/zw² → 7 zw. = 4,56 µH; przy 10 A H = 13,6 Oe, %µ = 92 % (wzór z karty) → 4,2 µH, XL(1,8 MHz) = 47 Ω. Footprint Wound_2Pad_Large powiększony do 32 × 17 mm (OD 27,43 po powłoce + drut). R1-005 (nasycenie): zamknięte.
+- T106-26 (do użytkownika, R1-005 część 2): wzór strat z karty (człon wiroprądowy d·B²·f²) przy napięciu na dławiku ok. 32 V rms (pełne wahanie drenu w push-pull z osobnymi dławikami) daje ok. 20 W na rdzeń, niezależnie od pasma (przy 20 V rms ok. 8 W). Karta pokazuje dane do 500 kHz, więc to ekstrapolacja, ale wskazuje ryzyko przegrzania mix-26 na KF. Wymaga decyzji: pomiar temperatury przy CW albo inny materiał.
+- 3296: 0,5 W @ 70 °C, 300 V; pin 2 = suwak, zgodnie ze schematem (RV.2 = BIAS_A/B).
+- L7805CV: karta ST DS0422 Rev 38; pinout TO-220 1 = IN, 2 = GND (tab), 3 = OUT, zgodny z symbolem; CI = 0,33 µF zgodne z C41. R1-007: zamknięte poza 1N4148W i kartami rdzeni T1–T4.
+- rdzen-ferrytowy-mat43-2643251002.pdf: strona sklepu (tuleja mat. 43, Ø39 × 22 mm, otwór 16,5 mm), nie karta producenta; nie wiadomo, do którego elementu (T4?). Footprint Coax_Line_4Pad (27 × 15 mm) jest za mały na taką tuleję: do użytkownika.
