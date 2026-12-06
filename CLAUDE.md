@@ -40,13 +40,13 @@ zostaną nadpisane przy kolejnym uruchomieniu `gen.py`. Dlatego:
   ręcznie przez użytkownika (regulamin planu konsumenckiego Google nie obejmuje automatycznego wywoływania agy).
 
 ## Decyzje użytkownika, których NIE zmieniasz bez nowego dowodu
-- Schemat ma pozostać zgodny z odręcznym szkicem. Jedyny dodatek: R10–R13 (bramki 2×4,7 Ω równolegle) i elementy z rev. C–F.
+- Schemat ma pozostać zgodny z odręcznym szkicem. Jedyny dodatek: R10–R13 (bramki 2×4,7 Ω równolegle) i elementy z rev. C–G.
 - Brak diod Zenera na bramkach (usunięte celowo; analiza w README projektu, sekcja „Uwagi audytu rev. E, których nie wdrożono").
 - Wspólna sieć +50V (L1, L2 osobno) wynika z topologii Guanella: dreny są połączone DC przez T2/T3.
 - L7805 bez dodatkowego obciążenia minimalnego; wzorzec klasy sieci `+50V` jest poprawny w KiCad 10.
 - Q1 i Q2 mają ten sam symbol i footprint (brak wersji lustrzanej); Q2 jest tylko graficznie odbity.
-- OTWARTA decyzja użytkownika: tłumik wejściowy −4 dB (220/24/220 Ω) a margines VGS (+10 V max) lub tłumik −6 dB.
-  Nie zmieniaj sam. Jeśli recenzent to zgłosi, oznacz `do użytkownika` i przedstaw liczby.
+- Tłumik wejściowy −4 dB (220/24/220 Ω) zostaje; sterowanie ograniczone do 12–15 W (decyzja użytkownika, runda 1,
+  2026-12-06). Zgłoszenie recenzenta bez nowego dowodu = odrzucona.
 
 ## Etapy
 1. `sch`: schemat. Brama: ERC = 0 błędów. Recenzja: poprawność elektryczna, noty aplikacyjne, zasilanie.

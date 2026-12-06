@@ -5,6 +5,19 @@ rezystory bramkowe 2×4,7 Ω równolegle przy każdej bramce (R10‖R11, R12‖R
 Wersja A (`HF_PA_600W`: 1:9, bifilar, AO3401A, opcje z Forte) nie jest już aktualna.
 Rev. C względem rev. B: kondensatory przy trymerach (C46, C47) mają 10 nF zamiast 100 nF.
 
+Rev. G względem rev. F (runda 1 recenzji, decyzje użytkownika z 2026-12-06):
+* R15 10 kΩ → 1 kΩ. Przy PTT = 0 V: VGS(Q3) = −(5,65 − 0,6) · 47/48 ≈ −4,9 V (przy VO min 4,75 V
+  ok. −4,65 V). Poprzednio −4,2 V (najgorzej −3,9 V), a IRF9520N ma VGS(th) od −2,0 do −4,0 V
+  (karta, ID = −250 µA). Wcześniejsza wartość „≈ −5 V” w tym README była błędna.
+* C45 10 nF przepięty z bramka–masa na bramka–źródło Q3 (V_BIAS_IN). Przy C45 do masy włączenie +12 V
+  otwierało Q3 na ok. 0,5 ms (τ = 47 kΩ · 10 nF) także w RX; teraz bramka nadąża za źródłem.
+* C41 10 nF → 330 nF (wejście L7805, CI = 0,33 µF wg karty katalogowej).
+* D3 1N4148W szeregowo w +12V (J3.1 → anoda, katoda → +12V): ochrona przed odwrotną polaryzacją.
+  Prąd ok. 15 mA (U1 Iq + trymery). Parametry IF/IFSM potwierdzić w karcie 1N4148W.
+* C48 100 µF → 470 µF / 100 V (Ø18 mm, raster 7,5 mm), jak C15 470 µF w płytce EVB HT20340S.
+* Tłumik −4 dB zostaje (decyzja użytkownika); sterowanie ograniczyć do 12–15 W (uwaga 6 na schemacie).
+* netlista: 33 sieci (nowa N$J3.1), 85 elementów.
+
 Rev. F v2: pliki projektu są identyczne z rev. F. Paczka zawiera dodatkowo generator `hfpa_gen/`
 (skrypty Python, z których powstał projekt), który odtwarza te pliki bajt w bajt. Opis jest w
 `hfpa_gen/README.md`.
@@ -60,10 +73,10 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
   odsprzęgnięta C46/C47 (10 nF) i podawana z trymerów RV1/RV2 1 kΩ (zakres ograniczony do ok. 4,1 V
   rezystorami R16/R17 390 Ω).
 * **Q1, Q2:** HT20340S. Dren → 4×100 pF (400 pF) do masy na każdą stronę.
-* **Zasilanie:** osobne dławiki L1 („A”) i L2 („B”) z odsprzęganiem 100 nF + 10 nF → wspólna sieć +50V (J4 +50V, J5 GND, C48 100 µF przy wejściu).
+* **Zasilanie:** osobne dławiki L1 („A”) i L2 („B”) z odsprzęganiem 100 nF + 10 nF → wspólna sieć +50V (J4 +50V, J5 GND, C48 470 µF przy wejściu).
 * **Wyjście:** TLT 1:4 (T2, T3: Guanella, 2 linie, 3 zwoje) → blokada DC 2×(12×10 nF) → balun 1:1 T4 (3 zwoje) → J2.
-* **Bias i PTT:** +12V → L7805 (dioda D1 w nóżce GND, Vout ≈ 5,6 V, C41–C44) → IRF9520N (R14 47 kΩ S–G,
-  C45 10 nF G–masa, R15 10 kΩ + D2 do PTT) → szyna BIAS → RV1/RV2.
+* **Bias i PTT:** +12V (J3.1 → D3) → L7805 (dioda D1 w nóżce GND, Vout ≈ 5,6 V, C41 330 nF, C42–C44) → IRF9520N (R14 47 kΩ S–G,
+  C45 10 nF G–S, R15 1 kΩ + D2 do PTT) → szyna BIAS → RV1/RV2.
 
 ## HT20340S – co to zmienia
 
@@ -82,13 +95,14 @@ Wzmocnienie ok. 32 dB przy 40,68 MHz, pasmo specyfikowane 10–300 MHz.
 * **VGS −5…+10 V (MRF300: −6…+10 V).** Przy biasie ok. 3 V amplituda RF na bramce może wynosić
   najwyżej ok. 7 V szczytowo. Przy 20 W − 4 dB = 8 W na sieci bramek o impedancji ok. 12 Ω wypada ok. ±7 V
   na bramkę, czyli dokładnie na granicy.
-* **Decyzja do podjęcia: tłumik a margines VGS.** Według szkicu tłumik ma −4 dB (220/24/220 Ω).
+* **Tłumik a margines VGS (rozstrzygnięte: −4 dB, sterowanie max 12–15 W).** Według szkicu tłumik ma −4 dB (220/24/220 Ω).
   Przy 20 W daje to 7,9 W na bramkach, ok. ±6,9 V na bramkę, czyli szczytowo ok. +9,9 V przy biasie 3 V.
   To granica +10 V z karty katalogowej. Są dwie możliwości:
   * tłumik −6 dB: R1 = R3 = 150 Ω, R2 = 37,4 Ω (E96). Przy 20 W straty wynoszą 6,7 / 6,7 / 1,7 W
     (TO-220 20 W wystarczą), na bramki trafia 5 W, ok. ±5,5 V;
   * tłumik bez zmian i ograniczenie sterowania do 12–15 W.
-  Schemat zostaje zgodny ze szkicem, dopóki nie zdecydujesz.
+  Decyzja użytkownika (2026-12-06): tłumik −4 dB wg szkicu, sterowanie ograniczone do 12–15 W
+  (przy 15 W szczyt ok. +9,0 V, przy 12 W ok. +8,4 V przy biasie 3 V).
 * **Wzmocnienie ok. 32 dB (wąskopasmowo, 40 MHz).** W szerokopasmowym układzie z obciążeniem bramek
   ok. 12 Ω będzie niższe, ale prawdopodobnie wyższe niż przy MRF300. Zacznij od małego sterowania.
 * **Charakterystyka od 10 MHz.** Pasma 160 m i 80 m sprawdź pomiarem. Niżej rośnie wzmocnienie i ryzyko
@@ -116,7 +130,8 @@ Wzmocnienie ok. 32 dB przy 40,68 MHz, pasmo specyfikowane 10–300 MHz.
   potem RV2.
 * **L7805 w TO-220:** tab jest połączony z pinem GND, który podnosi dioda D1. Nie przykręcaj go do
   uziemionego radiatora bez podkładki izolacyjnej.
-* **IRF9520N:** przełącza ok. 12 mA (trymery). Przy Vgs ≈ −5 V z PTT przewodzi wystarczająco.
+* **IRF9520N:** przełącza ok. 8 mA (2 × 5,65 V / 1390 Ω). Od rev. G przy PTT VGS ≈ −4,9 V (R15 1 kΩ),
+  powyżej |VGS(th)| max = 4,0 V z karty.
 * **Kondensatory drenów i blokady DC:** C0G, napięcie ≥ 500 V (w BOM: 100 pF 1 kV, 10 nF 630 V).
 * Tył HT20340S to źródło, więc montaż na miedzianym rozpraszaczu z bardzo dobrą masą RF.
   Masy kondensatorów drenowych prowadź możliwie najkrócej.

@@ -1,0 +1,118 @@
+{
+  "round": 1,
+  "stage": "sch",
+  "verdict": "fail",
+  "summary": "Schemat wymaga poprawek przed uruchomieniem: niewystarczające wysterowanie bramki Q3 (IRF9520N), impulsowe załączanie biasu przy starcie +12V przez C45 do masy, brak zapasu VGS przy tłumiku -4 dB (przekroczenie +10 V na 160 m), brak sprzężenia zwrotnego dla niskich częstotliwości, nieodpowiedni rdzeń T106-26 w dławikach L1/L2 oraz brak zabezpieczeń przed odwrotną polaryzacją.",
+  "findings": [
+    {
+      "id": "R1-001",
+      "severity": "major",
+      "category": "power",
+      "where": "Q3 (IRF9520N), R14, R15, D2 / Net-(Q3-G), /V_BIAS_IN, /BIAS_RAIL",
+      "problem": "Napięcie bramka-źródło VGS tranzystora Q3 przy zwartym PTT do masy jest za małe względem maksymalnego napięcia progowego VGS(th) z datasheetu IRF9520NPBF, przez co w gorszym rozrzucie egzemplarza klucz biasu może się nie otworzyć w pełni.",
+      "evidence": "W netliście Q3.3 (S) jest na /V_BIAS_IN (~5,65 V typ., min. 4,75 V wg l7805cv.pdf s. 2 + spadek na D1 ~0,6 V = 5,35 V), a Q3.1 (G) polaryzuje dzielnik R14=47 kΩ (do /V_BIAS_IN) i R15=10 kΩ przez D2 (1N4148W) do /PTT (J3.2). Przy PTT=0 V i VF(D2)=0,65 V napięcie VG = 0,65 + (5,65 - 0,65)*(10/57) = 1,53 V, czyli VGS = -4,12 V (a nie -5 V jak w project_notes.md). Przy VO_min=4,75 V i spadku na kluczu PTT ~0,4 V uzyskuje się VGS ≈ -3,55 V. Tymczasem IRF9520NPBF.PDF (s. 2) podaje VGS(th) = -2,0 V min / -4,0 V max (przy ID = -250 µA), a RDS(on) = 0,48 Ω specyfikuje dopiero dla VGS = -10 V (Fig. 3 na s. 3 zaczyna się od -VGS = 4 V przy ID ≈ 0,1 A).",
+      "suggested_fix": "Zastosuj w miejsce Q3 P-MOSFET logic-level o gwarantowanym RDS(on) przy VGS = -4,5 V i niskim VGS(th) (np. |VGS(th)| max <= 2,0-2,5 V) oraz zmniejsz R15 z 10 kΩ do 1 kΩ (przy R14 = 100 kΩ), aby przy zwartym PTT uzyskać pełne VGS ≈ -5 V.",
+      "confidence": "high"
+    },
+    {
+      "id": "R1-002",
+      "severity": "major",
+      "category": "power",
+      "where": "C45, Q3.1 (G), R14 / Net-(Q3-G), GND",
+      "problem": "Kondensator C45 (10 nF) jest podłączony między bramką Q3 a masą GND zamiast między bramką a źródłem Q3 (/V_BIAS_IN), co powoduje samoczynny impuls załączenia biasu podczas włączania +12V nawet przy rozwartym PTT (stan RX).",
+      "evidence": "Z netlisty: C45.1 łączy się z Net-(Q3-G) (Q3.1), a C45.2 z GND; R14 (47 kΩ) łączy Q3.1 z /V_BIAS_IN (Q3.3). Przy podaniu +12V napięcie /V_BIAS_IN narasta do ~5,65 V szybciej niż C45 zdąży się naładować przez R14 (stała czasowa R14*C45 = 470 µs), wytwarzając przez kilkaset mikrosekund VGS < -4 V na Q3, co załącza /BIAS_RAIL i ładuje C46/C47 nawet w stanie RX. Dodatkowo C45 do GND sprzęga zakłócenia z masy bezpośrednio na VGS tranzystora Q3.",
+      "suggested_fix": "Przepnij C45.2 z masy GND na sieć /V_BIAS_IN (równolegle do R14, między Q3.S i Q3.G), aby podczas narastania zasilania utrzymać VGS = 0 V.",
+      "confidence": "high"
+    },
+    {
+      "id": "R1-003",
+      "severity": "major",
+      "category": "power",
+      "where": "R1, R2, R3, T1, C3, C4, Q1.1, Q2.1 / /RF_IN, /SEC_A, /SEC_B, /G_A, /G_B",
+      "problem": "Tłumik Pi -4 dB (220/24/220 Ω) przy 20 W sterowania nie daje bezpiecznego zapasu do granicy VGS max = +10 V tranzystorów HT20340S, a na paśmie 160 m (1,8 MHz) napięcie szczytowe na bramkach przekracza +10 V wskutek reaktancji C3/C4 = 10 nF.",
+      "evidence": "Wg HT20340S_datasheet_product Rev1.1.pdf (s. 2) Absolute Maximum VGS = -5 do +10 V, a IDQ = 250 mA wymaga Vgs = 2,9 V (dla docelowego Iq = 0,6 A ok. 3,0-3,2 V). Przy 20 W za tłumikiem -4,02 dB zostaje 7,92 W. Dla R4‖R5 (30 Ω) równolegle z R6+R7 (20 Ω) = 12,0 Ω daje to V_diff_rms = 9,75 V, czyli 4,88 V_rms = ±6,89 V_pk na bramkę (+9,89 V przy biasie 3,0 V — tylko 0,11 V zapasu i przekroczenie przy najmniejszym przesterowaniu ALC). Przy 1,8 MHz C3=C4=10 nF wnoszą -j17,7 Ω szeregowo z 20 Ω, podnosząc impedancję sieci bramek do 14,0 - j5,65 Ω i amplitudę na bramce do ok. ±7,8 V_pk (szczyt ok. +10,8 V > +10 V Abs Max).",
+      "suggested_fix": "Zmień tłumik Pi na -6 dB (R1=R3=150 Ω, R2=37,4 Ω E96, 20 W TO-220; straty 6,7 / 1,7 / 6,7 W przy 20 W; na bramki trafia 5,0 W -> ±5,48 V_pk, szczyt z biasem 3,1 V ok. +8,6 V) oraz zwiększ C1-C4 z 10 nF do 100 nF C0G 100 V (reaktancja 0,88 Ω przy 1,8 MHz).",
+      "confidence": "high"
+    },
+    {
+      "id": "R1-004",
+      "severity": "major",
+      "category": "other",
+      "where": "Q1, Q2, C3, C4, L1, L2 / /D_A, /D_B, /G_A, /G_B",
+      "problem": "Brak ujemnego sprzężenia zwrotnego dren-bramka przy pracy poniżej specyfikowanego pasma tranzystora (1,8-10 MHz) i słabnące tłumienie R6+R7 na niskich częstotliwościach stwarzają wysokie ryzyko wzbudzeń oraz nadmiernego wzmocnienia na 160 m i 80 m.",
+      "evidence": "HT20340S_datasheet_product Rev1.1.pdf (s. 1-2) specyfikuje pasmo 10-300 MHz i typowe wzmocnienie aż 32,46 dB przy 40,68 MHz (VDD=40 V). W netliście brak jakiejkolwiek gałęzi sprzężenia zwrotnego między /D_A-/G_A i /D_B-/G_B. Dodatkowo C3=C4=10 nF mają przy 1,8 MHz reaktancję 17,7 Ω, a poniżej 1 MHz odłączają tłumienie R6+R7, podczas gdy L1/L2 (~4,5 µH) z C13/C15 (100 nF) tworzą rezonans w okolicy ~240 kHz.",
+      "suggested_fix": "Dodaj na schemacie gałęzie ujemnego sprzężenia zwrotnego dren-bramka dla Q1 i Q2 (np. szeregowo C_fb = 100 nF 100 V + R_fb ok. 150-330 Ω o mocy min. 2-3 W, do dostrojenia pomiarowo) oraz zwiększ C3/C4 do 100 nF.",
+      "confidence": "high"
+    },
+    {
+      "id": "R1-005",
+      "severity": "major",
+      "category": "power",
+      "where": "L1, L2 / /D_A, /D_B, +50V",
+      "problem": "Zaproponowany w specyfikacji BOM materiał rdzenia proszkowego Micrometals T106-26 (7 zwojów, ~4-5 µH) dla dławików drenów L1/L2 jest nieodpowiedni dla napięć RF 1,8-30 MHz i ma małą reaktancję na 160 m.",
+      "evidence": "Wg bom_with_specs.csv (linie 20-21) L1/L2 to '7 zw. drutu 1,5 mm2 na Micrometals T106-26 (~4-5 uH) - sprawdzić nasycenie', a w review/datasheets/ brak karty T106-26. Na dławikach występuje pełne napięcie RF dren-masa (~32,5 V_rms, ~46 V_pk przy VDD=50 V). Mieszanka żelaza proszkowego -26 jest materiałem niskoczęstotliwościowym (typowo <100 kHz) o wysokich stratach rdzeniowych w pasmach KF (1,8-30 MHz), co grozi silnym przegrzaniem i degradacją lepiszcza. Ponadto 4,5 µH daje przy 1,8 MHz reaktancję tylko XL = 50,9 Ω (ok. 8x impedancji drenu 6,25 Ω; prąd magnesujący RF ok. 0,64 A_rms).",
+      "suggested_fix": "Zastosuj materiał rdzenia przeznaczony do RF (np. proszkowy mix -2 albo odpowiednio dobrany rdzeń ferrytowy mat. 43/61 w układzie zapewniającym brak nasycenia przy 10 A DC lub dławik bifilarny z osobnym zasilaniem) o indukcyjności >= 6-10 µH (XL >= 10x R_d przy 1,8 MHz) i dołącz notę katalogową rdzenia do review/datasheets/.",
+      "confidence": "high"
+    },
+    {
+      "id": "R1-006",
+      "severity": "major",
+      "category": "protection",
+      "where": "J4 (+50V), J5 (GND), J3.1 (+12V), C48, Q1, Q2, U1",
+      "problem": "Brak jakichkolwiek bezpieczników oraz ochrony przed odwrotną polaryzacją na wejściach zasilania +50V (J4/J5) i +12V (J3.1), a także brak pokładowego zabezpieczenia przed niedopasowaniem obciążenia (SWR) i przetężeniem.",
+      "evidence": "W netliście J4 (+50V) łączy się bezpośrednio z elektrolitem C48 (100 µF/100 V) oraz przez L1/L2 z drenami Q1.3/Q2.3 (HT20340S: VDSS min -0,5 V wg datasheetu s. 2), a J3.1 (+12V) bezpośrednio z U1.1 (L7805CV). Odwrotne podłączenie +50V grozi eksplozją C48 i zniszczeniem diod podłożowych Q1/Q2; odwrotne +12V uszkodzi U1. Ponadto HT20340S ma test niedopasowania VSWR=65:1 wykonany przy VDD=40 V i PAVG=252 W (s. 2), natomiast projekt pracuje przy 50 V i 600 W — brak ochrony SWR/nadprądowej jest obecnie nieudokumentowanym wprost ryzykiem.",
+      "suggested_fix": "Dodaj na szynie +12V szeregowo diodę Schottky'ego (lub P-MOSFET) i bezpiecznik, a na szynie +50V bezpiecznik oraz zabezpieczenie przed odwrotną polaryzacją (np. diodę lawinową/prostowniczą równoległą za bezpiecznikiem lub układ P/N-MOSFET); odnotuj brak zabezpieczenia SWR/prądowego jako świadome ryzyko wymagające zewnętrznego LPF z pomiarem SWR lub dodaj układ pomiarowy.",
+      "confidence": "high"
+    },
+    {
+      "id": "R1-007",
+      "severity": "minor",
+      "category": "needs-datasheet",
+      "where": "review/datasheets/",
+      "problem": "Brakuje części wymaganych i zalecanych kart katalogowych w review/datasheets/, a plik l7805cv.pdf pochodzi od innego producenta (Akyga semi) niż wskazany w BOM (ST) i zawiera nagłówek MIME przed sygnaturą PDF.",
+      "evidence": "BRIEF.md (linia 12) wymaga obecności 1N4148W.pdf (brak w katalogu), a datasheets/README.txt wskazuje na zalecane noty dla Bourns PWR220T-20 (m.in. weryfikacja czy tab R2 nie jest zwarty z końcówką), Bourns 3296W, Micrometals T106-26, Fair-Rite 2843002402 (mat. 43/61) oraz brak noty TDK C3225C0G2J103J (prąd RF i ESR przy 1,8-30 MHz). Plik l7805cv.pdf ma pierwsze 32 bajty 'application/pdf; charset=binary\\n' przed '%PDF-1.7' i opisuje Akyga semi L7805CV zamiast ST L7805CV (BOM linia 39).",
+      "suggested_fix": "Dodaj do review/datasheets/: 1N4148W.pdf, PWR220T-20.pdf, 3296W.pdf, T106-26.pdf, Fair-Rite_43_61.pdf, C3225C0G2J103J.pdf oraz właściwą notę ST L7805CV (bez nagłówka tekstowego przed %PDF).",
+      "confidence": "high"
+    },
+    {
+      "id": "R1-008",
+      "severity": "minor",
+      "category": "decoupling",
+      "where": "C41, U1.1 (VI) / +12V",
+      "problem": "Pojemność odsprzęgająca na wejściu stabilizatora U1 (L7805CV) wynosi 10 nF i jest 22-33 razy mniejsza niż wartość zalecana przez datasheet.",
+      "evidence": "W l7805cv.pdf (s. 2 'Electrical characteristics': CI = 0,33 µF oraz s. 4 'Block diagram': C1 = 0,22 µF) zalecana jest pojemność co najmniej 0,22-0,33 µF na pinie 1 (VI). W netliście na sieci +12V przy U1.1 znajduje się tylko C41 = 10 nF (0805 X7R 50 V).",
+      "suggested_fix": "Zwiększ C41 do 330 nF - 1 µF / 50 V (X7R, lub dodaj 1 µF równolegle do 10 nF przy pinie VI).",
+      "confidence": "high"
+    },
+    {
+      "id": "R1-009",
+      "severity": "minor",
+      "category": "decoupling",
+      "where": "C48 / +50V, J4",
+      "problem": "Pojedynczy kondensator elektrolityczny C48 (100 µF / 100 V) na szynie +50V ma mały zapas pojemności i prądu tętnień jak na stopień 600 W (~18,5 A DC).",
+      "evidence": "Dla dwóch tranzystorów HT20340S przy 600 W całkowity prąd DC wynosi ok. 18-20 A (impulsy kluczowania SSB/CW od 1,2 A do ~19 A), tymczasem w karcie HT20340S_datasheet_product Rev1.1.pdf (s. 4, EVB BOM) nawet pojedynczy tranzystor w aplikacji ma kondensator elektrolityczny C15 = 470 µF.",
+      "suggested_fix": "Zwiększ pojemność masową na +50V do min. 330-470 µF / 100 V (np. 3x 100 µF lub 4x 100 µF równolegle dla zwiększenia dopuszczalnego prądu tętnień i zmniejszenia spadków napięcia przy kluczowaniu).",
+      "confidence": "high"
+    },
+    {
+      "id": "R1-010",
+      "severity": "minor",
+      "category": "bom",
+      "where": "R4, R5, R6, R7, C1-C4, C13-C16, R8-R13 / bom_with_specs.csv",
+      "problem": "Wartość R4/R5 (60 Ω) nie istnieje w standardowym szeregu E96, obudowy i moce R4-R7 pracują blisko granicy (ok. 79% mocy znamionowej przy 20 W), a w BOM brakuje konkretnych numerów MPN dla krytycznych elementów RF.",
+      "evidence": "W bom_with_specs.csv (linie 27-28): R4, R5 mają wartość '60' (uwaga mówi 'w szeregu E96: 60,4 ohm'), przy 20 W na wejściu tracą po 1,58 W w obudowie 2512 (standardowe 2512 mają 1 W, warianty 2 W wymagają dużych pól chłodzących i obniżają moc powyżej 70 °C). R6, R7 ('10', R_2816_7142Metric, 3 W) tracą po 2,38 W (79% z 3 W) i nie mają MPN, przy czym 2816 w wersji 3 W to typowo boczniki prądowe <1 Ω. Brakuje też MPN dla C1-C4, C13-C16, R4-R13.",
+      "suggested_fix": "Zmień wartość R4, R5 na 60.4 (lub zastosuj tłumik -6 dB z R1-003, co obniży moc na R4/R5 do ~1,0 W i na R6/R7 do ~1,5 W), podaj konkretne MPN bezindukcyjnych rezystorów mocy (np. R6/R7 w dostępnym rastrze/obudowie 2512/TO-220 lub po 2x równolegle) oraz uzupełnij MPN dla C1-C4, C13-C16 i R8-R13.",
+      "confidence": "high"
+    },
+    {
+      "id": "R1-011",
+      "severity": "minor",
+      "category": "protection",
+      "where": "T4, J2.1 (/OUT_A, /RF_OUT) oraz RV1, RV2 (/BIAS_A, /BIAS_B)",
+      "problem": "Wyjście /OUT_A i /RF_OUT (J2.1) nie ma rezystora rozładowującego DC do masy przy odłączonej antenie/LPF sprzężonym pojemnościowo, a suwaki RV1/RV2 nie mają rezystora zabezpieczającego na wypadek chwilowej przerwy suwaka.",
+      "evidence": "W netliście /OUT_A łączy się przez T4 (1-2) z J2.1 (/RF_OUT) i przez C17-C28 z /TLT_OA (+50V DC); /OUT_B ma DC do GND przez T4 (3-4), lecz /OUT_A pozostaje zawieszone DC przy rozwartym J2. Na suwakach RV1.2 / RV2.2 przy ewentualnej przerwie ścieżki oporowej bramki Q1/Q2 zostałyby bez bezpośredniej ścieżki DC do GND (tylko C46/C47).",
+      "suggested_fix": "Dodaj rezystor upływowy 22-47 kΩ / 2 W między /RF_OUT (lub /OUT_A) a GND (straty ok. 0,64 W przy 600 W dla 47 kΩ) oraz rezystory 100 kΩ z /BIAS_A i /BIAS_B do GND.",
+      "confidence": "high"
+    }
+  ]
+}
