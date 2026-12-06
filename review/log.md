@@ -58,3 +58,8 @@ Weryfikacja nowych kart (przed recenzją rundy 4):
 - 3296: 0,5 W @ 70 °C, 300 V; pin 2 = suwak, zgodnie ze schematem (RV.2 = BIAS_A/B).
 - L7805CV: karta ST DS0422 Rev 38; pinout TO-220 1 = IN, 2 = GND (tab), 3 = OUT, zgodny z symbolem; CI = 0,33 µF zgodne z C41. R1-007: zamknięte poza 1N4148W i kartami rdzeni T1–T4.
 - rdzen-ferrytowy-mat43-2643251002.pdf: strona sklepu (tuleja mat. 43, Ø39 × 22 mm, otwór 16,5 mm), nie karta producenta; nie wiadomo, do którego elementu (T4?). Footprint Coax_Line_4Pad (27 × 15 mm) jest za mały na taką tuleję: do użytkownika.
+Prośba użytkownika (bez recenzenta, limit Gemini): symetria połączeń do LDMOS i rdzeni, bez przesunięcia fazy.
+- L2 i C15/C16 ustawione jako lustro L1 i C13/C14 względem osi T2/T3 (y = 58): Q1.D–L1.1 = Q2.D–L2.1 = 23,5 mm (było 23,5/27,3).
+- Punkty rozdziału drenów FEED_A/FEED_B (placement.py) w korytarzu x = 106: Q.D → rozdział 32,6/32,6 mm, rozdział → T2 i → T3 po 16,0 mm w obu połówkach. Każda linia Guanelli dostaje D_A i D_B z tym samym opóźnieniem.
+- build.py zgłasza błąd przy asymetrii drenów > 0,05 mm. Wszystkie pary A/B: różnica 0,0 mm.
+- Jedyne skrzyżowanie (gałąź D_A do T3.1 z gałęzią D_B do T2.3) wykonać przy routingu mostkiem o tej samej długości.

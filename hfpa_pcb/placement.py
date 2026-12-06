@@ -72,11 +72,12 @@ P = {
 
     # --- dlawiki: osie prostopadle do T2/T3/T4 ---
     "L1": (113.0, 20.0, 90, "F"),       # 1=D_A (dol, y=30), 2=+50V (gora); >=3 mm od H7 (R3-003)
-    "L2": (113.0, 103.0, 270, "F"),     # 1=D_B (gora, y=94), 2=+50V (dol)
+    "L2": (113.0, 96.0, 270, "F"),      # 1=D_B (gora, y=86), 2=+50V (dol): lustro L1 wzgledem y = 58
+    #   (L1.1 8 mm nad rzedem D_A, L2.1 8 mm pod rzedem D_B -> Q1.D-L1.1 = Q2.D-L2.1)
     "C13": (127.0, 16.0, 270, "F"),
     "C14": (131.0, 16.0, 270, "F"),
-    "C15": (127.0, 108.0, 90, "F"),
-    "C16": (131.0, 108.0, 90, "F"),
+    "C15": (127.0, 100.0, 270, "F"),
+    "C16": (131.0, 100.0, 270, "F"),
 
     # --- Guanella 1:4: T2 nad T3, wejscia z lewej, wyjscia z prawej; raster 20 mm (R3-008),
     # korytarz 7,8 mm miedzy C8 a T2.1/T3.1 na sciezke 5 mm (R3-005) ---
@@ -165,6 +166,20 @@ SYM_PAIRS = [
     (("Q1", "3", "T2", "1"), ("Q2", "3", "T3", "3")),
     (("Q1", "3", "T3", "1"), ("Q2", "3", "T2", "3")),
     (("Q1", "3", "L1", "1"), ("Q2", "3", "L2", "1")),
+    (("L1", "2", "C13", "1"), ("L2", "2", "C15", "2")),
+    (("L1", "2", "C14", "1"), ("L2", "2", "C16", "2")),
+    (("T2", "1", "T3", "1"), ("T2", "3", "T3", "3")),
     (("T2", "2", "C17", "1"), ("T3", "4", "C29", "2")),
     (("C22", "2", "T4", "1"), ("C34", "1", "T4", "3")),
 ]
+
+# Punkty rozdzialu drenow na dwie linie Guanella (dla routingu, bez przesuniecia fazy):
+# D_A: Q1.D -> FEED_A -> T2.1 i T3.1 (galezie rowne, po 10 mm); D_B: Q2.D -> FEED_B -> T2.3 i T3.3.
+# FEED_A/FEED_B leza symetrycznie wzgledem osi y = 58, wiec Q1.D-FEED_A = Q2.D-FEED_B.
+# Jedno skrzyzowanie (galaz D_A do T3.1 z galezia D_B do T2.3) jest nieuniknione: mostek na B.Cu
+# o tej samej dlugosci co galaz na F.Cu.
+_t2 = P["T2"]
+_t3 = P["T3"]
+FEED_X = _t2[0] - 10.0 - 6.0
+FEED_A = (FEED_X, (_t2[1] - 2.5 + _t3[1] - 2.5) / 2)
+FEED_B = (FEED_X, (_t2[1] + 2.5 + _t3[1] + 2.5) / 2)

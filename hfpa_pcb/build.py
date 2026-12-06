@@ -224,6 +224,23 @@ def main():
         print(f"  {a[0]}.{a[1]}-{a[2]}.{a[3]:<4} {da:6.1f} | {db:6.1f} | {da - db:+5.1f}"
               f"   ({b[0]}.{b[1]}-{b[2]}.{b[3]})")
 
+    # sciezki drenow przez punkty rozdzialu (dlugosc Manhattan, jak przyszla sciezka)
+    def man(p0, p1):
+        return abs(p0[0] - p1[0]) + abs(p0[1] - p1[1])
+
+    def loc(r, n):
+        v = pads[(r, n)]
+        return (pcbnew.ToMM(v.x) - PL.ORIGIN[0], pcbnew.ToMM(v.y) - PL.ORIGIN[1])
+    fa, fb = PL.FEED_A, PL.FEED_B
+    rows = [("Q.D -> punkt rozdzialu", man(loc("Q1", "3"), fa), man(loc("Q2", "3"), fb)),
+            ("rozdzial -> T2 (A: T2.1, B: T2.3)", man(fa, loc("T2", "1")), man(fb, loc("T2", "3"))),
+            ("rozdzial -> T3 (A: T3.1, B: T3.3)", man(fa, loc("T3", "1")), man(fb, loc("T3", "3")))]
+    print("dreny przez punkty rozdzialu (Manhattan, mm):  A  |  B")
+    for name, da, db in rows:
+        print(f"  {name:<36} {da:6.1f} | {db:6.1f} | {da - db:+5.1f}")
+        if abs(da - db) > 0.05:
+            errors.append(f"asymetria drenow: {name}")
+
     board.Save(pcb_path)
     n_fp = len([f for f in fps if not f.IsBoardOnly()])
     print(f"zapisano {pcb_path}")
