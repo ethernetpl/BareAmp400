@@ -63,6 +63,13 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
 | `HF_PA_2xHT20340S_BOM.csv` | BOM (separator `;`): wartość, footprint, specyfikacja, przykładowy MPN |
 | `podglad_schematu.png` | podgląd poglądowy (własny render, nie eksport z KiCad) |
 
+
+## Rev. H (2026-12-06, etap place)
+* Q1/Q2 i R1–R3 montowane w oknach wyciętych w PCB, taby na miedzianym rozpraszaczu pod płytką.
+  Footprinty: `HF_PA:TO-247-3_Cutout` i `HF_PA:TO-220-2_Cutout`, pady SMD na F.Cu, bez otworów (nóżki przycięte
+  do ok. 7,5 mm i lutowane płasko; oś nóżek HT20340S jest ok. 0,45 mm nad F.Cu przy płytce 1,6 mm).
+* Geometria TO-220-2 wzięta z biblioteki KiCada: przed zamówieniem sprawdź w karcie PWR220T-20 nóżki i izolację taba.
+
 ## Tor zgodny ze szkicem
 
 * **Wejście:** J1 (BNC) → tłumik Pi −4 dB / 50 Ω: R1 220 Ω, R2 24 Ω, R3 220 Ω (TO-220 20 W, na radiator).

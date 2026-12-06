@@ -7,7 +7,7 @@
 	(title_block
 		(title "Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)")
 		(date "2026-12-06")
-		(rev "G")
+		(rev "H")
 		(company "")
 		(comment 1 "Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm")
 		(comment 2 "Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)")
@@ -5602,7 +5602,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-220-2_Horizontal_TabDown"
+		(property "Footprint" "HF_PA:TO-220-2_Cutout"
 			(at 33.02 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -5702,7 +5702,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-220-2_Horizontal_TabDown"
+		(property "Footprint" "HF_PA:TO-220-2_Cutout"
 			(at 41.91 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -5804,7 +5804,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-220-2_Horizontal_TabDown"
+		(property "Footprint" "HF_PA:TO-220-2_Cutout"
 			(at 50.8 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -7505,7 +7505,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-247-3_Horizontal_TabDown"
+		(property "Footprint" "HF_PA:TO-247-3_Cutout"
 			(at 170.18 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -7611,7 +7611,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-247-3_Horizontal_TabDown"
+		(property "Footprint" "HF_PA:TO-247-3_Cutout"
 			(at 170.18 116.84 0)
 			(hide yes)
 			(show_name no)

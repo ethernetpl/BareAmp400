@@ -37,3 +37,17 @@ Notatki projektanta do recenzji rozmieszczenia (generator `hfpa_pcb/`, pozycje w
 - Okna w PCB: Q1, Q2 (korpus +0,5 mm), jedno okno na R1–R3. Footprinty THT (TO-247/TO-220 TabDown) mają otwory
   nóżek nad rozpraszaczem: przy montażu w oknie potrzebne pady SMD na nóżki albo kieszenie w rozpraszaczu (etap fp).
 - Ostrzeżenia DRC (49): sitodruk footprintów TO przecięty krawędzią okna, numery padów T2–T4 na obrysie. Kosmetyka.
+
+### Decyzje rundy 3 (werdykt recenzenta: fail)
+Runda 3 | R3-001 | blocker | przyjęta | Pady THT nóżek Q1/Q2, R1–R3 nad rozpraszaczem (zgłoszone też przeze mnie). Decyzja użytkownika: pady SMD. Nowe footprinty HF_PA:TO-247-3_Cutout (karta HT20340S s. 5–6: G 5,44, F 1,2/1,4, korpus 16,1×22,2 max, K 2,35 → nóżki ok. 0,45 mm nad F.Cu przy 1,6 mm) i HF_PA:TO-220-2_Cutout (geometria TO-220 KiCada; karty PWR220T-20 brak). Schemat rev H (tylko pole Footprint).
+Runda 3 | R3-002 | blocker | przyjęta (z korektą dowodu) | Rozpraszacz nie obejmował C9–C12 (asymetryczny powrót masy kondensatorów drenowych). Rozpraszacz 22–106 × 4–92 mm, śruby ≥ 4 mm od krawędzi. Współrzędna H7 w uwadze błędna (98, nie 100,4).
+Runda 3 | R3-003 | blocker → minor | częściowo przyjęta | Kolizji L1/H7 nie było (recenzent użył pozycji tekstu, nie otworu; luz 0,46 mm). Przyjęte: zapas ≥ 3 mm L1/L2 od H7 i C13–C16. Rozmiar footprintu toroidu: etap fp, potrzebna karta T106-26 (decyzja użytkownika).
+Runda 3 | R3-004 | blocker | przyjęta | J4 (M5, +50V) przesunięty: 17 mm środek–środek od H2 (było 11,3 mm, odstęp padów 3 mm, oczko M5 groźne).
+Runda 3 | R3-005 | major | przyjęta | T2/T3 przesunięte w prawo (x 116 → 122): korytarz 7,8 mm między C8 a T2.1/T3.1 na ścieżkę 5 mm; H10 przeniesiony poza korytarz D_B (65, 79).
+Runda 3 | R3-006 | major | odrzucona | Otwory H1–H4 stoją symetrycznie (4,4), (196,4), (4,116), (196,116), sprawdzone w pliku PCB. Recenzent wziął pozycje tekstów referencji z drc.json. Teksty H1–H10 przeniesione na F.Fab (koniec ostrzeżeń o krawędzi).
+Runda 3 | R3-007 | minor | częściowo przyjęta | C13–C16 obrócone pionowo, pady +50 V od strony szyny; J4/J5 odsunięte, korytarz x > 188 mm wolny. Osie L1/L2: zostają prostopadłe do T2–T4 (bliżej, ważniejsze); L1 i L2 równoległe, ale 70 mm od siebie.
+Runda 3 | R3-008 | minor | przyjęta | Raster T2–T3 16 → 20 mm; łańcuch C3–R6–R7–C4 wycentrowany między G_A i G_B (y = 67). L1/L2: różnica doprowadzenia DC 3,8 mm (zostaje).
+Runda 3 | R1-007 | minor | przyjęta (akcja użytkownika) | Brakujące karty: T106-26, rdzenie mat. 43/61, PWR220T-20, 3296W, 1N4148W; l7805cv.pdf do podmiany na ST.
+Runda 3 | (własna) | major | naprawiona | Commit d4c8a46 przywrócił gen.py rev F (bez R15 1k, C45 G-S, C41 330n, D3, C48 470u); każda regeneracja cofnęłaby decyzje rundy 1. gen.py przywrócony z dad1d70 (rev G) + zmiany rev H. filecheck: 85 elementów, 33 sieci, identical: True.
+
+## Runda 4 (etap place, bramka DRC: pass, 0 błędów, 19 ostrzeżeń sitodruku)

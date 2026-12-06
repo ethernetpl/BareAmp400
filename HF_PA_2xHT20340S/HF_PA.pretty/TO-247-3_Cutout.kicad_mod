@@ -1,0 +1,165 @@
+(footprint "TO-247-3_Cutout"
+	(version 20241229)
+	(generator "hfpa_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "TO-247-3L w oknie PCB, tab (zrodlo) na rozpraszaczu pod plytka; nozki przyciete do ok. 7,5 mm i lutowane plasko na polach SMD (os nozek K = 2,35 mm nad spodem obudowy, czyli ok. 0,45 mm nad F.Cu przy plytce 1,6 mm). 1=G 2=S 3=D. Wymiary: karta HT20340S Rev1.1 s. 5-6")
+	(tags "TO-247 cutout heatsink smd leads")
+	(property "Reference" "REF**"
+		(at 0 4.3 0)
+		(layer "F.SilkS")
+		(uuid "b0b30fa8-1283-5fe0-bd10-9e210da267cc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TO-247-3_Cutout"
+		(at 0 -16 0)
+		(layer "F.Fab")
+		(uuid "93132b93-f34f-5ea0-9803-6da7fa456147")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2502239e-abfb-5fe9-ae98-479df8ab3ba8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0444eda1-e180-5d18-8a96-b3dc7d8e34bd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -1.75 -3.0)
+		(end 12.63 3.0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "8b8c8251-41a2-537f-af9c-8c034dd2fa6a")
+	)
+	(fp_rect
+		(start -1.75 -3.0)
+		(end 12.63 3.0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "57da75f4-cdf7-5789-9484-9ee2f0c332e7")
+	)
+	(fp_rect
+		(start -2.61 -27.23)
+		(end 13.49 -5.03)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "f16b0c0a-6897-55dd-9f6a-df7b52ce3600")
+	)
+	(fp_rect
+		(start -0.6 -5.03)
+		(end 0.6 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "58c7fac7-2651-598a-8475-ad542f7467a1")
+	)
+	(fp_rect
+		(start 4.84 -5.03)
+		(end 6.04 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "7ea43939-1ca9-5863-a438-bcc90e7f11cf")
+	)
+	(fp_rect
+		(start 10.28 -5.03)
+		(end 11.48 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "18075f27-d8bd-5c48-80e4-e5ca37c67b0a")
+	)
+	(fp_rect
+		(start -3.0 -27.6)
+		(end 13.9 3.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "4b028cc4-cf11-541c-9b89-333505ce9c40")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "04e35ba5-97cb-527c-bf44-bb14ef9c218a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at 0 0)
+		(size 2.5 5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "cfe04bcd-4e2c-5656-8d29-f45ad1afda92")
+	)
+	(pad "2" smd roundrect
+		(at 5.44 0)
+		(size 2.5 5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "448bc026-af33-5a91-a197-a55ced1a8fdf")
+	)
+	(pad "3" smd roundrect
+		(at 10.88 0)
+		(size 2.5 5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "9f4bebb6-86a0-57c6-982c-c1c2cc0c31eb")
+	)
+	(embedded_fonts no)
+)

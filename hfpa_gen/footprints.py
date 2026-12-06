@@ -5,7 +5,7 @@ from kicad import uid, q, pretty
 FP_VERSION = '20241229'
 
 
-def _fp(name, descr, tags, pads, body, crt, ref_y, val_y, notes=()):
+def _fp(name, descr, tags, pads, body, crt, ref_y, val_y, notes=(), fab=()):
     o = ['(footprint %s (version %s) (generator "hfpa_gen") (generator_version "1.0") (layer "F.Cu")' % (q(name), FP_VERSION),
          '(descr %s) (tags %s)' % (q(descr), q(tags))]
     ef = '(effects (font (size 1 1) (thickness 0.15)))'
@@ -19,6 +19,9 @@ def _fp(name, descr, tags, pads, body, crt, ref_y, val_y, notes=()):
         x1, y1, x2, y2, q(uid('fp'))))
     o.append('(fp_rect (start %s %s) (end %s %s) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid %s))' % (
         x1, y1, x2, y2, q(uid('fp'))))
+    for (fx1, fy1, fx2, fy2) in fab:
+        o.append('(fp_rect (start %s %s) (end %s %s) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid %s))' % (
+            fx1, fy1, fx2, fy2, q(uid('fp'))))
     cx1, cy1, cx2, cy2 = crt
     o.append('(fp_rect (start %s %s) (end %s %s) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid %s))' % (
         cx1, cy1, cx2, cy2, q(uid('fp'))))
@@ -60,6 +63,25 @@ def write_all(d):
             [('1', -10, 0, 6, 6), ('2', 10, 0, 6, 6)],
             (-14, -8, 14, 8), (-14.5, -8.5, 14.5, 8.5), -9.5, 9.5,
             notes=[('1', -10, -4.2), ('2', 10, -4.2)]),
+        # Montaz w oknie PCB (rev H): tab na rozpraszaczu pod plytka, nozki przyciete i lutowane plasko na F.Cu.
+        # TO-247-3L wg karty HT20340S s. 5-6: raster G 5,44; nozka F 1,2 (max 1,4); korpus A 16,1 x B 22,2 max.
+        # Okno w PCB rysuje generator plytki (hfpa_pcb/placement.py): korpus + 0,5 mm.
+        'TO-247-3_Cutout': _fp(
+            'TO-247-3_Cutout', 'TO-247-3L w oknie PCB, tab (zrodlo) na rozpraszaczu pod plytka; nozki przyciete do ok. 7,5 mm '
+            'i lutowane plasko na polach SMD (os nozek K = 2,35 mm nad spodem obudowy, czyli ok. 0,45 mm nad F.Cu przy '
+            'plytce 1,6 mm). 1=G 2=S 3=D. Wymiary: karta HT20340S Rev1.1 s. 5-6', 'TO-247 cutout heatsink smd leads',
+            [('1', 0, 0, 2.5, 5), ('2', 5.44, 0, 2.5, 5), ('3', 10.88, 0, 2.5, 5)],
+            (-1.75, -3.0, 12.63, 3.0), (-3.0, -27.6, 13.9, 3.3), 4.3, -16,
+            fab=[(-2.61, -27.23, 13.49, -5.03), (-0.6, -5.03, 0.6, 2.5), (4.84, -5.03, 6.04, 2.5), (10.28, -5.03, 11.48, 2.5)]),
+        # TO-220-2 (R1-R3, PWR220T-20): geometria z biblioteki KiCada TO-220-2 (raster 5,08, korpus 10,1 x 15,75);
+        # karty PWR220T-20 brak w review/datasheets: sprawdzic dlugosc i szerokosc nozek przed zamowieniem.
+        'TO-220-2_Cutout': _fp(
+            'TO-220-2_Cutout', 'TO-220-2 (rezystor mocy) w oknie PCB, tab na rozpraszaczu pod plytka; nozki przyciete i '
+            'lutowane plasko na polach SMD. Geometria wg TO-220-2 KiCada; potwierdzic w karcie PWR220T-20',
+            'TO-220 cutout heatsink smd leads',
+            [('1', 0, 0, 2.0, 4.0), ('2', 5.08, 0, 2.0, 4.0)],
+            (-1.5, -2.5, 6.58, 2.5), (-2.9, -19.9, 8.0, 2.8), 3.8, -12,
+            fab=[(-2.51, -19.51, 7.59, -3.76), (-0.42, -3.76, 0.42, 2.0), (4.66, -3.76, 5.5, 2.0)]),
         'Coax_Pigtail_Pads': _fp(
             'Coax_Pigtail_Pads', 'Pola pod przylutowanie kabla koncentrycznego: 1 = żyła, 2 = ekran (dwa pola)',
             'coax pigtail',

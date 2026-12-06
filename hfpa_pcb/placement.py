@@ -49,11 +49,12 @@ P = {
     "R11": (QX + 2.5, Y1 + 7.5, 90, "F"),
     "R12": (QX - 2.5, Y2 + 7.5, 90, "F"),
     "R13": (QX + 2.5, Y2 + 7.5, 90, "F"),
-    # lancuch tlumiacy G_A - C3 - R6 - R7 - C4 - G_B (pionowo, na lewo od okna Q2)
-    "C3": (72.0, 50.0, 270, "F"),
-    "R6": (72.0, 57.5, 270, "F"),
-    "R7": (72.0, 66.5, 270, "F"),
-    "C4": (72.0, 73.5, 270, "F"),
+    # lancuch tlumiacy G_A - C3 - R6 - R7 - C4 - G_B (pionowo, na lewo od okna Q2), srodek y = 67
+    # (polowa miedzy siecia G_A ok. 47 i G_B ok. 87): C3.1-R10.1 i C4.2-R12.1 maja te sama dlugosc (R3-008)
+    "C3": (72.0, 55.0, 270, "F"),
+    "R6": (72.0, 62.5, 270, "F"),
+    "R7": (72.0, 71.5, 270, "F"),
+    "C4": (72.0, 78.5, 270, "F"),
 
     # --- tranzystory (okna nad rozpraszaczem) ---
     "Q1": (QX, Y1, 0, "F"),
@@ -70,25 +71,26 @@ P = {
     "C12": (101.0, Y2 + 8.0, 90, "F"),
 
     # --- dlawiki: osie prostopadle do T2/T3/T4 ---
-    "L1": (110.0, 20.0, 90, "F"),       # 1=D_A (dol, y=30), 2=+50V (gora)
-    "L2": (110.0, 104.0, 270, "F"),     # 1=D_B (gora, y=94), 2=+50V (dol)
-    "C13": (121.5, 7.5, 0, "F"),
-    "C14": (121.5, 12.5, 0, "F"),
-    "C15": (121.5, 116.5, 180, "F"),
-    "C16": (121.5, 111.5, 180, "F"),
+    "L1": (113.0, 20.0, 90, "F"),       # 1=D_A (dol, y=30), 2=+50V (gora); >=3 mm od H7 (R3-003)
+    "L2": (113.0, 104.0, 270, "F"),     # 1=D_B (gora, y=94), 2=+50V (dol)
+    "C13": (127.0, 16.0, 270, "F"),
+    "C14": (131.0, 16.0, 270, "F"),
+    "C15": (127.0, 108.0, 90, "F"),
+    "C16": (131.0, 108.0, 90, "F"),
 
-    # --- Guanella 1:4: T2 nad T3, wejscia z lewej, wyjscia z prawej ---
-    "T2": (116.0, AXIS - 8.0, 0, "F"),
-    "T3": (116.0, AXIS + 8.0, 0, "F"),
+    # --- Guanella 1:4: T2 nad T3, wejscia z lewej, wyjscia z prawej; raster 20 mm (R3-008),
+    # korytarz 7,8 mm miedzy C8 a T2.1/T3.1 na sciezke 5 mm (R3-005) ---
+    "T2": (122.0, AXIS - 10.0, 0, "F"),
+    "T3": (122.0, AXIS + 10.0, 0, "F"),
 
     # --- balun i wyjscie ---
     "T4": (166.0, AXIS, 0, "F"),
     "J2": (186.0, AXIS - 2.5, 0, "F"),
 
-    # --- zasilanie +50 V (prawy gorny rog) ---
-    "J4": (188.0, 12.0, 0, "F"),
-    "J5": (188.0, 30.0, 0, "F"),
-    "C48": (176.0, 12.0, 180, "F"),
+    # --- zasilanie +50 V (prawy gorny rog); J4 17 mm od H2 (R3-004), korytarz x > 188 wolny (R3-007) ---
+    "J4": (182.0, 14.0, 0, "F"),
+    "J5": (182.0, 30.0, 0, "F"),
+    "C48": (168.0, 12.0, 180, "F"),
 
     # --- bias i PTT (lewy dolny rog, poza rozpraszaczem) ---
     "J3": (16.0, 113.0, 0, "F"),
@@ -120,34 +122,34 @@ def _bank(first, x0, y, pitch=3.6, rot=270):
 # Banki blokady DC (12 x 10 nF na linie). Wspolna szyna OUT w srodku bloku, TLT na zewnatrz.
 # OA: wiersz C17-C22 (1=TLT_OA u gory), wiersz C23-C28 (1=OUT_A u gory).
 # OB: wiersz C35-C40 (1=TLT_OB u gory), wiersz C29-C34 (1=OUT_B u gory).
-BANK_X = 134.0
+BANK_X = 140.0
 _bank(17, BANK_X, AXIS - 18.0)
 _bank(23, BANK_X, AXIS - 13.0)
 _bank(35, BANK_X, AXIS + 13.0)
 _bank(29, BANK_X, AXIS + 18.0)
 
 # Oznaczenia przeniesione z sitodruku na F.Fab (gesty bank, opis bloku na sitodruku).
-HIDE_REF = {f"C{i}" for i in range(17, 41)}
+HIDE_REF = {f"C{i}" for i in range(17, 41)} | {f"H{i}" for i in range(1, 11)}
 BANK_LABELS = [("C17-C22 / C23-C28", BANK_X + 9.0, AXIS - 22.5),
                ("C35-C40 / C29-C34", BANK_X + 9.0, AXIS + 22.5)]
 
 # --- obrys: okna w PCB nad rozpraszaczem (x0, y0, x1, y1) ---
-# Q: korpus TO-247 w footprincie x -2.55..13.45, y -26.08..-5.03 (+0,5 mm luzu).
+# Q: korpus TO-247 (HF_PA:TO-247-3_Cutout, max wg karty) x -2.61..13.49, y -27.23..-5.03 (+0,5 mm luzu).
 # R: korpus TO-220 x -2.51..7.59, y -19.51..-3.76 (+0,5 mm luzu), jedno okno na R1-R3.
 WINDOWS = [
-    (QX - 3.05, Y1 - 26.6, QX + 13.95, Y1 - 4.5),
-    (QX - 3.05, Y2 - 26.6, QX + 13.95, Y2 - 4.5),
+    (QX - 3.11, Y1 - 27.73, QX + 13.99, Y1 - 4.53),
+    (QX - 3.11, Y2 - 27.73, QX + 13.99, Y2 - 4.53),
     (31.0 - 3.01, Y1 - 20.0, 55.0 + 8.09, Y1 - 3.3),
 ]
 
 # Rozpraszacz miedziany pod plytka (tylko rysunek na Dwgs.User; B.Cu = masa dociskana).
-SPREADER = (24.0, 6.0, 102.0, 77.0)
+SPREADER = (22.0, 4.0, 106.0, 92.0)  # R3-002: obejmuje Q2, C9-C12; sruby >= 4 mm od krawedzi
 
 # Otwory montazowe (footprint tylko na plytce, pad = GND): naroza + sruby rozpraszacza.
 HOLES = {
     "H1": (4.0, 4.0), "H2": (196.0, 4.0), "H3": (4.0, 116.0), "H4": (196.0, 116.0),
     "H5": (28.0, 12.0), "H6": (68.0, 12.0), "H7": (98.0, 12.0),
-    "H8": (70.0, 32.0), "H9": (28.0, 72.0), "H10": (98.0, 74.0),
+    "H8": (70.0, 32.0), "H9": (28.0, 72.0), "H10": (65.0, 79.0),  # H10 poza korytarzem D_B (R3-005)
 }
 HOLE_FP = "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
 
