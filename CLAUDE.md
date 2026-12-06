@@ -40,18 +40,69 @@ zostaną nadpisane przy kolejnym uruchomieniu `gen.py`. Dlatego:
   ręcznie przez użytkownika (regulamin planu konsumenckiego Google nie obejmuje automatycznego wywoływania agy).
 
 ## Decyzje użytkownika, których NIE zmieniasz bez nowego dowodu
-- Schemat ma pozostać zgodny z odręcznym szkicem. Jedyny dodatek: R10–R13 (bramki 2×4,7 Ω równolegle) i elementy z rev. C–G.
+- Schemat ma pozostać zgodny z odręcznym szkicem. Jedyny dodatek: R10–R13 (bramki 2×4,7 Ω równolegle) i elementy z rev. C–F.
 - Brak diod Zenera na bramkach (usunięte celowo; analiza w README projektu, sekcja „Uwagi audytu rev. E, których nie wdrożono").
 - Wspólna sieć +50V (L1, L2 osobno) wynika z topologii Guanella: dreny są połączone DC przez T2/T3.
 - L7805 bez dodatkowego obciążenia minimalnego; wzorzec klasy sieci `+50V` jest poprawny w KiCad 10.
 - Q1 i Q2 mają ten sam symbol i footprint (brak wersji lustrzanej); Q2 jest tylko graficznie odbity.
-- Tłumik wejściowy −4 dB (220/24/220 Ω) zostaje; sterowanie ograniczone do 12–15 W (decyzja użytkownika, runda 1,
-  2026-12-06). Zgłoszenie recenzenta bez nowego dowodu = odrzucona.
+- OTWARTA decyzja użytkownika: tłumik wejściowy −4 dB (220/24/220 Ω) a margines VGS (+10 V max) lub tłumik −6 dB.
+  Nie zmieniaj sam. Jeśli recenzent to zgłosi, oznacz `do użytkownika` i przedstaw liczby.
+
+## Etap `place`: rozmieszczenie elementów (robisz Ty, recenzuje Gemini)
+Zakres: obrys płytki, rozmieszczenie wszystkich elementów, przypisanie sieci, klasy sieci i reguły. NIE routing
+ścieżek (zostaje użytkownikowi, albo osobnemu etapowi `pcb`). Wytyczne: `review/PLACEMENT_RULES.md`.
+
+Jak to zrobić (pracujesz na komputerze użytkownika z KiCadem 10, więc możesz testować):
+1. Wybierz metodę po sprawdzeniu, co jest dostępne:
+   a. **Generator PCB w Pythonie** (`hfpa_pcb/`, analogiczny do `hfpa_gen`): czyta netlistę
+      (`kicad-cli sch export netlist`), footprinty z biblioteki KiCada
+      (`C:\Program Files\KiCad\10.0\share\kicad\footprints\*.pretty`) i z `HF_PA.pretty`, a pozycje z
+      jednego pliku `hfpa_pcb/placement.py` (ref → x, y, obrót, strona w mm). Zapisuje
+      `HF_PA_2xHT20340S.kicad_pcb` z obrysem `Edge.Cuts`, przypisanymi sieciami i klasami sieci z `.kicad_pro`.
+   b. **API KiCada** (`pcbnew` w dołączonym Pythonie KiCada) albo MCP `kicad-mcp-pro`, jeśli działają na tej wersji.
+   Wybierz jedną, zbuduj najpierw minimalny przypadek (2 elementy), sprawdź, że `kicad-cli pcb drc` i
+   `kicad-cli pcb render` go wczytują, dopiero potem całość. Nie zgaduj formatu pliku: porównuj z plikiem
+   wzorcowym zapisanym przez KiCada.
+2. Po każdej wersji WYRENDERUJ płytkę i obejrzyj obraz sam (Read na PNG), sprawdź symetrię, kolizje i strefy.
+3. Plik PCB jest wynikiem generatora do czasu, gdy użytkownik zacznie routing ręcznie. Wtedy generator
+   jest zamknięty (nadpisałby jego pracę): powiedz to użytkownikowi przed regeneracją i po utworzeniu ścieżek
+   nie regeneruj bez zgody.
+4. Brama etapu `place`: plik wczytuje się w kicad-cli; DRC bez błędów (nieprowadzone połączenia są oczekiwane i
+   ignorowane); zgodność ze schematem (84 elementy, wszystkie sieci przypisane); brak kolizji courtyardów;
+   wszystko w obrysie.
+5. Jeśli czegoś nie da się zrobić wiarygodnie, napisz wprost i zaproponuj, co zrobi użytkownik w KiCadzie.
+
+## Etap `route`: routing (robisz Ty, recenzuje Gemini, potem poprawia użytkownik)
+Zakres: ścieżki, poligony, przelotki i strefy na płytce po etapie `place`. Wytyczne: `review/ROUTING_RULES.md`.
+Warunek startu: etap `place` zamknięty; BRIEF.md ma warstwy, grubość miedzi i możliwości producenta
+(brakujące pola: zapytaj, zanim zaczniesz).
+Metoda:
+1. Priorytety (w tej kolejności): masa (strefa GND na B.Cu + przelotki zszywające, źródła Q1/Q2) → drenowe
+   i zasilające (`RF_HiPwr`, `Power_50V`: jawne szerokie segmenty i poligony wyliczone z pozycji padów) →
+   bramki i symetria → transformatory i banki C17–C40 → bias i PTT. Nie używaj autoroutera dla sieci RF i mocy.
+   Dla sieci małej mocy autorouter wolno tylko wtedy, gdy da się go uruchomić i kontrolować klasy sieci.
+2. Wykonuj w generatorze (`hfpa_pcb/routing.py` obok `placement.py`) tak, by wynik był powtarzalny, albo przez
+   API/MCP KiCada, jeśli działa. Po każdej partii: DRC, render, obejrzenie obrazu (Read na PNG).
+3. Policz i zapisz w `review/log.md`: długości sieci bramek i drenów obu połówek (symetria), szerokości względem
+   prądu (10 A DC na gałąź, miedź z BRIEF.md), odstępy dla 50 V.
+4. Strefy: wypełnij przed DRC (sprawdź `kicad-cli pcb drc -h`, czy jest opcja wypełnienia stref; jeśli nie,
+   zapisz plik ze strefami wypełnionymi inną drogą). Brama `route`: DRC = 0 błędów, nieprowadzone połączenia = 0,
+   zgodność ze schematem.
+5. Gdy kolejne rundy nie zbliżają do pass (np. 2 rundy bez poprawy), nie ciągnij do 5: zakończ i przekaż
+   płytkę użytkownikowi z listą otwartych punktów.
+6. **Przekazanie (handoff):** na końcu zapisz `review/HANDOFF.md` (co zrobiono, kluczowe liczby, kompromisy,
+   słabe punkty, co sprawdzić ręcznie), zrób commit z tagiem `handoff-to-user` i powiedz użytkownikowi, że
+   generator PCB jest zamknięty. Od tej chwili NIE regeneruj pliku PCB.
+7. Po poprawkach użytkownika: `/pcb-loop pcb B` robi recenzję jego wersji (DRC, rendery, Gemini). Zmian w pliku
+   PCB nie wprowadzasz sam; zgłaszasz użytkownikowi listę poprawek do wykonania w KiCadzie, chyba że
+   wyraźnie poprosi, żebyś je zastosował.
 
 ## Etapy
 1. `sch`: schemat. Brama: ERC = 0 błędów. Recenzja: poprawność elektryczna, noty aplikacyjne, zasilanie.
 2. `fp`: footprinty i BOM (HT20340S TO-247-3L, własne footprinty uzwojeń w HF_PA.pretty).
-3. `pcb`: rozmieszczenie, reguły, routing. Brama: DRC = 0 błędów i zgodność ze schematem.
+3. `place`: rozmieszczenie elementów (patrz wyżej). Brama: DRC bez błędów, parity ze schematem.
+3b. `route`: routing wykonany przez Ciebie, potem przekazanie użytkownikowi. Brama: DRC = 0 błędów, brak nieprowadzonych połączeń.
+3c. `pcb`: recenzja płytki po poprawkach użytkownika (DRC, rendery, Gemini). Brama: DRC = 0 błędów i zgodność ze schematem.
 4. `fab`: eksport Gerberów dopiero po przeglądzie człowieka.
 
 Aktualny etap: **sch**.

@@ -3,7 +3,9 @@
 
 Uzycie (z katalogu projektu, obok pliku .kicad_pro):
     python tools/make_review_pack.py --stage sch --round 1
-    python tools/make_review_pack.py --stage pcb --round 2
+    python tools/make_review_pack.py --stage place --round 1   # rozmieszczenie (bez routingu)
+    python tools/make_review_pack.py --stage route --round 1   # routing Claude
+    python tools/make_review_pack.py --stage pcb --round 1     # recenzja plytki po Twoich poprawkach
 
 Kazdy krok kicad-cli jest "best effort": porazka jednego eksportu nie przerywa reszty,
 status trafia do manifest.json. Jesli krok sie nie udaje, sprawdz: kicad-cli <polecenie> -h
@@ -38,20 +40,23 @@ def find_kicad_cli() -> str:
     return sorted(found)[-1]
 
 
-def count_severity(node, acc):
-    """Rekurencyjnie liczy obiekty z polem 'severity' (format JSON z ERC/DRC)."""
+def count_severity(node, acc, ignore=()):
+    """Rekurencyjnie liczy obiekty z polem 'severity' (format JSON z ERC/DRC).
+    Klucze z listy ignore sa pomijane (np. unconnected_items na etapie rozmieszczenia)."""
     if isinstance(node, dict):
         sev = node.get("severity")
         if isinstance(sev, str):
             acc[sev] = acc.get(sev, 0) + 1
-        for v in node.values():
-            count_severity(v, acc)
+        for k, v in node.items():
+            if k in ignore:
+                continue
+            count_severity(v, acc, ignore)
     elif isinstance(node, list):
         for v in node:
-            count_severity(v, acc)
+            count_severity(v, acc, ignore)
 
 
-def read_counts(path: Path):
+def read_counts(path: Path, ignore=()):
     if not path.exists():
         return None
     try:
@@ -59,13 +64,17 @@ def read_counts(path: Path):
     except Exception as e:  # noqa: BLE001
         return {"parse_error": str(e)}
     acc = {}
-    count_severity(data, acc)
+    count_severity(data, acc, ignore)
+    if ignore and isinstance(data, dict):
+        for k in ignore:
+            if isinstance(data.get(k), list):
+                acc[f"ignored_{k}"] = len(data[k])
     return acc
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["sch", "fp", "pcb"], default="sch")
+    ap.add_argument("--stage", choices=["sch", "fp", "place", "route", "pcb"], default="sch")
     ap.add_argument("--round", type=int, default=1)
     ap.add_argument("--project-dir", default=None,
                     help="folder z plikiem .kicad_pro (domyslnie: wykrywany automatycznie)")
@@ -121,9 +130,9 @@ def main() -> int:
                           str(sch)], pack / "schematic.pdf")
 
     # --- plytka ---
-    if args.stage == "pcb":
+    if args.stage in ("place", "route", "pcb"):
         if not pcb.exists():
-            sys.exit(f"Etap pcb, ale brak {pcb}")
+            sys.exit(f"Etap {args.stage}, ale brak {pcb}")
         run("drc", [cli, "pcb", "drc", "--format", "json", "--severity-all",
                     "--schematic-parity", "--all-track-errors",
                     "--output", str(pack / "drc.json"), str(pcb)], pack / "drc.json")
@@ -131,13 +140,21 @@ def main() -> int:
             run(f"render_{side}", [cli, "pcb", "render", "--side", side, "--width", "1800",
                                    "--height", "1200", "--output", str(pack / f"board_{side}.png"),
                                    str(pcb)], pack / f"board_{side}.png")
+        run("placement_csv", [cli, "pcb", "export", "pos", "--format", "csv", "--units", "mm",
+                              "--output", str(pack / "placement.csv"), str(pcb)],
+            pack / "placement.csv")
         run("pcb_pdf", [cli, "pcb", "export", "pdf", "--layers",
                         "F.Cu,B.Cu,F.SilkS,B.SilkS,Edge.Cuts",
                         "--output", str(pack / "board_layers.pdf"), str(pcb)],
             pack / "board_layers.pdf")
 
     # --- brief, log, notatki projektu, BOM ze specyfikacja, footprinty projektu ---
-    for name in ("BRIEF.md", "log.md"):
+    names = ["BRIEF.md", "log.md"]
+    if args.stage in ("place", "route", "pcb"):
+        names.append("PLACEMENT_RULES.md")
+    if args.stage in ("route", "pcb"):
+        names += ["ROUTING_RULES.md", "HANDOFF.md"]
+    for name in names:
         src = work / "review" / name
         if src.exists():
             shutil.copy2(src, pack / name)
@@ -147,7 +164,7 @@ def main() -> int:
     for bom_extra in sorted(root.glob("*_BOM.csv")):
         shutil.copy2(bom_extra, pack / "bom_with_specs.csv")
         break
-    if args.stage in ("fp", "pcb"):
+    if args.stage in ("fp", "place", "route", "pcb"):
         for mod in sorted(root.glob("*.pretty/*.kicad_mod")):
             shutil.copy2(mod, pack / f"footprint_{mod.name}")
     ds_dir = work / "review" / "datasheets"
@@ -171,8 +188,10 @@ def main() -> int:
     if erc is None or "parse_error" in (erc or {}):
         errors = 1
         gate["note_erc"] = "brak lub nieczytelny erc.json: traktuje jako blad"
-    if args.stage == "pcb":
-        drc = read_counts(pack / "drc.json")
+    if args.stage in ("place", "route", "pcb"):
+        # Na etapie rozmieszczenia nieprowadzone polaczenia (unconnected_items) sa oczekiwane.
+        ignore = ("unconnected_items",) if args.stage == "place" else ()
+        drc = read_counts(pack / "drc.json", ignore)
         gate["drc"] = drc
         d_err = (drc or {}).get("error", 0)
         if drc is None or "parse_error" in (drc or {}):

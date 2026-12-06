@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-06', rev='G',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-05', rev='F',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -252,13 +252,12 @@ J3 = s.part('Conn_01x03_R', 'J3', '+12V/PTT/GND', 5, 74,
             fp='TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal',
             Spec='1=+12V 2=PTT (zwierany do masy przy TX) 3=GND')
 fpos(J3, (4.5, 70.2, 0, None), (4.5, 71.4, 0, None))
-s.wire(J3.p('1'), (10 * U, 73 * U), (10 * U, 70 * U), (11 * U, 70 * U))  # rev G: D3 (polaryzacja) 11..14, dodana na końcu
-s.wire((14 * U, 70 * U), (24 * U, 70 * U))
-s.power('+12V', (15 * U, 70 * U)); s.power('PWR_FLAG', (21.5 * U, 70 * U))
+s.wire(J3.p('1'), (10 * U, 73 * U), (10 * U, 70 * U), (24 * U, 70 * U))
+s.power('+12V', (10 * U, 70 * U)); s.power('PWR_FLAG', (15 * U, 70 * U))
 s.wire(J3.p('2'), (9 * U, 74 * U)); s.label('PTT', (9 * U, 74 * U))
 s.wire(J3.p('3'), (9 * U, 75 * U), (9 * U, 77 * U))
 s.gnd((9 * U, 77 * U))
-C9 = s.part('C', 'C?', '330n', 19, 71.5, fp=FP_C0805, Spec='X7R 50 V; wejście L7805, CI = 0,33 uF wg karty (rev G)')
+C9 = s.part('C', 'C?', '10n', 19, 71.5, fp=FP_C0805, Spec='X7R 50 V')
 s.gnd(C9.p('2'))
 U1 = s.part('L7805_TO220', 'U?', 'L7805CV', 27, 70, fp='Package_TO_SOT_THT:TO-220-3_Vertical', MPN='ST L7805CV',
             Spec='TO-220; tab = GND (pin 2) podniesiony diodą w nóżce GND - NIE łączyć z masą/radiatorem bez izolacji')
@@ -278,10 +277,10 @@ Q3 = s.part('Q_PMOS_GDS', 'Q?', 'IRF9520N', 48, 71, rot=90, fp='Package_TO_SOT_T
 fpos(Q3, (48, 66.9, 0, None), (48, 68.0, 0, None))
 s.wire(U1.p('3'), Q3.p('3'))
 R14 = s.part('R', 'R?', '47k', 41, 71.5, fp=FP_R0805, Spec='0,125 W 0805; S-G, domyślnie wyłączony')
-C13 = s.part('C', 'C?', '10n', 45, 74.5, fp=FP_C0805, Spec='X7R 50 V, bramka-źródło Q3 (rev G: bez impulsu biasu przy włączaniu +12V)')
+C13 = s.part('C', 'C?', '10n', 45, 74.5, fp=FP_C0805, Spec='X7R 50 V, bramka-masa (wg szkicu)')
 s.wire(R14.p('2'), Q3.p('1'))
-s.wire(C13.p('2'), (45 * U, 77.5 * U)); s.label('V_BIAS_IN', (45 * U, 77.5 * U))  # rev G: C45 G-S zamiast G-masa
-R15 = s.part('R', 'R?', '1k', 48, 74.5, fp=FP_R0805, Spec='0,125 W 0805; rev G: 1k (VGS Q3 ok. -4,9 V przy PTT, VGS(th) max -4 V)')
+s.gnd(C13.p('2'))
+R15 = s.part('R', 'R?', '10k', 48, 74.5, fp=FP_R0805, Spec='0,125 W 0805')
 D3 = s.part('D', 'D?', '1N4148W', 48, 78.5, rot=270, fp=FP_SOD123, MPN='1N4148W', Spec='blokuje napięcie z linii PTT')
 fpos(D3, (49.2, 78, 0, 'left'), (49.2, 79.2, 0, 'left'))
 s.wire(R15.p('2'), D3.p('2'))
@@ -308,13 +307,9 @@ s.text('PTT zwarte do masy → %s załącza ok. 5,6 V na trymery RV1/RV2 → bra
        'Iq bez sterowania: oba trymery na minimum, potem RV1 (Q1) i RV2 (Q2); suma ok. 1,2 A.\n'
        '390 Ω nad trymerami ogranicza napięcie bramek do ok. 4,1 V (zabezpieczenie przy pierwszym uruchomieniu).' % (Q3.ref, R16.ref, R17.ref), 3, 84, 1.1)
 
-CB = s.part('C_Polarized', 'C?', '470u', 99, 60.5, fp='Capacitor_THT:CP_Radial_D18.0mm_P7.50mm',
-            Spec='elektrolit 470 uF 100 V, 105 °C, Ø18 mm, raster 7,5 mm (rev G, jak C15 470 uF w EVB HT20340S); ESR tłumi rezonans z przewodami',
-            MPN='do dobrania (etap fp)')
-# rev G: dioda zabezpieczająca przed odwrotną polaryzacją +12V (J3.1 -> anoda, katoda -> +12V)
-DP = s.part('D', 'D3', '1N4148W', 12.5, 70, rot=0, fp=FP_SOD123, MPN='1N4148W',
-            Spec='rev G: ochrona przed odwrotną polaryzacją +12V (prąd ok. 15 mA); potwierdzić IF/IFSM w karcie')
-fpos(DP, (12.5, 68.4, 0, None), (12.5, 71.8, 0, None))
+CB = s.part('C_Polarized', 'C?', '100u', 99, 60.5, fp='Capacitor_THT:CP_Radial_D12.5mm_P5.00mm',
+            Spec='elektrolit 100 V, 105 °C, standardowy (ESR ok. 0,1-0,3 ohm tłumi rezonans z indukcyjnością przewodów)',
+            MPN='np. Panasonic EEU-FC2A101 / Nichicon UPW2A101MPD')
 fpos(CB, (98.2, 60.1, 0, 'right'), (98.2, 61.3, 0, 'right'))
 # ======================================================================= NOTES
 s.text('UWAGI (szczegóły: README.md)', 86, 70, 1.5, True)
@@ -324,8 +319,7 @@ s.text('1. HT20340S nie ma wersji lustrzanej: Q1 i Q2 mają identyczne wyprowadz
        '    przy 40 MHz (karta katalogowa). Charakteryzowany od 10 MHz - sprawdzić pasma 160/80 m.\n'
        '3. TLT 1:4 przy 50 V: ok. 12,5 Ω d-d, moc nasycenia rzędu 340-370 W.\n'
        '4. Dreny Q1/Q2 są zwarte DC przez linie TLT (T3 → TLT_MID → T2) - oba dławiki zasilane ze wspólnej sieci +50V.\n'
-       '5. Tab L7805 (TO-220) = pin GND, podniesiony diodą %s - montować bez połączenia z masą.\n'
-       '6. Tłumik -4 dB (decyzja użytkownika): sterowanie max 12-15 W. Przy 20 W szczyt na bramce ok. +9,9 V (limit +10 V).' % D2.ref, 86, 73, 1.1)
+       '5. Tab L7805 (TO-220) = pin GND, podniesiony diodą %s - montować bez połączenia z masą.' % D2.ref, 86, 73, 1.1)
 
 # ======================================================================= finalize & write
 s.shift(3 * U, 0)

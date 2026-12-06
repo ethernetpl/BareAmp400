@@ -1,0 +1,38 @@
+{
+  "round": 2,
+  "stage": "sch",
+  "verdict": "pass",
+  "summary": "Poprawki rev. G usunęły krytyczne błędy z rundy 1 (R15=1 kΩ dla Q3, przepięcie C45 na G-S Q3, C41=330 nF, C48=470 µF, dodanie D3 na +12V), a topologia T1-T4 i połączenia pinów są zgodne z datasheetami; pozostają drobne braki w datasheetach i BOM (część odroczona do etapu fp) oraz rozbieżność opisu 600 W względem limitu ~350 W dla TLT 1:4 przy 50 V.",
+  "findings": [
+    {
+      "id": "R1-007",
+      "severity": "minor",
+      "category": "needs-datasheet",
+      "where": "review/datasheets/, D1-D3, U1, R1-R3, RV1-RV2, L1-L2, T1-T4, C17-C40",
+      "problem": "W review/datasheets/ nadal brakuje wymaganych i zalecanych kart katalogowych (w tym 1N4148W.pdf potrzebnej po dodaniu D3 w rev. G), a plik l7805cv.pdf nadal zawiera 32-bajtowy nagłówek MIME przed %PDF i pochodzi od Akyga semi zamiast ST wskazanego w BOM.",
+      "evidence": "BRIEF.md (linia 12) wymaga 1N4148W.pdf, a bom_with_specs.csv (linia 16) dla nowej diody D3 w szereg z +12V wprost wskazuje 'potwierdzić IF/IFSM w karcie' (prąd udarowy ładowania C41=330 nF i C44=10 µF przez U1 przy załączeniu +12V). W review/datasheets/ oraz review/pack/ nadal brak 1N4148W.pdf, PWR220T-20.pdf, 3296W.pdf, T106-26.pdf, Fair-Rite (mat. 43/61) oraz C3225C0G2J103J.pdf. Plik l7805cv.pdf zaczyna się od 32 bajtów 'application/pdf; charset=binary\\n' przed '%PDF-1.7' (blokuje standardowe parsery PDF) i opisuje Akyga semi L7805CV (m.in. PO=4 W, zakres TJ -20..+125 °C) zamiast ST L7805CV (bom_with_specs.csv linia 41).",
+      "suggested_fix": "Dodaj do review/datasheets/ plik 1N4148W.pdf (z konkretnym MPN producenta) w celu weryfikacji IFSM dla D3, a przed etapem fp dołącz PWR220T-20.pdf, 3296W.pdf, T106-26.pdf, Fair-Rite_43_61.pdf, C3225C0G2J103J.pdf oraz czysty plik ST L7805CV.pdf bez nagłówka MIME.",
+      "confidence": "high"
+    },
+    {
+      "id": "R1-010",
+      "severity": "minor",
+      "category": "bom",
+      "where": "R4, R5, R6, R7, C1-C4, C13-C16, R8-R13 / bom_with_specs.csv",
+      "problem": "Nadal (odroczone do etapu fp zgodnie z log.md i BRIEF.md) R4/R5 mają w netliście i BOM wartość '60' zamiast E96 '60.4', a krytyczne elementy RF nie mają podanych MPN.",
+      "evidence": "W bom_with_specs.csv (linie 29-30) oraz netlist.net R4, R5 mają wartość '60' (uwaga: 'w szeregu E96: 60,4 ohm'), R6, R7 mają '10' w obudowie R_2816_7142Metric (3 W) bez MPN, a C1-C4, C13-C16, R4-R13 oraz D1-D3 nie mają konkretnych MPN producenta. Przy sterowaniu ograniczonym do 12-15 W (uwaga 6 na schemacie) moc tracona na R4/R5 spada do ok. 1,19 W/szt., a na R6/R7 do ok. 1,78 W/szt. (przy 15 W wejścia).",
+      "suggested_fix": "Na etapie fp zmień wartość R4/R5 na 60.4 (lub potwierdź rezystor 60 Ω), dobierz konkretne MPN bezindukcyjnych rezystorów mocy R4-R7 (zwłaszcza dla R6/R7 w obudowie 2816 3 W lub 2x równolegle) oraz uzupełnij MPN dla C1-C4, C13-C16, R8-R13 i D1-D3.",
+      "confidence": "high"
+    },
+    {
+      "id": "R2-001",
+      "severity": "minor",
+      "category": "other",
+      "where": "J2 (/RF_OUT), T2, T3, BRIEF.md",
+      "problem": "Opis projektu w BRIEF.md i wartość złącza J2 deklarują wyjście 600 W, podczas gdy przekładnia wyjściowego TLT 1:4 (12,5 Ω dren-dren) przy zasilaniu 50 V fizycznie ogranicza liniową moc wyjściową do ok. 350 W.",
+      "evidence": "BRIEF.md (linia 5) podaje 'ok. 600 W wyjścia', a J2 w netlist.net i schematic.pdf ma wartość 'RF OUT 600W'. Jednocześnie T2/T3 jako Guanella 1:4 obciążają dreny Q1/Q2 rezystancją 12,5 Ω d-d. Przy VDD=50 V i Vds(sat)≈3 V maksymalna amplituda składowej podstawowej między drenami wynosi ok. 2*(50-3)=94 V_pk (66,5 V_rms), co daje P_max = 66,5^2 / 12,5 ≈ 353 W (zgodnie z uwagą 3 na schemacie: 'moc nasycenia rzędu 340-370 W'). Uzyskanie 600 W liniowo przy 50 V wymagałoby obciążenia ok. 7 Ω d-d (np. TLT 1:9). Kondensatory blokady DC (12x10 nF C0G 630 V na linię: I_RF ≈ 0,29 A_rms/szt. przy 600 W, V_RF ≈ 2,6 V_rms przy 1,8 MHz + 50 V DC) mają duży zapas zarówno dla 350 W, jak i 600 W.",
+      "suggested_fix": "Ujednolić specyfikację mocy w BRIEF.md i opisie J2 do realnego limitu ~350 W dla TLT 1:4 przy 50 V (albo traktować 600 W wyłącznie jako zapas prądowy elementów na wypadek silnego przesterowania/kompresji lub zmiany TLT w kolejnej rewizji).",
+      "confidence": "high"
+    }
+  ]
+}

@@ -36,11 +36,37 @@ i nie zakładasz, że coś jest poprawne tylko dlatego, że narzędzie nie zgło
 - Zgodność z możliwościami producenta (podane w BRIEF.md).
 - Uwaga: z obrazów oceniasz tylko to, co naprawdę widać. Geometrię mierzalną weryfikuje DRC.
 
+
+## Lista kontrolna: etap `place` (rozmieszczenie, bez routingu)
+Wejście dodatkowe: `placement.csv` (pozycje, obroty, strony), `board_top.png`/`board_bottom.png`, `board_layers.pdf`,
+`PLACEMENT_RULES.md`, `drc.json` (nieprowadzone połączenia są oczekiwane i nie są uwagą).
+- Oceń zgodność z `PLACEMENT_RULES.md`: strefy, symetria Q1/Q2 i obu połówek (porównaj liczbowo współrzędne
+  z `placement.csv`), położenie T1-T4, L1/L2, banków C17-C40, C5-C12, tłumika, biasu, złączy.
+- Policz: odległości drenów od C5-C12 i od T2/T3, długości przyszłych ścieżek (z pozycji pinów), symetrię względem osi.
+- Sprawdź: elementy poza obrysem, nakładające się courtyardy, orientację footprintów (pin 1, kierunek obudowy),
+  izolację U1 od masy, dostęp do trymerów RV1/RV2 i do mocowania.
+- Wskaż, które połączenia będą krytyczne dla routingu (pętla drenu, powrót prądu, masy Q) i czy rozmieszczenie
+  zostawia na nie miejsce (szerokość 5 mm, odstęp 1,0 mm).
+- Nie oceniaj jeszcze poligonów ani przelotek, jeśli ich nie ma. Z obrazów oceniaj tylko to, co widać; liczby
+  bierz z `placement.csv`.
+
+
+## Lista kontrolna: etap `route` (routing wykonany przez Claude'a)
+Wejście dodatkowe: `ROUTING_RULES.md`, `HANDOFF.md` (jeśli istnieje), `drc.json` (tu nieprowadzone połączenia SĄ błędem),
+`placement.csv`, rendery i PDF warstw, `log.md` z liczbami (długości, szerokości, obliczenia prądowe).
+- Oceń zgodność z `ROUTING_RULES.md`: symetria połówek A/B (sprawdź liczby z logu i z geometrii), pętla drenu,
+  źródła Q1/Q2 i masa, szerokości względem 10 A DC, odstępy 50 V, izolacja taba U1, bias poza RF.
+- Zweryfikuj obliczenia prądowe Claude'a (szerokość, miedź, przyrost temperatury); zgłoś błędne założenia.
+- Wskaż ścieżki biegnące równolegle do siebie na dużej długości (sprzężenie), cięcia płaszczyzny masy, brak
+  przelotek zszywających tam, gdzie powinny być, zwężenia na ścieżkach mocy.
+- Oceń `HANDOFF.md`: czy lista słabych punktów jest kompletna i szczera; dopisz brakujące.
+- Dla etapu `pcb` (po poprawkach użytkownika) stosuj tę samą listę do jego wersji płytki.
+
 ## Wymagany format wyjścia
 ```json
 {
   "round": 1,
-  "stage": "sch",
+  "stage": "sch | fp | place | route | pcb",
   "verdict": "pass | fail",
   "summary": "jedno zdanie",
   "findings": [

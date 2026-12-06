@@ -1,6 +1,6 @@
 ---
-description: Pętla senior (Claude) i junior (Gemini, płatne konto). Użycie /pcb-loop <sch|fp|pcb> B
-argument-hint: <sch|fp|pcb> B
+description: Pętla senior (Claude) i junior (Gemini, płatne konto). Użycie /pcb-loop <sch|fp|place|route|pcb> B
+argument-hint: <sch|fp|place|route|pcb> B
 ---
 
 Argumenty: $ARGUMENTS (domyślnie `sch B`).
@@ -9,6 +9,21 @@ Przeczytaj `CLAUDE.md`, `review/BRIEF.md` i `HF_PA_2xHT20340S/README.md`. Jeśli
 `DO UZUPEŁNIENIA`, a dotyczą bieżącego etapu, zapytaj o nie użytkownika przed startem.
 Sprawdź, czy w `review/datasheets/` są pliki z listy w `review/datasheets/README.txt`.
 Jeśli brakuje HT20340S, powiedz to głośno: bez datasheetu recenzja pinów i napięć jest niewiarygodna.
+
+**Etap `place` (rozmieszczenie):** przed rundą 1 sprawdź `review/PLACEMENT_RULES.md` i dane mechaniczne w BRIEF.md.
+Jeśli pola `DO UZUPEŁNIENIA` (wymiary płytki, rozpraszacz, radiator, obudowa) są puste, zapytaj o nie. Potem
+zbuduj plik PCB według sekcji „Etap `place`" w CLAUDE.md (generator `hfpa_pcb/` albo API KiCada), wyrenderuj
+płytkę i obejrzyj ją sam, zanim poprosisz o recenzję. W kroku 1 zamiast regeneracji schematu uruchom swoją
+regenerację PCB; w kroku 4 zmieniaj `hfpa_pcb/placement.py`. Pozostałe kroki bez zmian. Brama `place`:
+DRC bez błędów (nieprowadzone połączenia ignorowane).
+
+**Etap `route` (routing):** warunek: `place` zamknięty i uzupełnione dane z BRIEF.md (warstwy, miedź, możliwości
+producenta). Trasuj według `review/ROUTING_RULES.md` i sekcji „Etap `route`" w CLAUDE.md. W kroku 1 uruchom swoją
+regenerację PCB, DRC i obejrzyj render; w kroku 4 zmieniaj `hfpa_pcb/routing.py`. Brama `route`: DRC = 0 błędów
+i brak nieprowadzonych połączeń. Po zakończeniu wykonaj przekazanie (handoff) z CLAUDE.md i napisz użytkownikowi,
+że dalej poprawia płytkę sam, a `/pcb-loop pcb B` zrecenzuje jego wersję.
+**Etap `pcb`:** dotyczy płytki poprawionej ręcznie. Nie regeneruj niczego i nie edytuj pliku PCB; po recenzji podaj
+użytkownikowi listę poprawek.
 
 N = numer rundy (zacznij od 1; jeśli istnieją `review/findings_roundK.json`, N = K+1).
 

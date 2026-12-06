@@ -24,7 +24,9 @@ i recenzent da wynik `pass`.
 6. [Uruchomienie pętli](#6-uruchomienie-pętli-każda-runda-krok-po-kroku)
 7. [Gdy coś nie działa](#7-gdy-coś-nie-działa)
 8. [Zasady i ograniczenia](#8-zasady-i-ograniczenia)
-9. [Co dalej: footprinty i PCB](#9-co-dalej-footprinty-i-pcb)
+9. [Rozmieszczenie elementów na PCB](#9-rozmieszczenie-elementów-na-pcb-claude-rozmieszcza-gemini-recenzuje)
+10. [Routing: Claude trasuje, Ty poprawiasz](#10-routing-claude-trasuje-ty-poprawiasz)
+11. [Co dalej](#11-co-dalej)
 
 ---
 
@@ -193,11 +195,64 @@ JSON) jako `review\findings_roundN.json`.
 * **To pomoc, nie certyfikat.** ERC, DRC i dwa modele AI nie wyłapią wszystkich błędów. Przed zamówieniem płytek i
   pierwszym włączeniem 50 V zrób własny przegląd; to układ 600 W.
 
-## 9. Co dalej: footprinty i PCB
+## 9. Rozmieszczenie elementów na PCB: Claude rozmieszcza, Gemini recenzuje
 
-* Po zamknięciu etapu `sch` uruchom `/pcb-loop fp B` (footprinty, BOM, własne footprinty uzwojeń).
-* Przed etapem `pcb` uzupełnij w `review\BRIEF.md` warstwy, wymiary, producenta i jego możliwości, potem utwórz
-  płytkę w KiCadzie (*Tools → Update PCB from Schematic*). Rozmieszczenie RF i routing wykonuj sam w KiCadzie;
-  Claude i Gemini recenzują wynik (`/pcb-loop pcb B`, bramka DRC).
-* Po utworzeniu PCB każda zmiana schematu przez generator wymaga ponownie *Update PCB from Schematic* i sprawdzenia
-  listy zmian w oknie aktualizacji.
+Po zamknięciu schematu (ERC = 0, `verdict: pass`) możesz uruchomić etap rozmieszczenia: `/pcb-loop place B`.
+
+**Co robi:** Claude tworzy plik płytki (`HF_PA_2xHT20340S.kicad_pcb`): obrys, wszystkie 84 elementy na pozycjach
+wynikających z `review/PLACEMENT_RULES.md`, przypisane sieci i klasy sieci. Sam renderuje płytkę i ogląda ją,
+potem tworzy paczkę (`placement.csv` z pozycjami, rendery, PDF warstw, DRC), a Gemini recenzuje rozmieszczenie
+(symetria Q1/Q2, pętle drenów, bank blokady DC, izolacja L7805, dostęp do trymerów itd.). Claude poprawia pozycje
+i powtarza, aż recenzent da `pass` albo minie 5 rund.
+
+**Czego NIE robi:** nie prowadzi ścieżek i nie rysuje poligonów. To robi kolejny etap `route` (sekcja 10).
+Nieprowadzone połączenia (ratsnest) są na tym etapie oczekiwane i brama `place` je ignoruje.
+
+**Przed startem uzupełnij w `review/BRIEF.md`** sekcję „Dane mechaniczne do rozmieszczenia": wymiary płytki,
+rozpraszacz miedziany, radiator, obudowa, otwory montażowe. Bez tego Claude zapyta, zamiast zgadywać.
+
+**Ważne:**
+* Format pliku `.kicad_pcb` jest złożony, a w moim środowisku nie było KiCada, więc kod rozmieszczania
+  nie jest jeszcze napisany ani przetestowany. Claude na Twoim komputerze zbuduje go sam i sprawdzi na
+  prawdziwym KiCadzie (`kicad-cli`, renderowanie). Pierwsza runda może więc zająć więcej czasu i wymagać Twoich
+  odpowiedzi.
+* Plik PCB jest wynikiem generatora do chwili, gdy zaczniesz ręczny routing. Potem generator jest zamknięty
+  (nadpisałby Twoją pracę); Claude ma Cię o tym uprzedzić.
+* Rozmieszczenie 600 W / 50 V / RF zawsze wymaga Twojego przeglądu w KiCadzie. Gemini ocenia to, co da się
+  zmierzyć z pozycji i renderów, a nie zachowanie układu w pracy.
+
+## 10. Routing: Claude trasuje, Ty poprawiasz
+
+Po zamknięciu `place` uruchom `/pcb-loop route B`.
+
+**Co robi Claude:** trasuje płytkę według `review/ROUTING_RULES.md`. Sieci RF i mocy (drenowe, +50V, masa) robi
+deterministycznie z pozycji padów: szerokie segmenty i poligony, strefa masy na dolnej warstwie, przelotki
+zszywające, symetryczne połówki A i B. Sieci małej mocy (bias, PTT) trasuje prostymi ścieżkami; autoroutera
+używa tylko dla nich i tylko jeśli da się go kontrolować. Po każdej partii robi DRC, render i oglądy obraz.
+Gemini recenzuje wynik (symetria, pętla drenu, zapas prądowy, powrót prądu, odstępy 50 V, izolacja L7805).
+
+**Brama etapu `route`:** DRC = 0 błędów **i brak nieprowadzonych połączeń**, zgodność ze schematem.
+
+**Przekazanie Tobie (handoff):** na końcu Claude zapisuje `review/HANDOFF.md` (co zrobiono, długości i szerokości
+kluczowych sieci, obliczenia prądowe, kompromisy, słabe punkty, co sprawdzić ręcznie) i robi commit z tagiem
+`handoff-to-user`. Od tej chwili generator PCB jest zamknięty i płytkę poprawiasz Ty w KiCadzie.
+Gdy skończysz poprawki: `/pcb-loop pcb B`. Claude i Gemini zrecenzują Twoją wersję (DRC, rendery, uwagi),
+ale pliku PCB nie zmieniają sami; dostajesz listę poprawek do wykonania.
+
+**Przed startem uzupełnij** w `review/BRIEF.md` sekcję „Dane do routingu" (warstwy, grubość miedzi, producent,
+dopuszczalny przyrost temperatury, montaż). Bez tego Claude zapyta.
+
+**Czego się spodziewać:**
+* To jest pierwsza, kompletna wersja do poprawienia, nie gotowy projekt do produkcji. Największy zysk jest po
+  stronie masy, szerokich ścieżek mocy i symetrii; to zwykle najżmudniejsza część.
+* Plik `.kicad_pcb` jest złożony, a w moim środowisku nie było KiCada, więc generator routingu nie jest jeszcze
+  napisany ani przetestowany. Claude zbuduje go na Twoim komputerze i sprawdzi na prawdziwym KiCadzie.
+* Jeśli po 2 rundach brak poprawy, Claude nie ciągnie do 5, tylko przekazuje płytkę z listą otwartych punktów.
+* Zachowanie układu RF (stabilność, nagrzewanie, pętle) zawsze wymaga Twojej oceny i pomiarów po zbudowaniu.
+
+## 11. Co dalej
+
+* Kolejność etapów: `sch` → `fp` → `place` → `route` → Twoje poprawki → `pcb` (recenzja Twojej wersji).
+* Gerbery i zamówienie dopiero po własnym przeglądzie. To układ 600 W na 50 V.
+* Po utworzeniu PCB każda zmiana schematu przez generator wymaga w KiCadzie *Tools → Update PCB from Schematic*
+  i sprawdzenia listy zmian w oknie aktualizacji.
