@@ -15,3 +15,25 @@ Runda 1 | R1-008 | minor | przyjęta | C41 10 nF → 330 nF (CI = 0,33 µF w war
 Runda 1 | R1-009 | minor | przyjęta | C48 100 µF → 470 µF/100 V, Ø18 mm (EVB HT20340S: C15 470 µF, karta s. 4). Decyzja użytkownika.
 Runda 1 | R1-010 | minor | odroczona (etap fp) | Moce R4/R5 (1,58 W przy 2 W) i R6/R7 (2,38 W przy 3 W) przy 20 W wejścia oraz brak MPN to kwestia BOM/footprintów. Przy sterowaniu 12–15 W zapas rośnie. Wartość „60” przy notce E96 60,4 Ω: kosmetyka.
 Runda 1 | R1-011 | minor | do użytkownika → nie wdrożono | Rezystory upływowe RF_OUT/BIAS_A/B: użytkownik ich nie wybrał.
+
+Runda 2 (sch) | R1-007, R1-010, R2-001 | minor | bez zmian | Werdykt recenzenta: pass. Minory dotyczą BOM/kart (etap fp).
+
+## Runda 3 (etap place, bramka DRC: pass, 0 błędów; nieprowadzone połączenia ignorowane)
+
+Notatki projektanta do recenzji rozmieszczenia (generator `hfpa_pcb/`, pozycje w `hfpa_pcb/placement.py`):
+- Q1/Q2 w tej samej orientacji, połówka B = przesunięcie połówki A o 40 mm w dół (README, wariant 2).
+  Symetria punktowa z jednym footprintem (bez lustrzanego) wymusza skrzyżowanie bramki z drenem jednej połówki
+  (kolejność G-S-D odwraca się względem wejścia/wyjścia). Przy przesunięciu krzyżowania nie ma, a T1 (y = 68)
+  i T2/T3 (y = 58) leżą na osiach, więc odległości pin–pin obu połówek są równe (raport `build.py`: różnica 0,0 mm;
+  wyjątek: Q.D → L1/L2 +4,2 mm, doprowadzenie DC).
+- Guanella T2/T3: z dwoma identycznymi footprintami `Coax_Line_4Pad` (porządek padów 1-2-4-3) układ połączeń
+  D_A (T2.1, T3.1), D_B (T2.3, T3.3), TLT_MID (T2.4–T3.2) nie jest płaski przy żadnym ułożeniu; wersja lustrzana T3
+  przenosi problem na stronę wyjść (TLT_MID a TLT_OB). Potrzebne jedno skrzyżowanie: mostek na B.Cu albo
+  skrzyżowanie końcówek linii w powietrzu. Wybrane ułożenie: wyjścia w kolejności OA, MID, MID, OB (bez krzyżowania),
+  skrzyżowanie D_A/D_B przy wejściach.
+- +50 V: J4/C48 w prawym górnym rogu, L1 u góry, L2 u dołu. Szyna do L2 omija tor RF z prawej strony
+  (J2 odsunięty od krawędzi, korytarz x > 191 mm) albo wymaga skrzyżowania toru RF; do decyzji przy routingu.
+- BIAS_A (RV1 w strefie bias, R8/C46 przy G_A) musi raz przeciąć tor wejściowy (krótki mostek DC na B.Cu).
+- Okna w PCB: Q1, Q2 (korpus +0,5 mm), jedno okno na R1–R3. Footprinty THT (TO-247/TO-220 TabDown) mają otwory
+  nóżek nad rozpraszaczem: przy montażu w oknie potrzebne pady SMD na nóżki albo kieszenie w rozpraszaczu (etap fp).
+- Ostrzeżenia DRC (49): sitodruk footprintów TO przecięty krawędzią okna, numery padów T2–T4 na obrysie. Kosmetyka.

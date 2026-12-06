@@ -11,9 +11,10 @@ w JSON. Ty decydujesz, co przyjąć. Odpowiadasz po polsku.
 - `review/`: BRIEF, prompt recenzenta, datasheety, paczka `pack/`, uwagi `findings_roundN.json`, `log.md`.
 
 ## Projekt w skrócie (szczegóły: HF_PA_2xHT20340S/README.md i review/BRIEF.md)
-Wzmacniacz mocy KF push-pull, 2× HT20340S, ok. 600 W wyjścia, zasilanie +50 V. Gotowy jest tylko schemat
-(rev F, 1 arkusz A3, 84 elementy, 32 sieci). PCB jeszcze nie istnieje. Schemat nigdy nie przeszedł pełnego ERC
-w KiCadzie, więc pierwsza bramka ERC może pokazać błędy formalne. To normalne: napraw je.
+Wzmacniacz mocy KF push-pull, 2× HT20340S, ok. 600 W wyjścia, zasilanie +50 V. Schemat rev G
+(1 arkusz A3, 85 elementów, 33 sieci). PCB: rozmieszczenie z generatora `hfpa_pcb/` (etap place).
+ERC schematu: pass (runda 2). PCB generujesz: `"C:/Program Files/KiCad/10.0/bin/python.exe" hfpa_pcb/build.py HF_PA_2xHT20340S`
+(ma kończyć się `ERRORS: 0`); opis w `hfpa_pcb/README.md`.
 
 ## Jak zmieniać schemat (WAŻNE)
 Źródłem prawdy jest generator. Plik `*.kicad_sch` jest wynikiem, a ręczne zmiany w nim lub w KiCadzie
@@ -105,7 +106,7 @@ Metoda:
 3c. `pcb`: recenzja płytki po poprawkach użytkownika (DRC, rendery, Gemini). Brama: DRC = 0 błędów i zgodność ze schematem.
 4. `fab`: eksport Gerberów dopiero po przeglądzie człowieka.
 
-Aktualny etap: **sch**.
+Aktualny etap: **place** (sch zamknięty w rundzie 2: ERC pass, recenzent pass).
 
 ## Pętla (komenda `/pcb-loop <etap> B`)
 Tryb B (płatne konto Gemini): tworzysz paczkę i `review/NEXT_PROMPT.txt`, użytkownik uruchamia

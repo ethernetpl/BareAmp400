@@ -109,7 +109,8 @@ def main() -> int:
 
     def run(name, cmd, output: Path, ok_codes=(0,)):
         try:
-            p = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+            p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                               errors="replace", timeout=600)
             with log.open("a", encoding="utf-8") as f:
                 f.write(f"\n$ {' '.join(cmd)}\nexit={p.returncode}\n{p.stdout}\n{p.stderr}\n")
             # ERC/DRC zwracaja kod != 0 przy naruszeniach tylko z --exit-code-violations;

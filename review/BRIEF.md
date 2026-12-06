@@ -35,13 +35,18 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
 Schemat jest generowany przez `hfpa_gen/gen.py` (odtwarza pliki KiCada bajt w bajt). Poprawki schematu wprowadza
 się w generatorze, a nie ręcznie w pliku `.kicad_sch`.
 
-## Dane mechaniczne do rozmieszczenia (DO UZUPEŁNIENIA przed etapem `place`)
-- **Wymiary płytki (max dł. × szer.) i grubość, liczba warstw, miedź:**
-- **Rozpraszacz miedziany pod Q1/Q2:** wymiary, grubość, sposób mocowania (śruby, odstępy):
-- **Radiator (tłumik R1–R3, ewentualnie Q1/Q2):** wymiary, położenie względem płytki:
-- **Obudowa:** wymiary wnętrza, położenie złączy (J1 BNC, J2 wyjście, J3, J4/J5) względem ścian:
-- **Otwory montażowe płytki (liczba, średnica, miejsca):**
-- **Strona montażu elementów THT (nawijane transformatory i dławiki):**
+## Dane mechaniczne do rozmieszczenia (decyzje użytkownika 2026-12-06)
+- **Płytka:** 200 × 120 mm, FR-4 1,6 mm, 2 warstwy, miedź 70 µm (2 oz). B.Cu = masa.
+- **Q1/Q2:** montaż w OKNACH wyciętych w PCB; tab (źródło) bezpośrednio na miedzianym rozpraszaczu pod płytką.
+  (Wariant „tab na płytce + przelotki” odrzucony: Rth(j-c) 0,5 °C/W, ok. 160–200 W strat na tranzystor,
+  przez FR-4 z przelotkami ok. 1,5–2 K/W → +250–350 K.) Wymiary rozpraszacza: DO POTWIERDZENIA
+  (na rysunku Dwgs.User: 78 × 71 mm, x 24–102, y 6–77 we współrzędnych płytki; grubość, materiał, gwinty M3).
+- **R1–R3:** w oknie nad tym samym rozpraszaczem (izolacja taba PWR220T-20: brak karty, DO POTWIERDZENIA).
+- **U1 (L7805):** poza rozpraszaczem, bez radiatora masy (tab = pin GND podniesiony diodą D1).
+- **Złącza:** J1 BNC na lewej krawędzi; J2 (pigtail) po prawej, 14 mm od krawędzi (korytarz na szynę +50 V);
+  J4/J5 (M5) i C48 w prawym górnym rogu; J3 przy dolnej krawędzi po lewej.
+- **Otwory:** 4 × M3 w narożnikach + 6 × M3 rozpraszacza (H5–H10), pad = GND.
+- **Strona THT:** wszystkie elementy (THT i nawijane) na wierzchu.
 
 ## Dane do routingu (DO UZUPEŁNIENIA przed etapem `route`)
 - **Liczba warstw i stackup (propozycja: 2 warstwy, B.Cu = masa):**
