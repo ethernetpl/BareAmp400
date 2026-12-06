@@ -1,0 +1,11 @@
+# pliki odtwarzalne
+review/pack/
+review/NEXT_PROMPT.txt
+sch.pkl
+netlist.txt
+__pycache__/
+*.pyc
+*.bak
+*-backups/
+fp-info-cache
+*.kicad_prl

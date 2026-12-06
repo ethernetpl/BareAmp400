@@ -1,0 +1,147 @@
+# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. F)
+
+Schemat w KiCad 10, wierne odwzorowanie odręcznego szkicu. Jedyny dodatek względem szkicu to
+rezystory bramkowe 2×4,7 Ω równolegle przy każdej bramce (R10‖R11, R12‖R13).
+Wersja A (`HF_PA_600W`: 1:9, bifilar, AO3401A, opcje z Forte) nie jest już aktualna.
+Rev. C względem rev. B: kondensatory przy trymerach (C46, C47) mają 10 nF zamiast 100 nF.
+
+Rev. F v2: pliki projektu są identyczne z rev. F. Paczka zawiera dodatkowo generator `hfpa_gen/`
+(skrypty Python, z których powstał projekt), który odtwarza te pliki bajt w bajt. Opis jest w
+`hfpa_gen/README.md`.
+
+Rev. F względem rev. E (po audycie rev. E):
+* R16/R17 390 Ω (0805) w szereg z trymerami RV1/RV2 od strony szyny BIAS. Maksymalne napięcie
+  na suwaku wynosi teraz ok. 5,65 V · 1000/1390 ≈ 4,1 V zamiast pełnych 5,65 V. Dla HT20340S
+  (VGS(th) do 2,9 V) to wciąż wystarcza na Iq 0,6 A, a wykluczone jest podanie na bramki napięcia
+  dającego lawinowy prąd drenu, gdy trymer stoi przy pierwszym uruchomieniu w górnym położeniu;
+* C48 100 µF / 100 V (elektrolit THT, Ø12,5 mm) przy J4, między +50V a GND. Bez rezystora
+  szeregowego: ESR zwykłego elektrolitu (ok. 0,1–0,3 Ω) wystarcza do wytłumienia rezonansu
+  ceramiki z indukcyjnością przewodów. Rezystor 2,2–3,3 Ω odebrałby kondensatorowi zdolność
+  dostarczania impulsów prądu 15–20 A;
+* etykiety BIAS_A, BIAS_B i PTT na krótkich poziomych odcinkach (nie nachodzą na R8/R9/D2);
+  TLT_OA i TLT_OB na końcach magistral banków (nie nachodzą na C17/C29); odsunięte PWR_FLAG od +12V
+  i od +50V/GND;
+* netlista: 32 sieci, 84 elementy, wszystkie z footprintem.
+
+Rev. E względem rev. D (po audycie końcowym):
+* sieci +50V_A i +50V_B połączone we wspólną sieć **+50V**. Oba dławiki (L1 „A”, L2 „B”) zostają osobne,
+  każdy z własnym odsprzęganiem, ale zasilanie jest jedno. Wejście zasilania to J4 (+50V) i J5 (GND),
+  dawne trzy zaciski zastąpiono dwoma. Na schemacie przy TLT i przy zaciskach są ramki ostrzegawcze;
+* uzupełnione moce rezystorów w BOM (R8, R9, R14, R15, RV1, RV2);
+* netlista: 30 sieci, wszystkie elementy mają przypisany footprint.
+
+Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
+* jedna flaga PWR_FLAG na GND (przy J6); usunięta druga przy J3;
+* cały rysunek przesunięty o 7,62 mm w prawo, tak że nagłówki, J1 i J3 mieszczą się w ramce A3;
+* etykiety BIAS_A, BIAS_B i PTT na końcach pionowych przewodów obrócone wzdłuż przewodu;
+  pola J3 przeniesione nad złącze;
+* banki kondensatorów (C5–C12, C17–C40) w rozstawie 6,35 mm, oznaczenia w odstępach między elementami;
+* nowy footprint `HF_PA:Coax_Line_4Pad` dla T2, T3 i T4: na każdym końcu kabla żyła i ekran na
+  sąsiednich polach (5 mm), bez rozplatania ekranu. `Wound_4Pad_Large` usunięty.
+
+## Pliki
+
+| Plik | Opis |
+|---|---|
+| `HF_PA_2xHT20340S.kicad_pro` | projekt: otwórz w KiCad 10 |
+| `HF_PA_2xHT20340S.kicad_sch` | schemat, 1 arkusz A3 |
+| `HF_PA.kicad_sym`, `sym-lib-table` | symbole projektu (HT20340S, TLT, L7805, IRF9520N …) |
+| `HF_PA.pretty/`, `fp-lib-table` | footprinty: T1 (`Wound_4Pad_Small`), linie koncentryczne T2–T4 (`Coax_Line_4Pad`), dławiki L1/L2 (`Wound_2Pad_Large`), pigtail wyjścia (`Coax_Pigtail_Pads`) |
+| `HF_PA_2xHT20340S_BOM.csv` | BOM (separator `;`): wartość, footprint, specyfikacja, przykładowy MPN |
+| `podglad_schematu.png` | podgląd poglądowy (własny render, nie eksport z KiCad) |
+
+## Tor zgodny ze szkicem
+
+* **Wejście:** J1 (BNC) → tłumik Pi −4 dB / 50 Ω: R1 220 Ω, R2 24 Ω, R3 220 Ω (TO-220 20 W, na radiator).
+  Przy 20 W straty wynoszą 4,5 W, 5,7 W i 1,8 W.
+* **T1:** TLT 4:1 (50 → 12,5 Ω).
+* **Bramki:** R4‖R5 2×60 Ω 2 W (w szeregu E96 jest 60,4 Ω), C1/C2 10 nF (separacja DC), łańcuch
+  bramka–bramka C3 10 nF – R6 10 Ω – R7 10 Ω – C4 10 nF. Polaryzacja przez R8/R9 1 kΩ,
+  odsprzęgnięta C46/C47 (10 nF) i podawana z trymerów RV1/RV2 1 kΩ (zakres ograniczony do ok. 4,1 V
+  rezystorami R16/R17 390 Ω).
+* **Q1, Q2:** HT20340S. Dren → 4×100 pF (400 pF) do masy na każdą stronę.
+* **Zasilanie:** osobne dławiki L1 („A”) i L2 („B”) z odsprzęganiem 100 nF + 10 nF → wspólna sieć +50V (J4 +50V, J5 GND, C48 100 µF przy wejściu).
+* **Wyjście:** TLT 1:4 (T2, T3: Guanella, 2 linie, 3 zwoje) → blokada DC 2×(12×10 nF) → balun 1:1 T4 (3 zwoje) → J2.
+* **Bias i PTT:** +12V → L7805 (dioda D1 w nóżce GND, Vout ≈ 5,6 V, C41–C44) → IRF9520N (R14 47 kΩ S–G,
+  C45 10 nF G–masa, R15 10 kΩ + D2 do PTT) → szyna BIAS → RV1/RV2.
+
+## HT20340S – co to zmienia
+
+Według karty katalogowej: TO-247-3L, wyprowadzenia 1 = G, 2 = S, 3 = D, tył obudowy = źródło.
+VGS od −5 do +10 V, Vdd 50 V (max 55 V), VGS(th) 1,5–2,9 V, w aplikacji producenta Idq 250 mA przy 2,9 V.
+Wzmocnienie ok. 32 dB przy 40,68 MHz, pasmo specyfikowane 10–300 MHz.
+
+* **Brak wersji lustrzanej.** Q1 i Q2 to ten sam symbol i ten sam footprint z identycznymi numerami pinów.
+  Q2 jest na schemacie tylko graficznie odbity (`mirror x`), żeby rysunek wyglądał jak push-pull.
+  Na PCB są dwa sensowne ułożenia:
+  1. **Obrót o 180° (symetria punktowa).** Tranzystory leżą „nogami do siebie” albo „plecami do siebie”.
+     Kolejność wyprowadzeń jest wtedy G-S-D oraz D-S-G, więc ścieżki bramek i drenów obu połówek mają
+     tę samą długość. Transformatory T1 i T2/T3 umieść na osi symetrii.
+  2. **Obok siebie w tej samej orientacji.** Jest prościej mechanicznie, ale ścieżki bramka/dren są
+     asymetryczne. Wyrównaj ich długości, a połączenia krzyżowe prowadź po przeciwnej warstwie.
+* **VGS −5…+10 V (MRF300: −6…+10 V).** Przy biasie ok. 3 V amplituda RF na bramce może wynosić
+  najwyżej ok. 7 V szczytowo. Przy 20 W − 4 dB = 8 W na sieci bramek o impedancji ok. 12 Ω wypada ok. ±7 V
+  na bramkę, czyli dokładnie na granicy.
+* **Decyzja do podjęcia: tłumik a margines VGS.** Według szkicu tłumik ma −4 dB (220/24/220 Ω).
+  Przy 20 W daje to 7,9 W na bramkach, ok. ±6,9 V na bramkę, czyli szczytowo ok. +9,9 V przy biasie 3 V.
+  To granica +10 V z karty katalogowej. Są dwie możliwości:
+  * tłumik −6 dB: R1 = R3 = 150 Ω, R2 = 37,4 Ω (E96). Przy 20 W straty wynoszą 6,7 / 6,7 / 1,7 W
+    (TO-220 20 W wystarczą), na bramki trafia 5 W, ok. ±5,5 V;
+  * tłumik bez zmian i ograniczenie sterowania do 12–15 W.
+  Schemat zostaje zgodny ze szkicem, dopóki nie zdecydujesz.
+* **Wzmocnienie ok. 32 dB (wąskopasmowo, 40 MHz).** W szerokopasmowym układzie z obciążeniem bramek
+  ok. 12 Ω będzie niższe, ale prawdopodobnie wyższe niż przy MRF300. Zacznij od małego sterowania.
+* **Charakterystyka od 10 MHz.** Pasma 160 m i 80 m sprawdź pomiarem. Niżej rośnie wzmocnienie i ryzyko
+  niestabilności.
+* **Iq:** ustaw oba trymery na minimum, potem RV1 dla Q1 i RV2 dla Q2, razem ok. 1,2 A. Producent podaje
+  2,9 V dla 250 mA, więc 0,6 A na tranzystor będzie wymagało nieco ponad 3 V. Zakres 0–5,6 V z trymerów
+  1 kΩ to obejmuje.
+
+## Uwagi wykonawcze (bez zmian w schemacie)
+
+* **TLT 1:4 Guanella:** każda linia ma Z0 = 25 Ω (kabel 25 Ω albo 2× 50 Ω równolegle). Połączenia:
+  T2: 1=D_A, 3=D_B, 2=wyjście A, 4=środek. T3: 1=D_A, 3=D_B, 2=środek, 4=wyjście B.
+  Przy 50 V i 12,5 Ω między drenami moc nasycenia wynosi ok. 340–370 W.
+* W TLT 1:4 Guanella (dwie linie, wejścia równolegle, wyjścia szeregowo, blokada DC tylko na dwóch
+  wyjściach) dreny są połączone dla prądu stałego: D_A → T3 (1→2) → TLT_MID → T2 (4→3) → D_B.
+  Wynika to z samej topologii, dlatego oba dławiki są zasilane ze wspólnej sieci +50V z jednego zasilacza.
+  Pełną separację DC drenów dałby dopiero trzeci zestaw kondensatorów
+  blokujących w punkcie TLT_MID (między T2.4 a T3.2). Na szkicu go nie ma, więc go nie dodano.
+* **L1 i L2** przenoszą po ok. 10 A DC przy pełnej mocy. Ferryt 43/61 bez szczeliny się nasyci, dlatego
+  zaproponowano rdzeń proszkowy (np. T106-26, ok. 7 zwojów drutu 1,5 mm², 4–5 µH). Sprawdź temperaturę
+  i spadek indukcyjności pod obciążeniem.
+* **Pomiar Iq:** zworki pomiarowe w gałęziach L1/L2 nie zmierzą prądu każdego tranzystora osobno, bo
+  dreny są połączone przez linie TLT o rezystancji rzędu miliomów i prąd rozpływa się między gałęziami.
+  Iq ustawiaj więc z prądu całkowitego z zasilacza, jak opisano wyżej: najpierw RV1 przy RV2 na minimum,
+  potem RV2.
+* **L7805 w TO-220:** tab jest połączony z pinem GND, który podnosi dioda D1. Nie przykręcaj go do
+  uziemionego radiatora bez podkładki izolacyjnej.
+* **IRF9520N:** przełącza ok. 12 mA (trymery). Przy Vgs ≈ −5 V z PTT przewodzi wystarczająco.
+* **Kondensatory drenów i blokady DC:** C0G, napięcie ≥ 500 V (w BOM: 100 pF 1 kV, 10 nF 630 V).
+* Tył HT20340S to źródło, więc montaż na miedzianym rozpraszaczu z bardzo dobrą masą RF.
+  Masy kondensatorów drenowych prowadź możliwie najkrócej.
+
+## Weryfikacja
+
+Netlistę sprawdzono osobnym skryptem czytającym tylko plik `.kicad_sch`: 32 sieci, zgodne z założeniami,
+brak niepodłączonych pinów i wiszących przewodów. Skrypt sprawdza też typy pinów zasilania: na każdej sieci
+jest jeden sterownik `power_out` (+12V, +50V, GND: PWR_FLAG; V_BIAS_IN: wyjście U1), a każdy pin
+`power_in` ma sterownik. W środowisku generowania nie było KiCad, więc pełnego ERC nie uruchomiono.
+
+Nowe linie w tekstach są zapisane jako sekwencja `\n` (ukośnik + n). Tak zapisuje je sam KiCad, a po
+otwarciu wyświetla jako przejście do nowej linii. Jeśli w podglądzie pliku widać samo „n”, to podgląd
+zgubił ukośnik. Po otwarciu zrób *Inspect → ERC*. Numery MPN to przykłady do sprawdzenia dostępności.
+
+## Uwagi audytu rev. E, których nie wdrożono (uzasadnienie)
+
+* **Minimalne obciążenie L7805.** Wymóg minimalnego prądu obciążenia dotyczy stabilizatorów regulowanych
+  (np. LM317), a nie 78xx. L7805 stabilizuje bez obciążenia, a jego prąd spoczynkowy (ok. 4–6 mA) i tak
+  płynie przez nóżkę GND i diodę D1. Napięcie na C43/C44 nie wzrośnie do 10–11 V.
+* **Zenery 8,2/9,1 V na bramkach.** Pojedyncza dioda Zenera bramka–masa przewodzi w kierunku
+  przewodzenia już przy −0,7 V. Ucięłaby więc ujemną połówkę sygnału, która przy biasie ok. 3 V schodzi
+  normalnie do ok. −4 V. Wprowadziłaby też kilkaset pF pojemności na bramce. Proponowane miejsce
+  „równolegle do R4/R5” jest błędne: R4/R5 są połączone bramka–bramka (SEC_A–SEC_B), a nie bramka–masa.
+  Ochronę bramek usunięto wcześniej na Twoje życzenie.
+* **Wzorzec klasy sieci `+50V`.** W KiCad 10 (common/eda_pattern_match.cpp, kontekst CTX_NETCLASS)
+  wzorzec jest dopasowywany zarówno jako wyrażenie regularne, jak i jako maska z `*`/`?`. W masce znak `+`
+  jest traktowany dosłownie, więc `+50V` trafia w sieć +50V. Zmiana na `\+50V` nie jest potrzebna.

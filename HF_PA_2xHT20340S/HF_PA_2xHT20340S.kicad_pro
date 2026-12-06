@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "filename": "HF_PA_2xHT20340S.kicad_pro",
+    "version": 3
+  },
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "rules": {}
+    }
+  },
+  "boards": [],
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647
+      },
+      {
+        "name": "RF_HiPwr",
+        "clearance": 1.0,
+        "track_width": 5.0,
+        "via_diameter": 1.0,
+        "via_drill": 0.5,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0
+      },
+      {
+        "name": "Power_50V",
+        "clearance": 0.8,
+        "track_width": 6.0,
+        "via_diameter": 1.0,
+        "via_drill": 0.5,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1
+      }
+    ],
+    "meta": {
+      "version": 4
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "RF_HiPwr",
+        "pattern": "D_A"
+      },
+      {
+        "netclass": "RF_HiPwr",
+        "pattern": "D_B"
+      },
+      {
+        "netclass": "RF_HiPwr",
+        "pattern": "TLT_*"
+      },
+      {
+        "netclass": "RF_HiPwr",
+        "pattern": "OUT_*"
+      },
+      {
+        "netclass": "RF_HiPwr",
+        "pattern": "RF_OUT"
+      },
+      {
+        "netclass": "Power_50V",
+        "pattern": "+50V"
+      }
+    ]
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "933557eb-8826-5c4b-b901-94bcd2431cfe",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}

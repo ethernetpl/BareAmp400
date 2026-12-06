@@ -1,0 +1,398 @@
+#!/usr/bin/env python3
+"""Generates the KiCad 10 project 'HF_PA_600W' (2x MRF300 push-pull HF PA)."""
+import os, sys, json, csv
+sys.path.insert(0, os.path.dirname(__file__))
+from kicad import Sch, U, uid, SYMS, lib_symbol_text, pretty, SYMLIB_VERSION, GEN, q
+import footprints
+
+OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else 'HF_PA_2xHT20340S')
+PRJ = 'HF_PA_2xHT20340S'
+LIB = 'HF_PA'
+os.makedirs(OUT, exist_ok=True)
+
+s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-05', rev='F',
+                     company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
+                                           'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
+
+def u(x, y):
+    return (x * U, y * U)
+
+# footprints
+FP_TO220 = 'Package_TO_SOT_THT:TO-220-2_Horizontal_TabDown'
+FP_2816 = 'Resistor_SMD:R_2816_7142Metric'
+FP_2512 = 'Resistor_SMD:R_2512_6332Metric'
+FP_R1206 = 'Resistor_SMD:R_1206_3216Metric'
+FP_R0805 = 'Resistor_SMD:R_0805_2012Metric'
+FP_C0805 = 'Capacitor_SMD:C_0805_2012Metric'
+FP_C1206 = 'Capacitor_SMD:C_1206_3216Metric'
+FP_C1210 = 'Capacitor_SMD:C_1210_3225Metric'
+FP_CP10 = 'Capacitor_SMD:CP_Elec_10x10.5'
+FP_TO247 = 'Package_TO_SOT_THT:TO-247-3_Horizontal_TabDown'
+FP_SOD123 = 'Diode_SMD:D_SOD-123'
+FP_SMB = 'Diode_SMD:D_SMB'
+FP_POT = 'Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical'
+FP_M5 = 'MountingHole:MountingHole_5.3mm_M5_Pad'
+FP_HDR2 = 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical'
+FP_W4S = LIB + ':Wound_4Pad_Small'
+FP_W4L = LIB + ':Wound_4Pad_Large'
+FP_W2 = LIB + ':Wound_2Pad_Large'
+FP_COAXL = LIB + ':Coax_Line_4Pad'
+FP_COAX = LIB + ':Coax_Pigtail_Pads'
+
+# ======================================================================= RF INPUT + ATTENUATOR
+YA, YB, YM = 30, 46, 38
+
+
+def fpos(p, ref, val, hide_val=False):
+    """ref/val: (ux, uy, display_angle, just) in layout units"""
+    conv = lambda a: (90 if a == 0 else 0) if p.rot in (90, 270) else a
+    p.ref_pos = (ref[0] * U, ref[1] * U, conv(ref[2]), ref[3])
+    p.val_pos = (val[0] * U, val[1] * U, conv(val[2]), val[3]) if val else (p.X, p.Y, conv(0), None)
+    p.hide_val = hide_val
+
+
+def compact(p):
+    fpos(p, (p.X / U + 1.25, p.Y / U, 90, None), None, hide_val=True)
+
+
+def stub_label(pt, name, dx=0, dy=0, ang=0):
+    e = (pt[0] + dx * U, pt[1] + dy * U)
+    s.wire(pt, e)
+    s.label(name, e, ang)
+
+
+J1 = s.part('Conn_Coax_R', 'J1', 'RF IN ~20W', 5, 36, fp='Connector_Coaxial:BNC_Amphenol_B6252HB-NPP3G-50_Horizontal',
+            Spec='BNC 50 ohm PCB')
+fpos(J1, (5, 32.5, 0, None), (5, 33.6, 0, None))
+s.gnd(J1.p('2'))
+R1 = s.part('R', 'R?', '220', 10, 37.5, fp=FP_TO220, Spec='20 W, TO-220 grubowarstwowy bezindukcyjny, na radiator; P=4,5 W przy 20 W',
+            MPN='np. Bourns PWR220T-20-2200F')
+R2 = s.part('R', 'R?', '24', 13.5, 36, rot=90, fp=FP_TO220, Spec='20 W, TO-220 bezindukcyjny, na radiator; P=5,7 W przy 20 W',
+            MPN='np. Bourns PWR220T-20-24R0F')
+R3 = s.part('R', 'R?', '220', 17, 37.5, fp=FP_TO220, Spec='20 W, TO-220 bezindukcyjny, na radiator; P=1,8 W przy 20 W',
+            MPN='np. Bourns PWR220T-20-2200F')
+for p in (R1, R3):
+    s.gnd(p.p('2'))
+s.wire(J1.p('1'), R2.p('1'))
+s.label('RF_IN', (8 * U, 36 * U))
+T1 = s.part('Transformer_1P_1S', 'T?', 'TLT 4:1', 26, 38, fp=FP_W4S,
+            Spec='TLT 4:1 (50 -> 12,5 ohm) na rdzeniu dwuotworowym mat. 43 (np. Fair-Rite 2843002402 / BN-43-202)',
+            MPN='nawijany')
+fpos(T1, (26, 34.2, 0, None), (26, 42.3, 0, None))
+s.wire(R2.p('2'), T1.p('1'))
+s.gnd(T1.p('2'))
+s.text('WEJŚCIE RF + TŁUMIK Pi -4 dB / 50 Ω', 3, 27, 1.5, True)
+s.text('R1-R3: TO-220 na radiatorze\n(ok. 12 W strat przy 20 W)', 3, 42, 1.1)
+
+# ======================================================================= GATE NETWORK
+s.wire(T1.p('3'), (29 * U, YA * U))
+s.wire(T1.p('4'), (29 * U, YB * U))
+R4 = s.part('R', 'R?', '60', 31.5, 38, fp=FP_2512, Spec='2 W 2512 grubowarstwowy (w szeregu E96: 60,4 ohm)')
+R5 = s.part('R', 'R?', '60', 35, 38, fp=FP_2512, Spec='2 W 2512 grubowarstwowy (w szeregu E96: 60,4 ohm)')
+for p in (R4, R5):
+    s.wire((p.p('1')[0], YA * U), p.p('1'))
+    s.wire(p.p('2'), (p.p('2')[0], YB * U))
+C2 = s.part('C', 'C?', '10n', 40.5, YA, rot=90, fp=FP_C1206, Spec='C0G 100 V (separacja DC bramek)')
+C3 = s.part('C', 'C?', '10n', 40.5, YB, rot=90, fp=FP_C1206, Spec='C0G 100 V (separacja DC bramek)')
+s.wire((29 * U, YA * U), C2.p('1'))
+s.wire((29 * U, YB * U), C3.p('1'))
+s.label('SEC_A', (29.5 * U, YA * U))
+s.label('SEC_B', (29.5 * U, YB * U))
+# RC chain gate-to-gate: 10n - 10R - 10R - 10n (as in sketch)
+XR = 45
+C4 = s.part('C', 'C?', '10n', XR, 31.5, fp=FP_C1206, Spec='C0G 100 V')
+R6 = s.part('R', 'R?', '10', XR, 34.5, fp=FP_2816, Spec='3 W 2816 grubowarstwowy')
+R7 = s.part('R', 'R?', '10', XR, 41.5, fp=FP_2816, Spec='3 W 2816 grubowarstwowy')
+C5 = s.part('C', 'C?', '10n', XR, 44.5, fp=FP_C1206, Spec='C0G 100 V')
+s.wire(R6.p('2'), R7.p('1'))
+# bias injection
+R16 = s.part('R', 'R?', '1k', 49, 31.5, fp=FP_R0805, Spec='0,125 W 0805; izolacja RF zasilania bias')
+R17 = s.part('R', 'R?', '1k', 49, 44.5, fp=FP_R0805, Spec='0,125 W 0805; izolacja RF zasilania bias')
+s.wire(R16.p('2'), (49 * U, 34 * U), (50.5 * U, 34 * U)); s.label('BIAS_A', (50.5 * U, 34 * U))
+s.wire(R17.p('1'), (49 * U, 42 * U), (50.5 * U, 42 * U)); s.label('BIAS_B', (50.5 * U, 42 * U))
+# gate stoppers 2x4.7 ohm parallel
+XS = 56.5
+GS = 'rezystor bramkowy, 2x4,7 ohm równolegle; 0,25 W 1206 cienkowarstwowy'
+R8 = s.part('R', 'R?', '4.7', XS, YA, rot=90, fp=FP_R1206, Spec=GS)
+R9 = s.part('R', 'R?', '4.7', XS, YA - 2.5, rot=90, fp=FP_R1206, Spec=GS)
+R10 = s.part('R', 'R?', '4.7', XS, YB, rot=90, fp=FP_R1206, Spec=GS)
+R11 = s.part('R', 'R?', '4.7', XS, YB + 2.5, rot=90, fp=FP_R1206, Spec=GS)
+fpos(R8, (XS - 0.8, YA + 1.1, 0, None), (XS + 0.8, YA + 1.1, 0, None))
+fpos(R9, (XS - 0.8, YA - 3.6, 0, None), (XS + 0.8, YA - 3.6, 0, None))
+fpos(R10, (XS - 0.8, YB - 1.1, 0, None), (XS + 0.8, YB - 1.1, 0, None))
+fpos(R11, (XS - 0.8, YB + 3.6, 0, None), (XS + 0.8, YB + 3.6, 0, None))
+s.wire(R8.p('1'), R9.p('1')); s.wire(R8.p('2'), R9.p('2'))
+s.wire(R10.p('1'), R11.p('1')); s.wire(R10.p('2'), R11.p('2'))
+s.wire(C2.p('2'), R8.p('1'))
+s.wire(C3.p('2'), R10.p('1'))
+s.label('G_A', (43 * U, YA * U))
+s.label('G_B', (43 * U, YB * U))
+s.text('OBWÓD BRAMEK\n2x60 Ω || (10n+10 Ω+10 Ω+10n) ≈ 12 Ω', 29, 10, 1.5, True)
+
+# ======================================================================= TRANSISTORS (identical pinout, no mirror version)
+XQ = 64
+QS = 'TO-247-3L: 1=G 2=S 3=D, tył=źródło (na miedziany rozpraszacz); VGS -5...+10 V; Vdd 50 V (max 55 V)'
+Q1 = s.part('HT20340S', 'Q?', 'HT20340S', XQ, YA, fp=FP_TO247, MPN='HOLTO HT20340S', Spec=QS,
+            Datasheet='https://file01.andesource.com/dkpdf/HT20340S_datasheet_product%20Rev1.1.pdf')
+Q2 = s.part('HT20340S', 'Q?', 'HT20340S', XQ, YB, mirror=True, fp=FP_TO247, MPN='HOLTO HT20340S', Spec=QS,
+            Datasheet='https://file01.andesource.com/dkpdf/HT20340S_datasheet_product%20Rev1.1.pdf')
+fpos(Q1, (XQ + 2, YA - 0.5, 0, 'left'), (XQ + 2, YA + 0.5, 0, 'left'))
+fpos(Q2, (XQ + 2, YB - 0.5, 0, 'left'), (XQ + 2, YB + 0.5, 0, 'left'))
+XD = XQ + 1
+s.wire(R8.p('2'), Q1.p('1'))
+s.wire(R10.p('2'), Q2.p('1'))
+s.wire(Q1.p('2'), (XD * U, YM * U)); s.wire(Q2.p('2'), (XD * U, YM * U))
+s.wire((XD * U, YM * U), ((XD + 2) * U, YM * U)); s.gnd(((XD + 2) * U, YM * U))
+DA_Y, DB_Y = 20, 56
+s.wire(Q1.p('3'), (XD * U, DA_Y * U))
+s.wire(Q2.p('3'), (XD * U, DB_Y * U))
+s.text('2x HT20340S PUSH-PULL\nIq Σ ≈ 1,2 A', 55, 10, 1.5, True)
+s.text('Q2 = ten sam typ co Q1 (brak wersji\nlustrzanej) - symbol tylko odbity graficznie', 66, 48, 1.0)
+
+# drain caps 4x100p per drain (400 pF)
+dcaps = []
+for i in range(4):
+    c = s.part('C', 'C?', '100p', XD + 3 + 2.5 * i, DA_Y + 1.5, fp=FP_C1206,
+               Spec='C0G 1 kV 1206 (400 pF = 4x100 pF, min. 100 V)', MPN='np. KEMET C1206C101KDGACTU')
+    compact(c); s.gnd(c.p('2')); dcaps.append(c.ref)
+for i in range(4):
+    c = s.part('C', 'C?', '100p', XD + 3 + 2.5 * i, DB_Y - 1.5, fp=FP_C1206,
+               Spec='C0G 1 kV 1206 (400 pF = 4x100 pF, min. 100 V)', MPN='np. KEMET C1206C101KDGACTU')
+    compact(c); s.gnd(c.p('1'), rot=180); dcaps.append(c.ref)
+s.text('%s-%s, %s-%s:\n100 pF C0G 1 kV (4x100 pF/dren)' % (dcaps[0], dcaps[3], dcaps[4], dcaps[7]), XD + 2.5, 16.2, 1.0)
+
+# ======================================================================= DRAIN FEED: separate chokes A / B, common +50V
+s.label('D_A', ((XD + 12.5) * U, DA_Y * U))
+s.label('D_B', ((XD + 12.5) * U, DB_Y * U))
+LS = 'dławik zasilania drenu, ~10 A DC; np. 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (~4-5 uH) - sprawdzić nasycenie'
+for lref, net, y, side in (('L1', '+50V', DA_Y, 1), ('L2', '+50V', DB_Y, -1)):
+    L = s.part('L', 'L?', 'Dławik ' + ('A' if side > 0 else 'B'), 81.5, y, rot=90, fp=FP_W2, Spec=LS, MPN='nawijany')
+    if side > 0:
+        fpos(L, (81.5, y - 2.6, 0, None), (81.5, y - 1.5, 0, None))
+    else:
+        fpos(L, (81.5, y + 1.5, 0, None), (81.5, y + 2.6, 0, None))
+    s.wire((XD * U, y * U), L.p('1'))
+    s.wire(L.p('2'), (91 * U, y * U))
+    for i, (v, fp, sp) in enumerate((('100n', FP_C1210, 'X7R 250 V'), ('10n', FP_C1206, 'X7R 250 V'))):
+        x = 85 + 3 * i
+        if side > 0:
+            c = s.part('C', 'C?', v, x, y + 1.5, fp=fp, Spec=sp); s.gnd(c.p('2'))
+        else:
+            c = s.part('C', 'C?', v, x, y - 1.5, fp=fp, Spec=sp); s.gnd(c.p('1'), rot=180)
+    s.power(net, (91 * U, y * U))
+s.text('ZASILANIE DRENÓW: wspólne +50 V\n(osobne dławiki „A” / „B”)', 76, 10, 1.5, True)
+
+# power entry
+for j_ref, net, y in (('J4', '+50V', 59), ('J5', 'GND', 62)):
+    j = s.part('Conn_Bolt', j_ref, net, 92, y, fp=FP_M5, Spec='zacisk M5 (Keystone / oczko), przewód ≥2,5 mm2')
+    fpos(j, (89.5, y - 0.5, 0, None), (89.5, y + 0.6, 0, None))
+    s.wire(j.p('1'), (101 * U, y * U))
+    if net == 'GND':
+        s.gnd((97 * U, y * U))
+    else:
+        s.power(net, (97 * U, y * U))
+    s.power('PWR_FLAG', (101 * U, y * U))
+
+s.text('UWAGA: tylko JEDEN zasilacz 50 V.\nDreny Q1/Q2 są zwarte DC przez T2/T3.', 88, 64, 1.1, True)
+
+# ======================================================================= OUTPUT TLT 1:4 (Guanella, 2 lines)
+XT = 110
+T2 = s.part('TLT_Line', 'T?', 'TLT 1:4 linia 1', XT, 26, fp=FP_COAXL,
+            Spec='3 zw. linii Z0=25 ohm (kabel 25 ohm lub 2x50 ohm równolegle) na rdzeniu dwuotworowym mat. 61/43; Guanella 1:4: wejścia równolegle, wyjścia szeregowo',
+            MPN='nawijany')
+T3 = s.part('TLT_Line', 'T?', 'TLT 1:4 linia 2', XT, 50, fp=FP_COAXL, Spec='jak T2', MPN='nawijany')
+fpos(T3, (XT, 47.4, 0, None), (XT, 53.4, 0, None))
+for T in (T2, T3):
+    stub_label(T.p('1'), 'D_A', dx=-2, ang=180)
+    stub_label(T.p('3'), 'D_B', dx=-2, ang=180)
+s.wire(T2.p('4'), T3.p('2'))
+s.label('TLT_MID', (113 * U, 38 * U))
+s.text('UWAGA: zwarcie DC drenów\nD_A → T3 → TLT_MID → T2 → D_B\n→ wspólne +50V (nie rozdzielać)', 100.5, 34.5, 1.0, True)
+s.text('TLT WYJŚCIOWY 1:4 (Guanella, 2 linie, 3 zw.)\n12,5 Ω d-d → 50 Ω sym.', 101, 10, 1.5, True)
+
+# DC blocking banks 12 x 10n each, 2 rows of 6
+XB0 = 117
+bank = []
+for y0 in (26.5, 29.5, 49.5, 46.5):
+    for i in range(6):
+        c = s.part('C', 'C?', '10n', XB0 + 2.5 * i, y0, fp=FP_C1210,
+                   Spec='C0G 630 V 1210 (blokada DC, 12x10n na linię)', MPN='np. TDK C3225C0G2J103J')
+        compact(c); bank.append(c.ref)
+XE = XB0 + 12.5
+XC = 132  # bus corner towards balun
+s.wire(T2.p('2'), (131 * U, 25 * U))
+s.wire((115 * U, 25 * U), (115 * U, 31 * U), (XE * U, 31 * U))
+s.wire((XB0 * U, 28 * U), (XC * U, 28 * U), (XC * U, 37 * U))
+s.wire(T3.p('4'), (131 * U, 51 * U))
+s.wire((115 * U, 51 * U), (115 * U, 45 * U), (XE * U, 45 * U))
+s.wire((XB0 * U, 48 * U), (XC * U, 48 * U), (XC * U, 39 * U))
+s.label('TLT_OA', (131 * U, 25 * U))
+s.label('TLT_OB', (131 * U, 51 * U))
+s.label('OUT_A', (XC * U, 32 * U))
+s.label('OUT_B', (XC * U, 44 * U))
+s.text('BLOKADA DC\n%s-%s, %s-%s:\n10 nF C0G 630 V' % (bank[0], bank[11], bank[12], bank[23]), 117, 19, 1.1, True)
+
+T4 = s.part('TLT_Line', 'T?', 'Balun 1:1', 137, 38, fp=FP_COAXL,
+            Spec='3 zw. kabla koncentrycznego PTFE (RG316/RG142) przez 2 tulejki mat. 43', MPN='nawijany')
+fpos(T4, (137, 34.6, 0, None), (137, 41.6, 0, None))
+s.wire((XC * U, 37 * U), T4.p('1'))
+s.wire((XC * U, 39 * U), T4.p('3'))
+J2 = s.part('Conn_Coax_L', 'J2', 'RF OUT 600W', 148, 37, fp=FP_COAX,
+            Spec='pigtail do gniazda N/UHF na panelu (kabel PTFE RG142/RG400)')
+fpos(J2, (148, 33.5, 0, None), (148, 34.6, 0, None))
+s.wire(T4.p('2'), J2.p('1'))
+s.gnd(J2.p('2'))
+s.gnd(T4.p('4'))
+s.label('RF_OUT', (141 * U, 37 * U))
+s.text('BALUN 1:1 (3 zw.) → 50 Ω', 134, 24, 1.5, True)
+
+# ======================================================================= BIAS + PTT
+J3 = s.part('Conn_01x03_R', 'J3', '+12V/PTT/GND', 5, 74,
+            fp='TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal',
+            Spec='1=+12V 2=PTT (zwierany do masy przy TX) 3=GND')
+fpos(J3, (4.5, 70.2, 0, None), (4.5, 71.4, 0, None))
+s.wire(J3.p('1'), (10 * U, 73 * U), (10 * U, 70 * U), (24 * U, 70 * U))
+s.power('+12V', (10 * U, 70 * U)); s.power('PWR_FLAG', (15 * U, 70 * U))
+s.wire(J3.p('2'), (9 * U, 74 * U)); s.label('PTT', (9 * U, 74 * U))
+s.wire(J3.p('3'), (9 * U, 75 * U), (9 * U, 77 * U))
+s.gnd((9 * U, 77 * U))
+C9 = s.part('C', 'C?', '10n', 19, 71.5, fp=FP_C0805, Spec='X7R 50 V')
+s.gnd(C9.p('2'))
+U1 = s.part('L7805_TO220', 'U?', 'L7805CV', 27, 70, fp='Package_TO_SOT_THT:TO-220-3_Vertical', MPN='ST L7805CV',
+            Spec='TO-220; tab = GND (pin 2) podniesiony diodą w nóżce GND - NIE łączyć z masą/radiatorem bez izolacji')
+fpos(U1, (27, 66.6, 0, None), (27, 67.8, 0, None))
+D2 = s.part('D', 'D?', '1N4148W', 27, 74.5, rot=270, fp=FP_SOD123, MPN='1N4148W',
+            Spec='dioda w nóżce GND stabilizatora (Vout ok. 5,6 V)')
+fpos(D2, (25.8, 74, 0, 'right'), (25.8, 75.2, 0, 'right'))
+C10 = s.part('C', 'C?', '10n', 30, 74.5, fp=FP_C0805, Spec='X7R 50 V')
+s.wire(U1.p('2'), D2.p('2'))
+s.wire(U1.p('2'), (30 * U, 72 * U), C10.p('1'))
+s.gnd(D2.p('1')); s.gnd(C10.p('2'))
+C11 = s.part('C', 'C?', '10n', 34, 71.5, fp=FP_C0805, Spec='X7R 50 V')
+C12 = s.part('C', 'C?', '10u', 37, 71.5, fp=FP_C1206, Spec='X7R 25 V 1206')
+s.gnd(C11.p('2')); s.gnd(C12.p('2'))
+Q3 = s.part('Q_PMOS_GDS', 'Q?', 'IRF9520N', 48, 71, rot=90, fp='Package_TO_SOT_THT:TO-220-3_Vertical', MPN='Infineon IRF9520NPBF',
+            Spec='P-MOSFET TO-220AB: 1=G 2=D 3=S; prąd obciążenia ok. 12 mA')
+fpos(Q3, (48, 66.9, 0, None), (48, 68.0, 0, None))
+s.wire(U1.p('3'), Q3.p('3'))
+R14 = s.part('R', 'R?', '47k', 41, 71.5, fp=FP_R0805, Spec='0,125 W 0805; S-G, domyślnie wyłączony')
+C13 = s.part('C', 'C?', '10n', 45, 74.5, fp=FP_C0805, Spec='X7R 50 V, bramka-masa (wg szkicu)')
+s.wire(R14.p('2'), Q3.p('1'))
+s.gnd(C13.p('2'))
+R15 = s.part('R', 'R?', '10k', 48, 74.5, fp=FP_R0805, Spec='0,125 W 0805')
+D3 = s.part('D', 'D?', '1N4148W', 48, 78.5, rot=270, fp=FP_SOD123, MPN='1N4148W', Spec='blokuje napięcie z linii PTT')
+fpos(D3, (49.2, 78, 0, 'left'), (49.2, 79.2, 0, 'left'))
+s.wire(R15.p('2'), D3.p('2'))
+s.wire(D3.p('1'), (48 * U, 81 * U), (49.5 * U, 81 * U)); s.label('PTT', (49.5 * U, 81 * U))
+s.label('V_BIAS_IN', (31 * U, 70 * U))
+XRV = (57, 70)
+s.wire(Q3.p('2'), (XRV[1] * U, 70 * U))
+s.label('BIAS_RAIL', (51 * U, 70 * U))
+for side, x0 in (('A', XRV[0]), ('B', XRV[1])):
+    RL = s.part('R', 'R?', '390', x0, 71.5, fp=FP_R0805,
+                Spec='0,125 W 0805; ogranicza max napięcie na suwaku do ok. 4,1 V (zabezpieczenie przy uruchomieniu)')
+    RV = s.part('R_Pot_Trim', 'RV?', '1k', x0, 74.5, fp=FP_POT, MPN='Bourns 3296W-1-102LF',
+                Spec='0,5 W cermet wieloobrotowy; ustawienie Iq ok. 0,6 A / tranzystor; zakres 0...4,1 V')
+    fpos(RV, (x0 - 0.8, 74, 0, 'right'), (x0 - 0.8, 75.2, 0, 'right'))
+    s.gnd(RV.p('3'))
+    w = RV.p('2')
+    end = ((x0 + 5.5) * U, w[1])
+    s.wire(w, end)
+    s.label('BIAS_' + side, end)
+    C = s.part('C', 'C?', '10n', x0 + 3.5, 76, fp=FP_C0805, Spec='X7R 50 V (blokada RF, "0,01" wg konwencji szkicu)')
+    s.gnd(C.p('2'))
+s.text('POLARYZACJA (BIAS) + PTT', 3, 63.5, 1.5, True)
+s.text('PTT zwarte do masy → %s załącza ok. 5,6 V na trymery RV1/RV2 → bramki przez %s/%s (1 kΩ).\n'
+       'Iq bez sterowania: oba trymery na minimum, potem RV1 (Q1) i RV2 (Q2); suma ok. 1,2 A.\n'
+       '390 Ω nad trymerami ogranicza napięcie bramek do ok. 4,1 V (zabezpieczenie przy pierwszym uruchomieniu).' % (Q3.ref, R16.ref, R17.ref), 3, 84, 1.1)
+
+CB = s.part('C_Polarized', 'C?', '100u', 99, 60.5, fp='Capacitor_THT:CP_Radial_D12.5mm_P5.00mm',
+            Spec='elektrolit 100 V, 105 °C, standardowy (ESR ok. 0,1-0,3 ohm tłumi rezonans z indukcyjnością przewodów)',
+            MPN='np. Panasonic EEU-FC2A101 / Nichicon UPW2A101MPD')
+fpos(CB, (98.2, 60.1, 0, 'right'), (98.2, 61.3, 0, 'right'))
+# ======================================================================= NOTES
+s.text('UWAGI (szczegóły: README.md)', 86, 70, 1.5, True)
+s.text('1. HT20340S nie ma wersji lustrzanej: Q1 i Q2 mają identyczne wyprowadzenia (1=G 2=S 3=D). Na PCB ułożyć je\n'
+       '    obrócone o 180° względem siebie (symetria punktowa) albo obok siebie z równymi ścieżkami bramek i drenów.\n'
+       '2. HT20340S: VGS -5...+10 V (ostrzej niż MRF300 po stronie ujemnej), Vdd 50 V (max 55 V), wzmocnienie ok. 32 dB\n'
+       '    przy 40 MHz (karta katalogowa). Charakteryzowany od 10 MHz - sprawdzić pasma 160/80 m.\n'
+       '3. TLT 1:4 przy 50 V: ok. 12,5 Ω d-d, moc nasycenia rzędu 340-370 W.\n'
+       '4. Dreny Q1/Q2 są zwarte DC przez linie TLT (T3 → TLT_MID → T2) - oba dławiki zasilane ze wspólnej sieci +50V.\n'
+       '5. Tab L7805 (TO-220) = pin GND, podniesiony diodą %s - montować bez połączenia z masą.' % D2.ref, 86, 73, 1.1)
+
+# ======================================================================= finalize & write
+s.shift(3 * U, 0)
+s.finalize()
+errs = s.check()
+nets = s.netlist()
+s.write(os.path.join(OUT, PRJ + '.kicad_sch'), LIB)
+
+# symbol library file
+used = sorted(set(p.lib for p in s.parts))
+lib = ['(kicad_symbol_lib (version %s) (generator %s) (generator_version "1.0")' % (SYMLIB_VERSION, q(GEN))]
+for name in used:
+    lib.append(lib_symbol_text(SYMS[name]))
+lib.append(')')
+open(os.path.join(OUT, LIB + '.kicad_sym'), 'w', encoding='utf-8').write(pretty('\n'.join(lib)))
+
+open(os.path.join(OUT, 'sym-lib-table'), 'w').write(
+    '(sym_lib_table\n\t(version 7)\n\t(lib (name "%s") (type "KiCad") (uri "${KIPRJMOD}/%s.kicad_sym") (options "") (descr "Symbole projektu HF PA"))\n)\n' % (LIB, LIB))
+open(os.path.join(OUT, 'fp-lib-table'), 'w').write(
+    '(fp_lib_table\n\t(version 7)\n\t(lib (name "%s") (type "KiCad") (uri "${KIPRJMOD}/%s.pretty") (options "") (descr "Footprinty elementów nawijanych HF PA"))\n)\n' % (LIB, LIB))
+footprints.write_all(os.path.join(OUT, LIB + '.pretty'))
+
+pro = {
+    "meta": {"filename": PRJ + ".kicad_pro", "version": 3},
+    "board": {"design_settings": {"defaults": {}, "rules": {}}},
+    "boards": [],
+    "libraries": {"pinned_footprint_libs": [], "pinned_symbol_libs": []},
+    "net_settings": {"classes": [
+        {"name": "Default", "clearance": 0.2, "track_width": 0.25, "via_diameter": 0.6, "via_drill": 0.3,
+         "wire_width": 6, "bus_width": 12, "line_style": 0, "schematic_color": "rgba(0, 0, 0, 0.000)",
+         "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": 2147483647},
+        {"name": "RF_HiPwr", "clearance": 1.0, "track_width": 5.0, "via_diameter": 1.0, "via_drill": 0.5,
+         "wire_width": 6, "bus_width": 12, "line_style": 0, "schematic_color": "rgba(0, 0, 0, 0.000)",
+         "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": 0},
+        {"name": "Power_50V", "clearance": 0.8, "track_width": 6.0, "via_diameter": 1.0, "via_drill": 0.5,
+         "wire_width": 6, "bus_width": 12, "line_style": 0, "schematic_color": "rgba(0, 0, 0, 0.000)",
+         "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": 1}],
+        "meta": {"version": 4},
+        "netclass_patterns": [
+            {"netclass": "RF_HiPwr", "pattern": "D_A"}, {"netclass": "RF_HiPwr", "pattern": "D_B"},
+            {"netclass": "RF_HiPwr", "pattern": "TLT_*"}, {"netclass": "RF_HiPwr", "pattern": "OUT_*"}, {"netclass": "RF_HiPwr", "pattern": "RF_OUT"},
+            {"netclass": "Power_50V", "pattern": "+50V"}]},
+    "schematic": {"legacy_lib_dir": "", "legacy_lib_list": []},
+    "sheets": [[s.root, "Root"]],
+    "text_variables": {}
+}
+json.dump(pro, open(os.path.join(OUT, PRJ + '.kicad_pro'), 'w'), indent=2)
+
+# BOM
+rows = {}
+for p in s.parts:
+    if p.sym['power']:
+        continue
+    key = (p.value, p.fp, p.fields.get('Spec', ''), p.fields.get('MPN', ''), p.dnp)
+    rows.setdefault(key, []).append(p.ref)
+import re
+def natkey(r):
+    m = re.match(r'([A-Z]+)(\d+)', r)
+    return (m.group(1), int(m.group(2)))
+bom = sorted(rows.items(), key=lambda kv: natkey(sorted(kv[1], key=natkey)[0]))
+with open(os.path.join(OUT, PRJ + '_BOM.csv'), 'w', newline='', encoding='utf-8') as fh:
+    w = csv.writer(fh, delimiter=';')
+    w.writerow(['Oznaczenia', 'Ilość', 'Wartość', 'Footprint', 'Specyfikacja / uwagi', 'MPN (przykład)', 'Montaż'])
+    for (v, fp, spec, mpn, dnp), refs_ in bom:
+        refs_ = sorted(refs_, key=natkey)
+        w.writerow([', '.join(refs_), len(refs_), v, fp, spec, mpn, 'DNP (opcja)' if dnp else 'TAK'])
+
+with open(os.path.join(os.path.dirname(OUT), 'netlist.txt'), 'w') as fh:
+    for n in sorted(nets):
+        fh.write('%-12s %s\n' % (n, ' '.join(nets[n])))
+print('parts', len([p for p in s.parts if not p.sym['power']]), 'wires', len(s.wires), 'junctions', len(s.junctions))
+print('ERRORS:', len(errs))
+for e in errs:
+    print('  ', e)
+import pickle
+pickle.dump(s, open(os.path.join(os.path.dirname(OUT), 'sch.pkl'), 'wb'))

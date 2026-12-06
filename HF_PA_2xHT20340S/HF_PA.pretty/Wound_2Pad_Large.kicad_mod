@@ -1,0 +1,136 @@
+(footprint "Wound_2Pad_Large"
+	(version 20241229)
+	(generator "hfpa_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Pola lutownicze (6x6 mm) pod dławik nawijany (toroid) wysokoprądowy")
+	(tags "choke toroid pads")
+	(property "Reference" "REF**"
+		(at 0 -9.5 0)
+		(layer "F.SilkS")
+		(uuid "7af429f1-3e1a-5958-b630-7565859bec96")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Wound_2Pad_Large"
+		(at 0 9.5 0)
+		(layer "F.Fab")
+		(uuid "d53ed709-d30b-5a7d-a973-26a28fd7edb4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d5ad1e9a-0496-5882-893c-d73178c2b0f1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "80df46ae-d9da-5443-af0d-5e156d0cc5c2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -14 -8)
+		(end 14 8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "5168795c-df45-5c83-9393-a1c0759adf0c")
+	)
+	(fp_rect
+		(start -14 -8)
+		(end 14 8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "254c0f90-5dc3-5d38-8d7a-fbda3fc0ae71")
+	)
+	(fp_rect
+		(start -14.5 -8.5)
+		(end 14.5 8.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "818f763b-eaeb-5b6f-b109-b38474d977f4")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "a886a235-6f70-5e37-a80c-bc9dce86bbc4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "1"
+		(at -10 -4.2 0)
+		(layer "F.SilkS")
+		(uuid "30af3624-ed1e-5282-a883-d68e015575c7")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "2"
+		(at 10 -4.2 0)
+		(layer "F.SilkS")
+		(uuid "2d02cf5f-3ea6-5723-b06d-a981176750d8")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -10 0)
+		(size 6 6)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "f0000103-9da8-55d4-a9db-ff78f2847995")
+	)
+	(pad "2" smd roundrect
+		(at 10 0)
+		(size 6 6)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "06876517-778d-5965-ba4f-60e1a114dc05")
+	)
+	(embedded_fonts no)
+)

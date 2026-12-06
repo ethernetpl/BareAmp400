@@ -1,0 +1,39 @@
+Oznaczenia;Ilość;Wartość;Footprint;Specyfikacja / uwagi;MPN (przykład);Montaż
+C1, C2;2;10n;Capacitor_SMD:C_1206_3216Metric;C0G 100 V (separacja DC bramek);;TAK
+C3, C4;2;10n;Capacitor_SMD:C_1206_3216Metric;C0G 100 V;;TAK
+C5, C6, C7, C8, C9, C10, C11, C12;8;100p;Capacitor_SMD:C_1206_3216Metric;C0G 1 kV 1206 (400 pF = 4x100 pF, min. 100 V);np. KEMET C1206C101KDGACTU;TAK
+C13, C15;2;100n;Capacitor_SMD:C_1210_3225Metric;X7R 250 V;;TAK
+C14, C16;2;10n;Capacitor_SMD:C_1206_3216Metric;X7R 250 V;;TAK
+C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40;24;10n;Capacitor_SMD:C_1210_3225Metric;C0G 630 V 1210 (blokada DC, 12x10n na linię);np. TDK C3225C0G2J103J;TAK
+C41, C42, C43;3;10n;Capacitor_SMD:C_0805_2012Metric;X7R 50 V;;TAK
+C44;1;10u;Capacitor_SMD:C_1206_3216Metric;X7R 25 V 1206;;TAK
+C45;1;10n;Capacitor_SMD:C_0805_2012Metric;X7R 50 V, bramka-masa (wg szkicu);;TAK
+C46, C47;2;10n;Capacitor_SMD:C_0805_2012Metric;"X7R 50 V (blokada RF, ""0,01"" wg konwencji szkicu)";;TAK
+C48;1;100u;Capacitor_THT:CP_Radial_D12.5mm_P5.00mm;elektrolit 100 V, 105 °C, standardowy (ESR ok. 0,1-0,3 ohm tłumi rezonans z indukcyjnością przewodów);np. Panasonic EEU-FC2A101 / Nichicon UPW2A101MPD;TAK
+D1;1;1N4148W;Diode_SMD:D_SOD-123;dioda w nóżce GND stabilizatora (Vout ok. 5,6 V);1N4148W;TAK
+D2;1;1N4148W;Diode_SMD:D_SOD-123;blokuje napięcie z linii PTT;1N4148W;TAK
+J1;1;RF IN ~20W;Connector_Coaxial:BNC_Amphenol_B6252HB-NPP3G-50_Horizontal;BNC 50 ohm PCB;;TAK
+J2;1;RF OUT 600W;HF_PA:Coax_Pigtail_Pads;pigtail do gniazda N/UHF na panelu (kabel PTFE RG142/RG400);;TAK
+J3;1;+12V/PTT/GND;TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal;1=+12V 2=PTT (zwierany do masy przy TX) 3=GND;;TAK
+J4;1;+50V;MountingHole:MountingHole_5.3mm_M5_Pad;zacisk M5 (Keystone / oczko), przewód ≥2,5 mm2;;TAK
+J5;1;GND;MountingHole:MountingHole_5.3mm_M5_Pad;zacisk M5 (Keystone / oczko), przewód ≥2,5 mm2;;TAK
+L1;1;Dławik A;HF_PA:Wound_2Pad_Large;"dławik zasilania drenu, ~10 A DC; np. 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (~4-5 uH) - sprawdzić nasycenie";nawijany;TAK
+L2;1;Dławik B;HF_PA:Wound_2Pad_Large;"dławik zasilania drenu, ~10 A DC; np. 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (~4-5 uH) - sprawdzić nasycenie";nawijany;TAK
+Q1, Q2;2;HT20340S;Package_TO_SOT_THT:TO-247-3_Horizontal_TabDown;"TO-247-3L: 1=G 2=S 3=D, tył=źródło (na miedziany rozpraszacz); VGS -5...+10 V; Vdd 50 V (max 55 V)";HOLTO HT20340S;TAK
+Q3;1;IRF9520N;Package_TO_SOT_THT:TO-220-3_Vertical;"P-MOSFET TO-220AB: 1=G 2=D 3=S; prąd obciążenia ok. 12 mA";Infineon IRF9520NPBF;TAK
+R1;1;220;Package_TO_SOT_THT:TO-220-2_Horizontal_TabDown;"20 W, TO-220 grubowarstwowy bezindukcyjny, na radiator; P=4,5 W przy 20 W";np. Bourns PWR220T-20-2200F;TAK
+R2;1;24;Package_TO_SOT_THT:TO-220-2_Horizontal_TabDown;"20 W, TO-220 bezindukcyjny, na radiator; P=5,7 W przy 20 W";np. Bourns PWR220T-20-24R0F;TAK
+R3;1;220;Package_TO_SOT_THT:TO-220-2_Horizontal_TabDown;"20 W, TO-220 bezindukcyjny, na radiator; P=1,8 W przy 20 W";np. Bourns PWR220T-20-2200F;TAK
+R4, R5;2;60;Resistor_SMD:R_2512_6332Metric;2 W 2512 grubowarstwowy (w szeregu E96: 60,4 ohm);;TAK
+R6, R7;2;10;Resistor_SMD:R_2816_7142Metric;3 W 2816 grubowarstwowy;;TAK
+R8, R9;2;1k;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; izolacja RF zasilania bias";;TAK
+R10, R11, R12, R13;4;4.7;Resistor_SMD:R_1206_3216Metric;"rezystor bramkowy, 2x4,7 ohm równolegle; 0,25 W 1206 cienkowarstwowy";;TAK
+R14;1;47k;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; S-G, domyślnie wyłączony";;TAK
+R15;1;10k;Resistor_SMD:R_0805_2012Metric;0,125 W 0805;;TAK
+R16, R17;2;390;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; ogranicza max napięcie na suwaku do ok. 4,1 V (zabezpieczenie przy uruchomieniu)";;TAK
+RV1, RV2;2;1k;Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical;"0,5 W cermet wieloobrotowy; ustawienie Iq ok. 0,6 A / tranzystor; zakres 0...4,1 V";Bourns 3296W-1-102LF;TAK
+T1;1;TLT 4:1;HF_PA:Wound_4Pad_Small;TLT 4:1 (50 -> 12,5 ohm) na rdzeniu dwuotworowym mat. 43 (np. Fair-Rite 2843002402 / BN-43-202);nawijany;TAK
+T2;1;TLT 1:4 linia 1;HF_PA:Coax_Line_4Pad;"3 zw. linii Z0=25 ohm (kabel 25 ohm lub 2x50 ohm równolegle) na rdzeniu dwuotworowym mat. 61/43; Guanella 1:4: wejścia równolegle, wyjścia szeregowo";nawijany;TAK
+T3;1;TLT 1:4 linia 2;HF_PA:Coax_Line_4Pad;jak T2;nawijany;TAK
+T4;1;Balun 1:1;HF_PA:Coax_Line_4Pad;3 zw. kabla koncentrycznego PTFE (RG316/RG142) przez 2 tulejki mat. 43;nawijany;TAK
+U1;1;L7805CV;Package_TO_SOT_THT:TO-220-3_Vertical;"TO-220; tab = GND (pin 2) podniesiony diodą w nóżce GND - NIE łączyć z masą/radiatorem bez izolacji";ST L7805CV;TAK

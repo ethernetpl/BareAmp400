@@ -1,0 +1,172 @@
+(footprint "Wound_4Pad_Small"
+	(version 20241229)
+	(generator "hfpa_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Pola lutownicze pod mały transformator/TLT na rdzeniu dwuotworowym (np. BN-43-202). Piny 1-2 = uzwojenie/przewodnik pierwszy, 3-4 = drugi")
+	(tags "transformer binocular tlt pads")
+	(property "Reference" "REF**"
+		(at 0 -8.5 0)
+		(layer "F.SilkS")
+		(uuid "78fdc305-1264-5e4e-9eda-6578ee3f731d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Wound_4Pad_Small"
+		(at 0 8.5 0)
+		(layer "F.Fab")
+		(uuid "8dbda254-2ee2-5edf-abdd-bad8fccac318")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b8607d4c-ad75-5da4-9861-e3c4be28dd5a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "79653544-e6e2-5607-91b1-cf49303605ba")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -8.5 -7)
+		(end 8.5 7)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "aff8c69a-591c-57ff-90ab-7fb68c9220d3")
+	)
+	(fp_rect
+		(start -8.5 -7)
+		(end 8.5 7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "24b08835-5949-59a9-bb60-1b305b47f484")
+	)
+	(fp_rect
+		(start -9 -7.5)
+		(end 9 7.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "a04c293b-7e3a-52ec-b6b1-1c0d1c73a4a4")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "200cbb47-bdda-5a7f-87db-327200c84da0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "1"
+		(at -9.6 -4 0)
+		(layer "F.SilkS")
+		(uuid "e5845e4c-00d5-5cf0-9f02-598840e47875")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "2"
+		(at -9.6 4 0)
+		(layer "F.SilkS")
+		(uuid "ccd171e4-ba2d-5102-b03d-9690fc27ff99")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "3"
+		(at 9.6 -4 0)
+		(layer "F.SilkS")
+		(uuid "b7ac4682-c217-512a-be13-460993d8c959")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "4"
+		(at 9.6 4 0)
+		(layer "F.SilkS")
+		(uuid "922637ac-0c06-5015-b856-3e75e1379e03")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -6 -4)
+		(size 3.5 4)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "9e3ec2b4-9e0b-50d5-9520-344c564d10e2")
+	)
+	(pad "2" smd roundrect
+		(at -6 4)
+		(size 3.5 4)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "3262d583-a71c-5582-997d-9733ac5973c3")
+	)
+	(pad "3" smd roundrect
+		(at 6 -4)
+		(size 3.5 4)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "f166a123-d032-5ebb-84c5-b19f157997ad")
+	)
+	(pad "4" smd roundrect
+		(at 6 4)
+		(size 3.5 4)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "3329f142-da4b-5e02-b542-67def88d8d63")
+	)
+	(embedded_fonts no)
+)
