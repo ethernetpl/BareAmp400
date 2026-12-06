@@ -85,8 +85,9 @@ P = {
     "T3": (122.0, AXIS + 10.0, 0, "F"),
 
     # --- balun i wyjscie ---
-    "T4": (166.0, AXIS, 0, "F"),
-    "J2": (186.0, AXIS - 2.5, 0, "F"),
+    # rev I: T4 na jednej tulei OD 39 x 22 mm (HF_PA:Coax_Sleeve_39x22, courtyard 32 x 40 mm), J2 przy krawedzi
+    "T4": (174.0, AXIS, 0, "F"),
+    "J2": (195.0, AXIS - 2.5, 0, "F"),
 
     # --- zasilanie +50 V (prawy gorny rog); J4 17 mm od H2 (R3-004), korytarz x > 188 wolny (R3-007) ---
     "J4": (182.0, 14.0, 0, "F"),
@@ -123,7 +124,7 @@ def _bank(first, x0, y, pitch=3.6, rot=270):
 # Banki blokady DC (12 x 10 nF na linie). Wspolna szyna OUT w srodku bloku, TLT na zewnatrz.
 # OA: wiersz C17-C22 (1=TLT_OA u gory), wiersz C23-C28 (1=OUT_A u gory).
 # OB: wiersz C35-C40 (1=TLT_OB u gory), wiersz C29-C34 (1=OUT_B u gory).
-BANK_X = 140.0
+BANK_X = 138.0  # rev I: 2 mm w lewo, miejsce na T4 (tuleja 39 x 22 mm)
 _bank(17, BANK_X, AXIS - 18.0)
 _bank(23, BANK_X, AXIS - 13.0)
 _bank(35, BANK_X, AXIS + 13.0)
@@ -173,6 +174,8 @@ SYM_PAIRS = [
     (("C22", "2", "T4", "1"), ("C34", "1", "T4", "3")),
 ]
 
+# UWAGA (runda 5): ponizsze punkty rozdzialu zostaly z etapu place tylko dla raportu w build.py. Byly geometrycznie
+# niewykonalne (5 mm od siebie przy sciezkach 5 mm). Faktyczne polaczenia: routing.py, korytarze XL/XR (po 31,2 mm).
 # Punkty rozdzialu drenow na dwie linie Guanella (dla routingu, bez przesuniecia fazy):
 # D_A: Q1.D -> FEED_A -> T2.1 i T3.1 (galezie rowne, po 10 mm); D_B: Q2.D -> FEED_B -> T2.3 i T3.3.
 # FEED_A/FEED_B leza symetrycznie wzgledem osi y = 58, wiec Q1.D-FEED_A = Q2.D-FEED_B.

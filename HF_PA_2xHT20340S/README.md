@@ -59,10 +59,15 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
 | `HF_PA_2xHT20340S.kicad_pro` | projekt: otwórz w KiCad 10 |
 | `HF_PA_2xHT20340S.kicad_sch` | schemat, 1 arkusz A3 |
 | `HF_PA.kicad_sym`, `sym-lib-table` | symbole projektu (HT20340S, TLT, L7805, IRF9520N …) |
-| `HF_PA.pretty/`, `fp-lib-table` | footprinty: T1 (`Wound_4Pad_Small`), linie koncentryczne T2–T4 (`Coax_Line_4Pad`), dławiki L1/L2 (`Wound_2Pad_Large`), pigtail wyjścia (`Coax_Pigtail_Pads`) |
+| `HF_PA.pretty/`, `fp-lib-table` | footprinty: T1 (`Wound_4Pad_Small`), linie koncentryczne T2–T3 (`Coax_Line_4Pad`), balun T4 (`Coax_Sleeve_39x22`), dławiki L1/L2 (`Wound_2Pad_Large`), pigtail wyjścia (`Coax_Pigtail_Pads`) |
 | `HF_PA_2xHT20340S_BOM.csv` | BOM (separator `;`): wartość, footprint, specyfikacja, przykładowy MPN |
 | `podglad_schematu.png` | podgląd poglądowy (własny render, nie eksport z KiCad) |
 
+
+## Rev. I (2026-12-06, etap route)
+* T4 (balun 1:1): jedna tuleja ferrytowa mat. 43 OD 39 × 22 mm (otwór 16,5 mm), leżąca; nowy footprint
+  `HF_PA:Coax_Sleeve_39x22` (korpus 22 × 39 mm, wysokość ok. 40 mm, tuleję przymocować). Opis T4: „przez 1 tuleję”.
+* Wzorce klas sieci w `.kicad_pro`: `/D_A`, `/D_B`, `/TLT_*`, `/OUT_*`, `/RF_OUT` (wcześniej bez prefiksu `/`, nie łapały sieci).
 
 ## Rev. H (2026-12-06, etap place)
 * Q1/Q2 i R1–R3 montowane w oknach wyciętych w PCB, taby na miedzianym rozpraszaczu pod płytką.

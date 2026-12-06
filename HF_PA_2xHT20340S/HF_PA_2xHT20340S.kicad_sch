@@ -7,7 +7,7 @@
 	(title_block
 		(title "Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)")
 		(date "2026-12-06")
-		(rev "H")
+		(rev "I")
 		(company "")
 		(comment 1 "Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm")
 		(comment 2 "Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)")
@@ -13352,7 +13352,7 @@
 				)
 			)
 		)
-		(property "Footprint" "HF_PA:Coax_Line_4Pad"
+		(property "Footprint" "HF_PA:Coax_Sleeve_39x22"
 			(at 355.6 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -13385,7 +13385,7 @@
 				)
 			)
 		)
-		(property "Spec" "3 zw. kabla koncentrycznego PTFE (RG316/RG142) przez 2 tulejki mat. 43"
+		(property "Spec" "3 zw. kabla koncentrycznego PTFE (RG316/RG142) przez 1 tuleję mat. 43 OD 39 x 22 mm, otwór 16,5 mm (rev I), leżąca"
 			(at 355.6 96.52 0)
 			(hide yes)
 			(show_name no)

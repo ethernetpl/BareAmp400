@@ -37,5 +37,5 @@ RV1, RV2;2;1k;Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical;"0,5 W cerme
 T1;1;TLT 4:1;HF_PA:Wound_4Pad_Small;TLT 4:1 (50 -> 12,5 ohm) na rdzeniu dwuotworowym mat. 43 (np. Fair-Rite 2843002402 / BN-43-202);nawijany;TAK
 T2;1;TLT 1:4 linia 1;HF_PA:Coax_Line_4Pad;"3 zw. linii Z0=25 ohm (kabel 25 ohm lub 2x50 ohm równolegle) na rdzeniu dwuotworowym mat. 61/43; Guanella 1:4: wejścia równolegle, wyjścia szeregowo";nawijany;TAK
 T3;1;TLT 1:4 linia 2;HF_PA:Coax_Line_4Pad;jak T2;nawijany;TAK
-T4;1;Balun 1:1;HF_PA:Coax_Line_4Pad;3 zw. kabla koncentrycznego PTFE (RG316/RG142) przez 2 tulejki mat. 43;nawijany;TAK
+T4;1;Balun 1:1;HF_PA:Coax_Sleeve_39x22;3 zw. kabla koncentrycznego PTFE (RG316/RG142) przez 1 tuleję mat. 43 OD 39 x 22 mm, otwór 16,5 mm (rev I), leżąca;nawijany;TAK
 U1;1;L7805CV;Package_TO_SOT_THT:TO-220-3_Vertical;"TO-220; tab = GND (pin 2) podniesiony diodą w nóżce GND - NIE łączyć z masą/radiatorem bez izolacji";ST L7805CV;TAK

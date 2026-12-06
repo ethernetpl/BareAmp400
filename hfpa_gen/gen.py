@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-06', rev='H',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-06', rev='I',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -39,6 +39,7 @@ FP_W4L = LIB + ':Wound_4Pad_Large'
 FP_W2 = LIB + ':Wound_2Pad_Large'
 FP_COAXL = LIB + ':Coax_Line_4Pad'
 FP_COAX = LIB + ':Coax_Pigtail_Pads'
+FP_SLEEVE = LIB + ':Coax_Sleeve_39x22'  # rev I: T4 na jednej tulei OD 39 x 22 mm
 
 # ======================================================================= RF INPUT + ATTENUATOR
 YA, YB, YM = 30, 46, 38
@@ -233,8 +234,8 @@ s.label('OUT_A', (XC * U, 32 * U))
 s.label('OUT_B', (XC * U, 44 * U))
 s.text('BLOKADA DC\n%s-%s, %s-%s:\n10 nF C0G 630 V' % (bank[0], bank[11], bank[12], bank[23]), 117, 19, 1.1, True)
 
-T4 = s.part('TLT_Line', 'T?', 'Balun 1:1', 137, 38, fp=FP_COAXL,
-            Spec='3 zw. kabla koncentrycznego PTFE (RG316/RG142) przez 2 tulejki mat. 43', MPN='nawijany')
+T4 = s.part('TLT_Line', 'T?', 'Balun 1:1', 137, 38, fp=FP_SLEEVE,
+            Spec='3 zw. kabla koncentrycznego PTFE (RG316/RG142) przez 1 tuleję mat. 43 OD 39 x 22 mm, otwór 16,5 mm (rev I), leżąca', MPN='nawijany')
 fpos(T4, (137, 34.6, 0, None), (137, 41.6, 0, None))
 s.wire((XC * U, 37 * U), T4.p('1'))
 s.wire((XC * U, 39 * U), T4.p('3'))
@@ -365,14 +366,21 @@ pro = {
          "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": 1}],
         "meta": {"version": 4},
         "netclass_patterns": [
-            {"netclass": "RF_HiPwr", "pattern": "D_A"}, {"netclass": "RF_HiPwr", "pattern": "D_B"},
-            {"netclass": "RF_HiPwr", "pattern": "TLT_*"}, {"netclass": "RF_HiPwr", "pattern": "OUT_*"}, {"netclass": "RF_HiPwr", "pattern": "RF_OUT"},
+            # rev I: nazwy sieci lokalnych w PCB maja prefiks arkusza "/" (np. /D_A); bez niego wzorzec nie lapal sieci
+            {"netclass": "RF_HiPwr", "pattern": "/D_A"}, {"netclass": "RF_HiPwr", "pattern": "/D_B"},
+            {"netclass": "RF_HiPwr", "pattern": "/TLT_*"}, {"netclass": "RF_HiPwr", "pattern": "/OUT_*"}, {"netclass": "RF_HiPwr", "pattern": "/RF_OUT"},
             {"netclass": "Power_50V", "pattern": "+50V"}]},
     "schematic": {"legacy_lib_dir": "", "legacy_lib_list": []},
     "sheets": [[s.root, "Root"]],
     "text_variables": {}
 }
-json.dump(pro, open(os.path.join(OUT, PRJ + '.kicad_pro'), 'w'), indent=2)
+_pro_path = os.path.join(OUT, PRJ + '.kicad_pro')
+if os.path.exists(_pro_path):  # rev I: zachowaj ustawienia plytki zapisane przez KiCad/hfpa_pcb (reguly DRC itd.)
+    _old = json.load(open(_pro_path, encoding='utf-8'))
+    for _k in ('net_settings', 'sheets'):
+        _old[_k] = pro[_k]
+    pro = _old
+json.dump(pro, open(_pro_path, 'w'), indent=2)
 
 # BOM
 rows = {}

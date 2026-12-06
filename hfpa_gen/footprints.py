@@ -52,6 +52,16 @@ def write_all(d):
             [('1', -10, -2.5, 4, 3.5), ('3', -10, 2.5, 4, 3.5), ('2', 10, -2.5, 4, 3.5), ('4', 10, 2.5, 4, 3.5)],
             (-13, -7, 13, 7), (-13.5, -7.5, 13.5, 7.5), -8.5, 8.5,
             notes=[('1', -13.2, -2.5), ('3', -13.2, 2.5), ('2', 13.2, -2.5), ('4', 13.2, 2.5)]),
+        # rev I: balun T4 na jednej tulei mat. 43 OD 39 x dl. 22 mm (otwor 16,5 mm), lezacej osia wzdluz X;
+        # kabel wychodzi z otworu na czolach, pola tuz za czolami (2,5 mm). Wysokosc ok. 40 mm nad plytka.
+        'Coax_Sleeve_39x22': _fp(
+            'Coax_Sleeve_39x22', 'Linia koncentryczna (balun) na jednej tulei ferrytowej OD 39 x 22 mm (otwór 16,5 mm), '
+            'tuleja leży osią wzdłuż X, wysokość ok. 40 mm. Na każdym końcu kabla żyła i ekran na sąsiednich polach (5 mm). '
+            '1/3 = początek (kropka), 2/4 = koniec; 1-2 = żyła, 3-4 = ekran. Tuleję przymocować (klej/opaska)',
+            'coax balun sleeve ferrite pads',
+            [('1', -13.5, -2.5, 4, 3.5), ('3', -13.5, 2.5, 4, 3.5), ('2', 13.5, -2.5, 4, 3.5), ('4', 13.5, 2.5, 4, 3.5)],
+            (-11, -19.5, 11, 19.5), (-16, -20, 16, 20), -21, 21,
+            notes=[('1', -13.5, -5.2), ('3', -13.5, 5.2), ('2', 13.5, -5.2), ('4', 13.5, 5.2)]),
         'Wound_4Pad_Large_UNUSED': _fp(
             'Wound_4Pad_Large', 'Pola lutownicze (6x6 mm) pod TLT/balun/dławik bifilarny wysokiej mocy. '
             'Piny 1-2 = przewodnik 1 (kropka przy 1), 3-4 = przewodnik 2 (kropka przy 3)', 'tlt balun choke pads high power',

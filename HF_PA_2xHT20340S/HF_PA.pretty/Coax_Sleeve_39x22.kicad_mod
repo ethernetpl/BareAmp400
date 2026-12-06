@@ -1,0 +1,172 @@
+(footprint "Coax_Sleeve_39x22"
+	(version 20241229)
+	(generator "hfpa_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Linia koncentryczna (balun) na jednej tulei ferrytowej OD 39 x 22 mm (otwór 16,5 mm), tuleja leży osią wzdłuż X, wysokość ok. 40 mm. Na każdym końcu kabla żyła i ekran na sąsiednich polach (5 mm). 1/3 = początek (kropka), 2/4 = koniec; 1-2 = żyła, 3-4 = ekran. Tuleję przymocować (klej/opaska)")
+	(tags "coax balun sleeve ferrite pads")
+	(property "Reference" "REF**"
+		(at 0 -21 0)
+		(layer "F.SilkS")
+		(uuid "ea0743ec-d048-528b-98d9-47e1f2b2b21c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Coax_Sleeve_39x22"
+		(at 0 21 0)
+		(layer "F.Fab")
+		(uuid "2b9497b0-f5b7-5272-9ab6-3ef500f071b9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "46475e16-ae4f-56e7-b384-1151018b1f4f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ed9facdd-e1f5-5d88-b57a-b8046b6fa3b9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -11 -19.5)
+		(end 11 19.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "856f1bac-2070-5235-9fd2-c0cc838a600d")
+	)
+	(fp_rect
+		(start -11 -19.5)
+		(end 11 19.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "71403cc7-99c2-5f2a-aa6d-9966c1bf77e1")
+	)
+	(fp_rect
+		(start -16 -20)
+		(end 16 20)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "13b53e4c-3189-582a-8fe1-39769573f26b")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "2e73f271-96f3-52d7-9980-f7a361b2964e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "1"
+		(at -13.5 -5.2 0)
+		(layer "F.SilkS")
+		(uuid "1387f447-d8dc-5f28-8a83-85bcf845a21c")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "3"
+		(at -13.5 5.2 0)
+		(layer "F.SilkS")
+		(uuid "d2707dd0-ce70-54f0-8512-48ef819631d6")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "2"
+		(at 13.5 -5.2 0)
+		(layer "F.SilkS")
+		(uuid "ae5df007-4129-5c7c-b49c-44e5468a65b0")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "4"
+		(at 13.5 5.2 0)
+		(layer "F.SilkS")
+		(uuid "7af429f1-3e1a-5958-b630-7565859bec96")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -13.5 -2.5)
+		(size 4 3.5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "91885c36-c3ee-548d-8039-c5a87d7df63e")
+	)
+	(pad "3" smd roundrect
+		(at -13.5 2.5)
+		(size 4 3.5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "2ce05962-59bb-527f-9885-5e377b08ca0c")
+	)
+	(pad "2" smd roundrect
+		(at 13.5 -2.5)
+		(size 4 3.5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "154ec5c1-cfb6-5fd0-9840-c37a66e02107")
+	)
+	(pad "4" smd roundrect
+		(at 13.5 2.5)
+		(size 4 3.5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "ae018d62-fad7-5fa0-9178-b5d4e24d6790")
+	)
+	(embedded_fonts no)
+)

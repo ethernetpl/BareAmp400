@@ -63,3 +63,42 @@ Prośba użytkownika (bez recenzenta, limit Gemini): symetria połączeń do LDM
 - Punkty rozdziału drenów FEED_A/FEED_B (placement.py) w korytarzu x = 106: Q.D → rozdział 32,6/32,6 mm, rozdział → T2 i → T3 po 16,0 mm w obu połówkach. Każda linia Guanelli dostaje D_A i D_B z tym samym opóźnieniem.
 - build.py zgłasza błąd przy asymetrii drenów > 0,05 mm. Wszystkie pary A/B: różnica 0,0 mm.
 - Jedyne skrzyżowanie (gałąź D_A do T3.1 z gałęzią D_B do T2.3) wykonać przy routingu mostkiem o tej samej długości.
+
+## Zamknięcie etapu place (2026-12-06, decyzja użytkownika)
+Runda 4 przyjęta jako końcowa bez recenzji Gemini (limit). Bramka: DRC 0 błędów, zgodność ze schematem, symetria A/B 0,0 mm.
+
+## Runda 5 (etap route, bez recenzenta; prośba użytkownika)
+Decyzje użytkownika przed routingiem: producent PCBWay, 2 warstwy, 2 oz (70 µm); T4 na 1 tulei mat. 43 OD 39 × 22 mm
+(otwór 16,5 mm), leżącej.
+Zmiany przed routingiem:
+- Schemat rev I: T4 → nowy footprint `HF_PA:Coax_Sleeve_39x22` (korpus 22 × 39 mm, pady 13,5 mm od środka). T4 x = 174,
+  J2 x = 195 (krawędź), banki C17–C40 x = 138. Spec T4: „przez 1 tuleję” zamiast „2 tulejki”.
+- BŁĄD z etapu place (własny): wzorce klas sieci `D_A`, `TLT_*`, `OUT_*`, `RF_OUT` nie łapały sieci (w PCB nazwy mają
+  prefiks arkusza `/D_A`), więc tory RF były w klasie Default (odstęp 0,2 mm). Poprawione na `/D_A` itd. w gen.py i .kicad_pro;
+  DRC po zmianie: 0 błędów. gen.py nie nadpisuje już całego .kicad_pro (tylko net_settings i sheets).
+- Reguły DRC (PCBWay 2 oz, zachowawczo, do potwierdzenia w ofercie): ścieżka/odstęp 0,2/0,2, wiertło ≥ 0,3, via ≥ 0,6,
+  pierścień ≥ 0,15, otwór–otwór 0,5, miedź–krawędź 0,5. Przelotki GND 0,8/0,4.
+
+Routing (generator `hfpa_pcb/routing.py`, wywoływany z build.py; `--place-only` pomija routing):
+- Masa: B.Cu = jedna strefa GND bez żadnej innej miedzi (B.Cu dociskana do rozpraszacza: mostek sygnałowy na B.Cu groziłby
+  zwarciem przez maskę). F.Cu: strefa GND o najniższym priorytecie, pady SMD pełnym połączeniem. 27 przelotek przy padach GND
+  (każdy pad SMD GND), 451 zszywających w siatce 5 mm.
+- Dreny: strefy F.Cu D_A/D_B (Q.D + C5–C8 / C9–C12 + mostek do L1.1/L2.1 + zejście na T2.1/T3.3). Połączenie z drugą linią
+  Guanelli bez skrzyżowania: D_A → T3.1 korytarzem po lewej stronie padów (x = 106,4), D_B → T2.3 korytarzem pod korpusami
+  T2/T3 (x = 117,6). Planarne, więc bez mostka. Oba korytarze 31,2 mm (5 mm, odejścia 3,5 mm = wysokość padu).
+- KOMPROMIS (do wiadomości użytkownika): wcześniejszy plan „punktów rozdziału” FEED_A/FEED_B (po 16 mm do T2 i T3) był
+  geometrycznie niewykonalny: punkty 5 mm od siebie przy ścieżkach 5 mm i odstępie 1 mm. Teraz połówki A i B są identyczne
+  (Q1→T2.1 = Q2→T3.3, Q1→T3.1 = Q2→T2.3), ale na wejściu każdej linii jest skos 31,2 mm między żyłą a ekranem:
+  0,13° przy 1,8 MHz, 0,98° przy 14 MHz, 2,1° przy 30 MHz (ε_eff ≈ 3,5). Uważam to za pomijalne wobec długości samych linii.
+- +50 V: J4 → rozgałęzienie 10 mm (20 A, ΔT ≈ 9 K wg IPC-2221, zewnętrzna, 70 µm), szyna górna do L1 6 mm (10 A, ΔT ≈ 4 K,
+  2,5 mΩ), szyna do L2 6 mm pod korpusem tulei T4, między jej padami (10 A, ΔT ≈ 4 K, 6,9 mΩ, spadek 69 mV). Odstęp klasy 0,8 mm.
+- Wyjście: TLT_OA/OB obejmują zewnętrzne rzędy banków, OUT_A/OB środek bloku; T4 → J2 3,5 mm; T4.4 (ekran) → J2.2 3 mm.
+- Wejście i bramki (szer. 1,5–2 mm): RF_IN objeżdża pad R1.2 od dołu; SEC_A/SEC_B lustrzane względem osi T1.
+- Bias/PTT/+12V: router A* po siatce 0,2 mm, tylko F.Cu, 0,5 mm. Tor RF J1→J2 dzieli płytkę na dwie części, więc BIAS_A/BIAS_B
+  przechodzą pod korpusem T1 (między kolumnami padów), BIAS_B dalej pod korpusami R4/R5 (2512, przerwa 4,7 mm). Router
+  nie przechodzi między padami elementów o przerwie < 3 mm (np. C2).
+Długości (suma odcinków, mm, A | B): SEC 33,6 | 33,6; G 27,6 | 28,0 (1,4 %, stub C3/C4); Q-G 11,0 | 11,0;
+korytarze D 31,2 | 31,2; TLT 51,8 | 51,8; OUT 35,1 | 35,1; BIAS 89,5 | 101,9 (DC, bez znaczenia).
+Brama route: DRC 0 błędów, 0 nieprowadzonych połączeń, zgodność ze schematem; 15 ostrzeżeń sitodruku (jak w place).
+Do sprawdzenia ręcznie: maska na B.Cu pod rozpraszaczem (otwarcie maski = lepszy kontakt), mocowanie tulei T4 (ok. 40 mm),
+sprzężenie BIAS_A/B z SEC pod T1/R4/R5 (pomiar w TX), +50 V pod tuleją T4.

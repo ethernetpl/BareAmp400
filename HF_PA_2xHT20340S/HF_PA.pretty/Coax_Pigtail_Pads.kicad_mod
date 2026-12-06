@@ -8,7 +8,7 @@
 	(property "Reference" "REF**"
 		(at 0 -10.5 0)
 		(layer "F.SilkS")
-		(uuid "9deb595d-878a-5d4a-80bc-b5f0f005a698")
+		(uuid "d713cf63-dc51-5279-b22e-700dcdcf52eb")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "Coax_Pigtail_Pads"
 		(at 0 10.5 0)
 		(layer "F.Fab")
-		(uuid "f7aa7ee3-1993-5753-b326-0aba5082376b")
+		(uuid "83f2d0c3-d51a-5bfc-ae1b-1874191c4567")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "677f802f-0d05-5582-b782-e76bd9bcd333")
+		(uuid "5e15bdc7-a16a-5c14-98b9-eb52ae6e7d58")
 		(effects
 			(font
 				(size 1 1)
@@ -43,7 +43,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "a29ca460-b043-59fb-8f9a-3b25c26f0255")
+		(uuid "c0b96f1d-bfbe-5d20-aca8-a47eec17c2ca")
 		(effects
 			(font
 				(size 1 1)
@@ -61,7 +61,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "127e117d-80db-51a1-a042-4acc6125eac9")
+		(uuid "32d3bdf4-0f09-5be5-bd65-9eeb541140a9")
 	)
 	(fp_rect
 		(start -4 -9)
@@ -72,7 +72,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "e97b6468-220e-5b25-b792-bfe887ebfd7c")
+		(uuid "618fafff-77f4-5c94-afd6-106bd3d2ad1c")
 	)
 	(fp_rect
 		(start -4.5 -9.5)
@@ -83,12 +83,12 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "9cf1ac6a-2273-59f0-a956-3ca6e752912a")
+		(uuid "6e6c6d7f-f756-50b5-82b9-f6b3e541a83e")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "29608411-49d1-56ab-b517-d7eb7dd1ae7e")
+		(uuid "fa601b33-6a7b-5e84-8527-e0ca8fdffccb")
 		(effects
 			(font
 				(size 1 1)
@@ -101,21 +101,21 @@
 		(size 3 5)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.2)
-		(uuid "9858f89d-ee85-580f-a832-a355c95fe18c")
+		(uuid "78b1dad5-43c1-50c6-9fff-3318a216ccda")
 	)
 	(pad "2" smd roundrect
 		(at 0 -6)
 		(size 6 4)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.2)
-		(uuid "cf6ffdf5-a20e-54bd-92a4-46d3d749664f")
+		(uuid "cca2939a-afd9-579a-b5f1-54ef1f997e85")
 	)
 	(pad "2" smd roundrect
 		(at 0 6)
 		(size 6 4)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.2)
-		(uuid "4178deaf-4400-550c-9bad-9b289bdcb336")
+		(uuid "94af1e67-3e99-5dfe-9f1c-0cad8def5fc3")
 	)
 	(embedded_fonts no)
 )

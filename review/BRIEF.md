@@ -13,8 +13,8 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
 - **Interfejsy:** J1 BNC 50 Ω wejście; J2 pigtail 50 Ω wyjście (kabel PTFE do gniazda N/UHF na panelu); J3 zacisk 3-pin (+12V, PTT zwierany do masy przy TX, GND).
 - **Chłodzenie:** Q1/Q2 (źródło = tył obudowy) na miedzianym rozpraszaczu z dobrą masą RF; R1–R3 (TO-220, 20 W) na radiatorze; L7805 izolowany od radiatora.
 - **Środowisko pracy / EMC / wymagania prawne:** DO UZUPEŁNIENIA.
-- **Płytka (warstwy, wymiary, grubość miedzi, materiał):** DO UZUPEŁNIENIA przed etapem `pcb`.
-- **Producent płytek i jego możliwości (min. ścieżka/odstęp, miedź):** DO UZUPEŁNIENIA przed etapem `pcb`.
+- **Płytka (warstwy, wymiary, grubość miedzi, materiał):** 200 × 120 mm, FR-4 1,6 mm, 2 warstwy, 70 µm (2 oz); B.Cu = masa.
+- **Producent płytek i jego możliwości (min. ścieżka/odstęp, miedź):** PCBWay, 2 warstwy, 2 oz (decyzja użytkownika 2026-12-06). Reguły DRC przyjęte zachowawczo, do potwierdzenia w ofercie: ścieżka/odstęp 0,2/0,2 mm, wiertło ≥ 0,3 mm, via ≥ 0,6 mm, pierścień ≥ 0,15 mm.
 - **Montaż:** SMD (0805/1206/1210/2512/2816) plus THT (Q1–Q3, U1, R1–R3, trymery, C48). Ręczny czy zlecony: DO UZUPEŁNIENIA.
 
 ## Decyzje podjęte (recenzent nie ponawia ich bez NOWEGO dowodu)
@@ -43,15 +43,15 @@ się w generatorze, a nie ręcznie w pliku `.kicad_sch`.
   (na rysunku Dwgs.User: 78 × 71 mm, x 24–102, y 6–77 we współrzędnych płytki; grubość, materiał, gwinty M3).
 - **R1–R3:** w oknie nad tym samym rozpraszaczem. Tab PWR220T-20 izolowany (karta: 2 kV AC, Rthj 6,5 °C/W); przy R2 5,7 W ok. +37 K złącze–tab.
 - **U1 (L7805):** poza rozpraszaczem, bez radiatora masy (tab = pin GND podniesiony diodą D1).
-- **Złącza:** J1 BNC na lewej krawędzi; J2 (pigtail) po prawej, 14 mm od krawędzi (korytarz na szynę +50 V);
+- **Złącza:** J1 BNC na lewej krawędzi; J2 (pigtail) przy prawej krawędzi (rev I; szyna +50 V do L2 biegnie pod korpusem tulei T4);
   J4/J5 (M5) i C48 w prawym górnym rogu; J3 przy dolnej krawędzi po lewej.
 - **Otwory:** 4 × M3 w narożnikach + 6 × M3 rozpraszacza (H5–H10), pad = GND.
 - **Strona THT:** wszystkie elementy (THT i nawijane) na wierzchu.
 
 ## Dane do routingu (DO UZUPEŁNIENIA przed etapem `route`)
-- **Liczba warstw i stackup (propozycja: 2 warstwy, B.Cu = masa):**
-- **Grubość miedzi (35 / 70 µm) i materiał laminatu:**
-- **Możliwości producenta:** min. szerokość/odstęp ścieżki, min. wiertło i via, min. pierścień, maski:
-- **Dopuszczalny przyrost temperatury ścieżek przy 10 A (np. 20 K):**
-- **Rozstaw przelotek zszywających (jeśli masz preferencję):**
+- **Liczba warstw i stackup (propozycja: 2 warstwy, B.Cu = masa):** 2 warstwy, B.Cu = masa (decyzja użytkownika).
+- **Grubość miedzi (35 / 70 µm) i materiał laminatu:** 70 µm, FR-4 1,6 mm.
+- **Możliwości producenta:** PCBWay 2 oz, jak wyżej (do potwierdzenia w ofercie).
+- **Dopuszczalny przyrost temperatury ścieżek przy 10 A (np. 20 K):** propozycja Claude'a ≤ 10 K (wynik: 4 K przy 10 A, 9 K przy 20 A); do potwierdzenia.
+- **Rozstaw przelotek zszywających (jeśli masz preferencję):** propozycja Claude'a: siatka 5 mm (λ/20 przy 30 MHz to ok. 250 mm, więc z dużym zapasem).
 - **Montaż:** ręczny lutowanie padów mocy (thermal relief) czy automat/reflow:

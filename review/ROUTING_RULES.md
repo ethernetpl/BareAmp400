@@ -9,8 +9,8 @@ wymagają decyzji użytkownika. Recenzent może zakwestionować punkt, jeśli po
   Liczba warstw, grubość miedzi (35 µm czy 70 µm) i materiał [POTWIERDŹ]. Miedź 35 µm przy 10 A wymaga
   szerokości i poligonów z dużym zapasem; Claude liczy to na podstawie przyjętej grubości i pokazuje obliczenie.
 - **Możliwości producenta** (min. ścieżka/odstęp, min. wiertło, via): z BRIEF.md [POTWIERDŹ].
-- **Klasy sieci z `.kicad_pro`:** `RF_HiPwr` (ścieżka 5 mm, odstęp 1,0 mm, via 1,0/0,5 mm): sieci `D_A`, `D_B`, `TLT_*`,
-  `OUT_*`, `RF_OUT`; `Power_50V` (6 mm, odstęp 0,8 mm): `+50V`. Reszta w klasie domyślnej.
+- **Klasy sieci z `.kicad_pro`:** `RF_HiPwr` (ścieżka 5 mm, odstęp 1,0 mm, via 1,0/0,5 mm): sieci `/D_A`, `/D_B`, `/TLT_*`,
+  `/OUT_*`, `/RF_OUT` (nazwy w PCB mają prefiks arkusza `/`); `Power_50V` (6 mm, odstęp 0,8 mm): `+50V`. Reszta w klasie domyślnej.
 
 ## 2. Reguły twarde (naruszenie = blocker)
 1. **Zero nieprowadzonych połączeń, zero błędów DRC** (po wypełnieniu stref), zgodność ze schematem.

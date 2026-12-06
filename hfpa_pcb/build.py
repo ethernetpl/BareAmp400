@@ -17,6 +17,7 @@ import pcbnew
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import placement as PL  # noqa: E402
+import routing  # noqa: E402
 from libs import load_footprint  # noqa: E402
 from netlist import read_netlist  # noqa: E402
 
@@ -97,7 +98,9 @@ def export_netlist(proj_dir, name):
 
 
 def main():
-    proj_dir = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "HF_PA_2xHT20340S")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    place_only = "--place-only" in sys.argv
+    proj_dir = os.path.abspath(args[0] if args else "HF_PA_2xHT20340S")
     name = os.path.basename(proj_dir)
     pcb_path = os.path.join(proj_dir, name + ".kicad_pcb")
     comps, nets = read_netlist(export_netlist(proj_dir, name))
@@ -107,6 +110,15 @@ def main():
     board.SetCopperLayerCount(2)
     ds = board.GetDesignSettings()
     ds.SetBoardThickness(mm(1.6))
+    # Reguly producenta (BRIEF: PCBWay, 2 warstwy, 2 oz; minima przyjete zachowawczo, do potwierdzenia):
+    ds.m_TrackMinWidth = mm(0.2)
+    ds.m_MinClearance = mm(0.2)
+    ds.m_ViasMinSize = mm(0.6)
+    ds.m_MinThroughDrill = mm(0.3)
+    ds.m_ViasMinAnnularWidth = mm(0.15)
+    ds.m_CopperEdgeClearance = mm(0.5)
+    ds.m_HoleToHoleMin = mm(0.5)
+    ds.m_MinResolvedSpokes = 1   # pady THT GND maja pelne polaczenie z plaszczyzna B.Cu; na F.Cu wystarczy 1 mostek
 
     netinfo = {}
     for nname in sorted(nets):
@@ -241,7 +253,11 @@ def main():
         if abs(da - db) > 0.05:
             errors.append(f"asymetria drenow: {name}")
 
+    if not place_only:
+        errors += routing.route(board, P)
     board.Save(pcb_path)
+    if not place_only:
+        routing.fill_zones(pcb_path)
     n_fp = len([f for f in fps if not f.IsBoardOnly()])
     print(f"zapisano {pcb_path}")
     print(f"elementy ze schematu: {n_fp}/{len(comps)}, sieci: {len(nets)}, otwory: {len(PL.HOLES)}")
