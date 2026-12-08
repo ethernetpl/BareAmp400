@@ -102,3 +102,12 @@ korytarze D 31,2 | 31,2; TLT 51,8 | 51,8; OUT 35,1 | 35,1; BIAS 89,5 | 101,9 (DC
 Brama route: DRC 0 błędów, 0 nieprowadzonych połączeń, zgodność ze schematem; 15 ostrzeżeń sitodruku (jak w place).
 Do sprawdzenia ręcznie: maska na B.Cu pod rozpraszaczem (otwarcie maski = lepszy kontakt), mocowanie tulei T4 (ok. 40 mm),
 sprzężenie BIAS_A/B z SEC pod T1/R4/R5 (pomiar w TX), +50 V pod tuleją T4.
+
+
+## 2026-12-08: rev J, ręczne zmiany schematu użytkownika (poza rundami Gemini)
+Przegląd ręcznie zmienionego `.kicad_sch` (PCB na dysku bez zmian): ERC 3 błędy. Krytyczne: brak wejścia +12 V (J3 2-pin,
+bez D3), brak J4/J5 (+50 V/GND), usunięty C48 470 µF, R15 10 kΩ (VGS Q3 ≈ −3,6 V). Poważne: C48/C49 400 pF X7R na drenach,
+usunięte R10–R13, C45 bramka–masa, utracone etykiety sieci (D_A i TLT_* wypadały z RF_HiPwr).
+Decyzje użytkownika: J3 3-pin – przywrócić; J4/J5/470 µF – przywrócić; R15 1 kΩ; R10–R13 przywrócić; dreny 1×390 pF C0G
+(C49/C50); C45 bramka–masa zostaje. Wdrożono w `gen.py` (rev J) i `placement.py`; ERC 0, filecheck identical, build ERRORS 0,
+DRC 0 błędów / 0 nieprowadzonych / parity 0, 15 ostrzeżeń sitodruku (jak w rundzie 5).

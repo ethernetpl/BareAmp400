@@ -1,16 +1,16 @@
 Oznaczenia;Ilość;Wartość;Footprint;Specyfikacja / uwagi;MPN (przykład);Montaż
 C1, C2;2;10n;Capacitor_SMD:C_1206_3216Metric;C0G 100 V (separacja DC bramek);;TAK
 C3, C4;2;10n;Capacitor_SMD:C_1206_3216Metric;C0G 100 V;;TAK
-C5, C6, C7, C8, C9, C10, C11, C12;8;100p;Capacitor_SMD:C_1206_3216Metric;C0G 1 kV 1206 (400 pF = 4x100 pF, min. 100 V);np. KEMET C1206C101KDGACTU;TAK
 C13, C15;2;100n;Capacitor_SMD:C_1210_3225Metric;X7R 250 V;;TAK
 C14, C16;2;10n;Capacitor_SMD:C_1206_3216Metric;X7R 250 V;;TAK
 C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40;24;10n;Capacitor_SMD:C_1210_3225Metric;C0G 630 V 1210 (blokada DC, 12x10n na linię);np. TDK C3225C0G2J103J;TAK
 C41;1;330n;Capacitor_SMD:C_0805_2012Metric;"X7R 50 V; wejście L7805, CI = 0,33 uF wg karty (rev G)";;TAK
 C42, C43;2;10n;Capacitor_SMD:C_0805_2012Metric;X7R 50 V;;TAK
 C44;1;10u;Capacitor_SMD:C_1206_3216Metric;X7R 25 V 1206;;TAK
-C45;1;10n;Capacitor_SMD:C_0805_2012Metric;X7R 50 V, bramka-źródło Q3 (rev G: bez impulsu biasu przy włączaniu +12V);;TAK
+C45;1;10n;Capacitor_SMD:C_0805_2012Metric;X7R 50 V, bramka Q3 - masa (rev J: decyzja użytkownika);;TAK
 C46, C47;2;10n;Capacitor_SMD:C_0805_2012Metric;"X7R 50 V (blokada RF, ""0,01"" wg konwencji szkicu)";;TAK
 C48;1;470u;Capacitor_THT:CP_Radial_D18.0mm_P7.50mm;"elektrolit 470 uF 100 V, 105 °C, Ø18 mm, raster 7,5 mm (rev G, jak C15 470 uF w EVB HT20340S); ESR tłumi rezonans z przewodami";do dobrania (etap fp);TAK
+C49, C50;2;390p;Capacitor_SMD:C_1210_3225Metric;C0G 390 pF, min. 500 V, 1210 (rev J: zamiast 4x100 pF C0G 1 kV);do dobrania (C0G/NP0, >= 500 V, 1210);TAK
 D1;1;1N4148W;Diode_SMD:D_SOD-123;dioda w nóżce GND stabilizatora (Vout ok. 5,6 V);1N4148W;TAK
 D2;1;1N4148W;Diode_SMD:D_SOD-123;blokuje napięcie z linii PTT;1N4148W;TAK
 D3;1;1N4148W;Diode_SMD:D_SOD-123;"rev G: ochrona przed odwrotną polaryzacją +12V (prąd ok. 15 mA); potwierdzić IF/IFSM w karcie";1N4148W;TAK

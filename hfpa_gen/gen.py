@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-06', rev='I',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='J',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -151,17 +151,15 @@ s.wire(Q2.p('3'), (XD * U, DB_Y * U))
 s.text('2x HT20340S PUSH-PULL\nIq Σ ≈ 1,2 A', 55, 10, 1.5, True)
 s.text('Q2 = ten sam typ co Q1 (brak wersji\nlustrzanej) - symbol tylko odbity graficznie', 66, 48, 1.0)
 
-# drain caps 4x100p per drain (400 pF)
-dcaps = []
-for i in range(4):
-    c = s.part('C', 'C?', '100p', XD + 3 + 2.5 * i, DA_Y + 1.5, fp=FP_C1206,
-               Spec='C0G 1 kV 1206 (400 pF = 4x100 pF, min. 100 V)', MPN='np. KEMET C1206C101KDGACTU')
-    compact(c); s.gnd(c.p('2')); dcaps.append(c.ref)
-for i in range(4):
-    c = s.part('C', 'C?', '100p', XD + 3 + 2.5 * i, DB_Y - 1.5, fp=FP_C1206,
-               Spec='C0G 1 kV 1206 (400 pF = 4x100 pF, min. 100 V)', MPN='np. KEMET C1206C101KDGACTU')
-    compact(c); s.gnd(c.p('1'), rot=180); dcaps.append(c.ref)
-s.text('%s-%s, %s-%s:\n100 pF C0G 1 kV (4x100 pF/dren)' % (dcaps[0], dcaps[3], dcaps[4], dcaps[7]), XD + 2.5, 16.2, 1.0)
+# rev J (decyzja użytkownika 2026-12-08): 1 kondensator 390 pF C0G na dren zamiast 4x100 pF.
+# Stałe oznaczenia C49 (D_A) / C50 (D_B); licznik 'C?' przesunięty o 8 (dawne C5-C12), żeby C13-C48 się nie przenumerowały.
+DCS = 'C0G 390 pF, min. 500 V, 1210 (rev J: zamiast 4x100 pF C0G 1 kV)'
+c = s.part('C', 'C49', '390p', XD + 3, DA_Y + 1.5, fp=FP_C1210, Spec=DCS, MPN='do dobrania (C0G/NP0, >= 500 V, 1210)')
+compact(c); s.gnd(c.p('2'))
+c = s.part('C', 'C50', '390p', XD + 3, DB_Y - 1.5, fp=FP_C1210, Spec=DCS, MPN='do dobrania (C0G/NP0, >= 500 V, 1210)')
+compact(c); s.gnd(c.p('1'), rot=180)
+s._refn['C'] = s._refn.get('C', 0) + 8
+s.text('C49, C50: 390 pF C0G >= 500 V (1/dren)', XD + 2.5, 16.2, 1.0)
 
 # ======================================================================= DRAIN FEED: separate chokes A / B, common +50V
 s.label('D_A', ((XD + 12.5) * U, DA_Y * U))
@@ -279,9 +277,9 @@ Q3 = s.part('Q_PMOS_GDS', 'Q?', 'IRF9520N', 48, 71, rot=90, fp='Package_TO_SOT_T
 fpos(Q3, (48, 66.9, 0, None), (48, 68.0, 0, None))
 s.wire(U1.p('3'), Q3.p('3'))
 R14 = s.part('R', 'R?', '47k', 41, 71.5, fp=FP_R0805, Spec='0,125 W 0805; S-G, domyślnie wyłączony')
-C13 = s.part('C', 'C?', '10n', 45, 74.5, fp=FP_C0805, Spec='X7R 50 V, bramka-źródło Q3 (rev G: bez impulsu biasu przy włączaniu +12V)')
+C13 = s.part('C', 'C?', '10n', 45, 74.5, fp=FP_C0805, Spec='X7R 50 V, bramka Q3 - masa (rev J: decyzja użytkownika)')
 s.wire(R14.p('2'), Q3.p('1'))
-s.wire(C13.p('2'), (45 * U, 77.5 * U)); s.label('V_BIAS_IN', (45 * U, 77.5 * U))  # rev G: C45 G-S zamiast G-masa
+s.gnd(C13.p('2'))  # rev J: C45 bramka-masa (decyzja użytkownika 2026-12-08), zamiast bramka-źródło z rev G
 R15 = s.part('R', 'R?', '1k', 48, 74.5, fp=FP_R0805, Spec='0,125 W 0805; rev G: 1k (VGS Q3 ok. -4,9 V przy PTT, VGS(th) max -4 V)')
 D3 = s.part('D', 'D?', '1N4148W', 48, 78.5, rot=270, fp=FP_SOD123, MPN='1N4148W', Spec='blokuje napięcie z linii PTT')
 fpos(D3, (49.2, 78, 0, 'left'), (49.2, 79.2, 0, 'left'))

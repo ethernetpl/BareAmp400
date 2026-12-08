@@ -11,8 +11,8 @@ w JSON. Ty decydujesz, co przyjąć. Odpowiadasz po polsku.
 - `review/`: BRIEF, prompt recenzenta, datasheety, paczka `pack/`, uwagi `findings_roundN.json`, `log.md`.
 
 ## Projekt w skrócie (szczegóły: HF_PA_2xHT20340S/README.md i review/BRIEF.md)
-Wzmacniacz mocy KF push-pull, 2× HT20340S, ok. 600 W wyjścia, zasilanie +50 V. Schemat rev G
-(1 arkusz A3, 85 elementów, 33 sieci). PCB: rozmieszczenie z generatora `hfpa_pcb/` (etap place).
+Wzmacniacz mocy KF push-pull, 2× HT20340S, ok. 600 W wyjścia, zasilanie +50 V. Schemat rev J
+(1 arkusz A3, 79 elementów, 33 sieci). PCB: rozmieszczenie z generatora `hfpa_pcb/` (etap place).
 ERC schematu: pass (runda 2). PCB generujesz: `"C:/Program Files/KiCad/10.0/bin/python.exe" hfpa_pcb/build.py HF_PA_2xHT20340S`
 (ma kończyć się `ERRORS: 0`); opis w `hfpa_pcb/README.md`.
 
@@ -69,7 +69,7 @@ Jak to zrobić (pracujesz na komputerze użytkownika z KiCadem 10, więc możesz
    jest zamknięty (nadpisałby jego pracę): powiedz to użytkownikowi przed regeneracją i po utworzeniu ścieżek
    nie regeneruj bez zgody.
 4. Brama etapu `place`: plik wczytuje się w kicad-cli; DRC bez błędów (nieprowadzone połączenia są oczekiwane i
-   ignorowane); zgodność ze schematem (84 elementy, wszystkie sieci przypisane); brak kolizji courtyardów;
+   ignorowane); zgodność ze schematem (wszystkie elementy, wszystkie sieci przypisane); brak kolizji courtyardów;
    wszystko w obrysie.
 5. Jeśli czegoś nie da się zrobić wiarygodnie, napisz wprost i zaproponuj, co zrobi użytkownik w KiCadzie.
 

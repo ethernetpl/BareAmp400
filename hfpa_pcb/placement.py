@@ -60,15 +60,9 @@ P = {
     "Q1": (QX, Y1, 0, "F"),
     "Q2": (QX, Y2, 0, "F"),
 
-    # --- kondensatory drenowe: 4 x 100 pF na strone, tuz pod rzedem nozek ---
-    "C5": (89.0, Y1 + 8.0, 270, "F"),
-    "C6": (93.0, Y1 + 8.0, 270, "F"),
-    "C7": (97.0, Y1 + 8.0, 270, "F"),
-    "C8": (101.0, Y1 + 8.0, 270, "F"),
-    "C9": (89.0, Y2 + 8.0, 90, "F"),    # C9..C12: pin 2 = D_B (u gory), pin 1 = GND
-    "C10": (93.0, Y2 + 8.0, 90, "F"),
-    "C11": (97.0, Y2 + 8.0, 90, "F"),
-    "C12": (101.0, Y2 + 8.0, 90, "F"),
+    # --- kondensatory drenowe (rev J): 1 x 390 pF C0G 1210 na strone, pod nozka drenu (Q.3, x = QX + 10,9) ---
+    "C49": (91.0, Y1 + 8.0, 270, "F"),   # pin 1 = D_A (u gory), pin 2 = GND
+    "C50": (91.0, Y2 + 8.0, 90, "F"),    # pin 2 = D_B (u gory), pin 1 = GND
 
     # --- dlawiki: osie prostopadle do T2/T3/T4 ---
     "L1": (113.0, 20.0, 90, "F"),       # 1=D_A (dol, y=30), 2=+50V (gora); >=3 mm od H7 (R3-003)
@@ -145,7 +139,7 @@ WINDOWS = [
 ]
 
 # Rozpraszacz miedziany pod plytka (tylko rysunek na Dwgs.User; B.Cu = masa dociskana).
-SPREADER = (22.0, 4.0, 106.0, 92.0)  # R3-002: obejmuje Q2, C9-C12; sruby >= 4 mm od krawedzi
+SPREADER = (22.0, 4.0, 106.0, 92.0)  # R3-002: obejmuje Q2, C50; sruby >= 4 mm od krawedzi
 
 # Otwory montazowe (footprint tylko na plytce, pad = GND): naroza + sruby rozpraszacza.
 HOLES = {
@@ -162,8 +156,7 @@ SYM_PAIRS = [
     (("R10", "2", "Q1", "1"), ("R12", "2", "Q2", "1")),
     (("R11", "2", "Q1", "1"), ("R13", "2", "Q2", "1")),
     (("R8", "1", "C1", "2"), ("R9", "2", "C2", "2")),
-    (("Q1", "3", "C5", "1"), ("Q2", "3", "C9", "2")),
-    (("Q1", "3", "C8", "1"), ("Q2", "3", "C12", "2")),
+    (("Q1", "3", "C49", "1"), ("Q2", "3", "C50", "2")),
     (("Q1", "3", "T2", "1"), ("Q2", "3", "T3", "3")),
     (("Q1", "3", "T3", "1"), ("Q2", "3", "T2", "3")),
     (("Q1", "3", "L1", "1"), ("Q2", "3", "L2", "1")),

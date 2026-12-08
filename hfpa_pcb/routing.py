@@ -117,7 +117,7 @@ for x in (127.0, 131.0):
 # ----------------------------------------------------------------------------- strefy
 # Strefy drenow (F.Cu), sumy prostokatow (x0, y0, x1, y1); D_B = lustro D_A.
 ZONE_DA = [
-    (87.7, 35.0, 102.6, 45.3),     # Q1.3 + C5..C8 (pin 1)
+    (87.7, 35.0, 102.6, 45.3),     # Q1.3 + C49 (pin 1)
     (102.6, 27.0, 116.5, 41.5),    # mostek do L1.1
     (110.5, 41.5, 113.5, 46.0),    # zejscie na T2.1 (punkt rozdzialu A)
 ]
@@ -128,7 +128,7 @@ def mirror_rect(r):
     return (x0, 2 * AX - y1, x1, 2 * AX - y0)
 
 
-# D_B: Q2.3 i C9..C12 sa PRZESUNIECIEM polowki A (C9..C12 pod Q2, jak C5..C8 pod Q1), a mostek do L2.1
+# D_B: Q2.3 i C50 sa PRZESUNIECIEM polowki A (C50 pod Q2, jak C49 pod Q1), a mostek do L2.1
 # i zejscie na T3.3 sa LUSTREM (L2 i T3.3 lustrzane wzgledem y = 58). Odleglosci Q.D-C, Q.D-L, Q.D-T rowne.
 ZONE_DB = [(87.7, 35.0 + PL.DY, 102.6, 45.3 + PL.DY)] + [mirror_rect(r) for r in ZONE_DA[1:]]
 ZONES = [("/D_A", ZONE_DA, 2), ("/D_B", ZONE_DB, 2)]
