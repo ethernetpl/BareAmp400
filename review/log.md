@@ -293,3 +293,8 @@ footprint Q1/Q2). Zbudowane i sprawdzone najpierw na kopii projektu, potem w pro
 - Dokumenty: HANDOFF.md przepisany na stan rev P; PLACEMENT_RULES/ROUTING_RULES poprawione (C49/C50 zamiast C5–C12,
   J1/J2, T1, odstępy HV, C48 470 µF, footprint TO-247); BRIEF: T4/J2 i T1 na liście decyzji.
 - Po drodze: pozostałe ścieżki GND do dawnych padów T4.4/J2 (6 odcinków) wykryte przez pcb_check (obce ścieżki pod T4).
+
+2026-12-08: bryły 3D Q1/Q2 (HT20340S TO-247-3L, karta s. 5–6: A 15,8, B 21,0, H 5,0, J 2,0, K 2,35, F 1,2, L 0,6, G 5,44;
+otwór Ø3,6 orientacyjnie) i R1–R3 (PWR220T-20, karta s. 2: 10,1 × 6,0 + 8,63, grubość 4,0, tab 1,23, otwór Ø3,6,
+nóżki 0,72/5,08, oś 2,25). Footprinty TO-247-3_Cutout / TO-220-2_Cutout z modelami; na płytce przeładowane skryptem
+tools/modele_3d.py (pozycje bez zmian). Schemat bez zmian; DRC jak w rev P (0 błędów, 2 zamierzone ostrzeżenia T4).

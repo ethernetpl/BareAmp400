@@ -88,6 +88,9 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
 * Przeniesione (kolizja z górnym rdzeniem): otwór H12 (płyta Cu) (250; 81) → (250; 135), C48 o 3 mm w górę (y 61).
 * **Bryły 3D** (`HF_PA.3dshapes/`, generator `hfpa_gen/models3d.py`): rdzenie T1–T4 i L1/L2 z wymiarów kart
   katalogowych, uproszczone zwoje kabli i drutu (średnice kabli orientacyjne), C48. Rendery: `review/render_3d_rev_O*.png`.
+  Dodane po rev P: Q1/Q2 (HT20340S TO-247-3L, karta s. 5–6) i R1–R3 (Bourns PWR220T-20, karta s. 2) w oknach na płycie Cu
+  (spód obudowy 1,6 mm pod F.Cu); otwór TO-247 Ø3,6 orientacyjnie (karta nie podaje). `tools/modele_3d.py` przeładowuje
+  footprinty z biblioteki. Rendery: `review/render_3d_rev_P.png`, `review/render_3d_wejscie_ldmos.png`.
 * Zmiany PCB: `tools/rev_o.py`. ERC 0, DRC 0 błędów, parity 0, pcb_check bez błędów (`review/pcb_check_rev_O.md`).
 
 ## Rev. N (2026-12-08, decyzje użytkownika: szkic `main_scheme/main_scheme.jpg` zawsze decyduje)

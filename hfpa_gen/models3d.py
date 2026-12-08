@@ -61,6 +61,13 @@ class Mesh:
             return radial if rr > (ro + ri) / 2 else _mul(radial, -1)
         self.add(color, pts, _orient(pts, faces, want))
 
+    def box(self, color, x1, y1, z1, x2, y2, z2):
+        """Prostopadloscian (mm, wspolrzedne footprintu)."""
+        pts = [(x, y, z) for z in (z1, z2) for y in (y1, y2) for x in (x1, x2)]
+        faces = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]
+        c = ((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2)
+        self.add(color, pts, _orient(pts, faces, lambda f: _sub(_centroid(pts, f), c)))
+
     def sweep(self, color, path, r, n=12):
         """Kabel/drut: rura o promieniu r wzdluz lamanej (punkty mm), z zaokragleniem naroznikow."""
         path = _smooth(path, r * 2.5)
@@ -259,6 +266,52 @@ def binocular_bn43_302():
     return m
 
 
+PLASTIC = (0.07, 0.07, 0.08)
+TIN = (0.78, 0.78, 0.80)
+HOLE = (0.01, 0.01, 0.01)
+PCB_T = 1.6          # obudowy w oknach PCB: spod obudowy na plycie Cu = 1,6 mm pod F.Cu
+
+
+def _otwor(m, cx, cy, ztop, d):
+    """Otwor montazowy pokazany jako czarna tarcza z metalowym pierscieniem (bez CSG)."""
+    m.tube(HOLE, (cx, cy, ztop + 0.02), 'z', d / 2, 0.05, 0.04)
+    m.tube(TIN, (cx, cy, ztop + 0.03), 'z', d / 2 + 0.35, d / 2, 0.06)
+
+
+def to247_ht20340s():
+    """Q1/Q2: HT20340S TO-247-3L (karta Rev1.1 s. 5-6, wartosci typowe): A 15,8 x B 21,0, H 5,0 (kolnierz J 2,0),
+    nozki F 1,2 x L 0,6, ramiona D 2,0 x E 2,1, raster G 5,44, os nozek K 2,35 nad spodem; nozki przyciete do 7,5 mm.
+    Footprint: pad 1 (G) w (0, 0), korpus od y -5,03 w gore. Otwor O3,6: orientacyjnie (karta nie podaje)."""
+    m = Mesh()
+    z0 = -PCB_T
+    x1, x2 = 5.44 - 15.8 / 2, 5.44 + 15.8 / 2
+    y2, y1 = -5.03, -5.03 - 21.0
+    m.box(TIN, x1, y1, z0, x2, y2, z0 + 2.0)                     # kolnierz (zrodlo) na plycie Cu
+    m.box(PLASTIC, x1 + 0.3, y1 + 0.3, z0 + 2.0, x2 - 0.3, y2, z0 + 5.0)
+    _otwor(m, 5.44, y1 + 5.5, z0 + 5.0, 3.6)
+    zl = z0 + 2.35
+    for xp in (0.0, 5.44, 10.88):
+        m.box(TIN, xp - 1.0, y2, zl - 0.3, xp + 1.0, y2 + 2.1, zl + 0.3)       # ramie
+        m.box(TIN, xp - 0.6, y2 + 2.1, zl - 0.3, xp + 0.6, 2.5, zl + 0.3)      # nozka do konca pola
+    return m
+
+
+def to220_pwr220t():
+    """R1-R3: Bourns PWR220T-20 (karta s. 2): 10,1 x (6,0 tab + 8,63 korpus), grubosc 4,0, tab 1,23 z otworem O3,6,
+    nozki 0,72 w rastrze 5,08, os nozek 2,25 od tylu. Footprint: pad 1 w (0, 0), korpus od y -3,76 w gore."""
+    m = Mesh()
+    z0 = -PCB_T
+    x1, x2 = 2.54 - 10.1 / 2, 2.54 + 10.1 / 2
+    yb = -3.76
+    m.box(TIN, x1, yb - 14.63, z0, x2, yb, z0 + 1.23)              # tab (izolowany) na plycie Cu
+    m.box(PLASTIC, x1, yb - 8.63, z0 + 1.23, x2, yb, z0 + 4.0)     # korpus
+    _otwor(m, 2.54, yb - 14.63 + 2.5, z0 + 1.23, 3.6)
+    zl = z0 + 2.25
+    for xp in (0.0, 5.08):
+        m.box(TIN, xp - 0.36, yb, zl - 0.25, xp + 0.36, 2.0, zl + 0.25)
+    return m
+
+
 def elektrolit_k16():
     """C48: Panasonic FK rozmiar K16 (karta FK s. 2): O18 x 16,5 mm na podstawie 19 x 19."""
     m = Mesh()
@@ -274,6 +327,8 @@ MODELS = {
     'Dlawik_T106-26_pionowo': dlawik_t106,
     'Binocular_BN43-302': binocular_bn43_302,
     'CP_Panasonic_FK_K16': elektrolit_k16,
+    'TO-247-3L_HT20340S': to247_ht20340s,
+    'TO-220-2_PWR220T-20': to220_pwr220t,
 }
 
 

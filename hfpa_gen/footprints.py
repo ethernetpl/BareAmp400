@@ -171,7 +171,8 @@ def write_all(d):
             'plytce 1,6 mm). 1=G 2=S 3=D. Wymiary: karta HT20340S Rev1.1 s. 5-6', 'TO-247 cutout heatsink smd leads',
             [('1', 0, 0, 2.5, 5), ('2', 5.44, 0, 2.5, 5), ('3', 10.88, 0, 2.5, 5)],
             (-1.75, -3.0, 12.63, 3.0), (-3.0, -27.6, 13.9, 3.3), 4.3, -16,
-            fab=[(-2.61, -27.23, 13.49, -5.03), (-0.6, -5.03, 0.6, 2.5), (4.84, -5.03, 6.04, 2.5), (10.28, -5.03, 11.48, 2.5)]),
+            fab=[(-2.61, -27.23, 13.49, -5.03), (-0.6, -5.03, 0.6, 2.5), (4.84, -5.03, 6.04, 2.5), (10.28, -5.03, 11.48, 2.5)],
+            models=['TO-247-3L_HT20340S']),
         # TO-220-2 (R1-R3, Bourns PWR220T-20, karta s. 2): raster 5,08; nozka 0,72; korpus 10,1 x 14,63
         # (tab 6,0 + obudowa 8,63), grubosc 4,0; os nozek ok. 2,25 mm od tylu; tab izolowany (2 kV AC).
         'TO-220-2_Cutout': _fp(
@@ -181,7 +182,8 @@ def write_all(d):
             'TO-220 cutout heatsink smd leads',
             [('1', 0, 0, 2.0, 4.0), ('2', 5.08, 0, 2.0, 4.0)],
             (-1.5, -2.5, 6.58, 2.5), (-2.9, -19.9, 8.0, 2.8), 3.8, -12,
-            fab=[(-2.51, -18.39, 7.59, -3.76), (-0.36, -3.76, 0.36, 2.0), (4.72, -3.76, 5.44, 2.0)]),
+            fab=[(-2.51, -18.39, 7.59, -3.76), (-0.36, -3.76, 0.36, 2.0), (4.72, -3.76, 5.44, 2.0)],
+            models=['TO-220-2_PWR220T-20']),
         # rev L (spod PCB na plycie Cu 3 mm: zero miedzi innej niz GND na B.Cu, wszystko SMD).
         # J4/J5: Wurth 7466005R (WP-SMBU REDCUBE SMT, gwint M5 przelotowy, 70 A), karta rev 001.004 s. 1:
         # korpus O9 x 5 mm + kolnierz O6 x 1 mm w otworze NPTH O6,2; pole Cu O10 (pierscien 6,2..10).
