@@ -1,0 +1,256 @@
+(footprint "Coax_Core_2x2643102002_TLT_Gorny"
+	(version 20241229)
+	(generator "hfpa_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Linia koncentryczna TLT 1:4 (Guanella): 3 zw. przez parę tulei Fair-Rite 2643102002 (mat. 43, OD 25,9 x ID 12,8 x dł. 28,6 mm) obok siebie, jak rdzeń dwuotworowy, osie tulei prostopadle do osi płytki (szkic main_scheme.jpg, rev N). Oba końce kabla z bliższego czoła: wejście z lewego otworu, wyjście z prawego; pętle na dalszym czole (rezerwacja 4,4 mm). Pady D_A (pin 1 obu linii) nad osią, D_B (pin 3) pod osią, końce kabli T2 i T3 krzyżują się w powietrzu (koszulka). 1-2 = żyła, 3-4 = ekran. Wersja górna (T2, tuleje nad osią).")
+	(tags "coax tlt guanella binocular ferrite cores pads 2643102002")
+	(property "Reference" "REF**"
+		(at 0 -18 0)
+		(layer "F.SilkS")
+		(uuid "d5ad1e9a-0496-5882-893c-d73178c2b0f1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Coax_Core_2x2643102002_TLT_Gorny"
+		(at 0 -8 0)
+		(layer "F.Fab")
+		(uuid "80df46ae-d9da-5443-af0d-5e156d0cc5c2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5168795c-df45-5c83-9393-a1c0759adf0c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "254c0f90-5dc3-5d38-8d7a-fbda3fc0ae71")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -26.2 -15.9)
+		(end 26.2 13.3)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "818f763b-eaeb-5b6f-b109-b38474d977f4")
+	)
+	(fp_rect
+		(start -26.2 -15.9)
+		(end 26.2 13.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "a886a235-6f70-5e37-a80c-bc9dce86bbc4")
+	)
+	(fp_rect
+		(start -25.9 -15.6)
+		(end 0 13)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "30af3624-ed1e-5282-a883-d68e015575c7")
+	)
+	(fp_rect
+		(start 0 -15.6)
+		(end 25.9 13)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "2d02cf5f-3ea6-5723-b06d-a981176750d8")
+	)
+	(fp_rect
+		(start -26.5 -20)
+		(end 26.5 13.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "89f594b9-850a-5183-b1bf-2343685d74a3")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "f11b1a4b-b944-5331-a0db-e57f630bf408")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "1"
+		(at -26.9 16.5 0)
+		(layer "F.SilkS")
+		(uuid "df808502-1813-5a74-9768-e4f97358fb0a")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "3"
+		(at -20.4 23.5 0)
+		(layer "F.SilkS")
+		(uuid "208563fa-a488-5bee-a944-a69a2928ffc2")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "2"
+		(at 27.4 16.5 0)
+		(layer "F.SilkS")
+		(uuid "5b8fd07a-98e2-55db-8a90-90bf1b03f44f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "4"
+		(at 20.4 23.5 0)
+		(layer "F.SilkS")
+		(uuid "7559a104-7fab-5ddb-b21a-602adddf238f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -23.5 16.5)
+		(size 5 5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "3850f77b-1027-5050-8eba-7e26f41970a4")
+	)
+	(pad "3" smd roundrect
+		(at -17 23.5)
+		(size 5 5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "7fc7d13f-e73d-5f98-9f60-a033aa7fd83a")
+	)
+	(pad "2" smd roundrect
+		(at 24 16.5)
+		(size 5 5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "68b04580-fba8-5728-90fe-d31d6ec08cd8")
+	)
+	(pad "4" smd roundrect
+		(at 17 23.5)
+		(size 5 5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "1650cada-49b3-5f17-8067-9aaf7e3ddf5d")
+	)
+	(fp_line
+		(start -12.95 13)
+		(end -23.5 16.5)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(layer "F.Fab")
+		(uuid "48d16394-afe1-5fcd-b6e6-8a0f643c006a")
+	)
+	(fp_line
+		(start -12.95 13)
+		(end -17 23.5)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(layer "F.Fab")
+		(uuid "28dbb496-970c-56c5-8d9f-8010712e5a7d")
+	)
+	(fp_line
+		(start 12.95 13)
+		(end 24 16.5)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(layer "F.Fab")
+		(uuid "4a285894-7861-5bb8-85b8-43fc27544f4f")
+	)
+	(fp_line
+		(start 12.95 13)
+		(end 17 23.5)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(layer "F.Fab")
+		(uuid "935b324d-4883-5bd5-93cc-ad883e67787a")
+	)
+	(fp_circle
+		(center -12.95 13)
+		(end -6.549999999999999 13)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "4b5541b3-0463-5fe0-b478-7b812f9a0b98")
+	)
+	(fp_circle
+		(center 12.95 13)
+		(end 19.35 13)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "9a2cf067-cdd7-5336-b8e0-c470f2a09bf7")
+	)
+	(embedded_fonts no)
+)

@@ -3,12 +3,12 @@
 	(generator "hfpa_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "Pola pod przylutowanie kabla koncentrycznego: 1 = żyła, 2 = ekran (dwa pola)")
+	(descr "Pola pod przylutowanie kabla koncentrycznego: 1 = żyła, 2 = ekran (dwa pola), odstęp 2,5 mm")
 	(tags "coax pigtail")
 	(property "Reference" "REF**"
-		(at 0 -10.5 0)
+		(at 0 -11 0)
 		(layer "F.SilkS")
-		(uuid "2502239e-abfb-5fe9-ae98-479df8ab3ba8")
+		(uuid "a20e891a-d788-5d72-9bc0-4f6358d58e56")
 		(effects
 			(font
 				(size 1 1)
@@ -17,9 +17,9 @@
 		)
 	)
 	(property "Value" "Coax_Pigtail_Pads"
-		(at 0 10.5 0)
+		(at 0 11 0)
 		(layer "F.Fab")
-		(uuid "0444eda1-e180-5d18-8a96-b3dc7d8e34bd")
+		(uuid "59a37eb8-d79c-5cfb-9352-05f80fcd616e")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "8b8c8251-41a2-537f-af9c-8c034dd2fa6a")
+		(uuid "2fc7a6a2-5dcd-5ebd-bd5f-d9f8367fab25")
 		(effects
 			(font
 				(size 1 1)
@@ -43,7 +43,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "57da75f4-cdf7-5789-9484-9ee2f0c332e7")
+		(uuid "1de1ed57-e9ab-5b1d-91c3-30a11b643d9a")
 		(effects
 			(font
 				(size 1 1)
@@ -53,42 +53,42 @@
 	)
 	(attr smd)
 	(fp_rect
-		(start -4 -9)
-		(end 4 9)
+		(start -4 -9.5)
+		(end 4 9.5)
 		(stroke
 			(width 0.12)
 			(type solid)
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "f16b0c0a-6897-55dd-9f6a-df7b52ce3600")
+		(uuid "1e73edda-28fe-57b8-a65e-de967c6612ce")
 	)
 	(fp_rect
-		(start -4 -9)
-		(end 4 9)
+		(start -4 -9.5)
+		(end 4 9.5)
 		(stroke
 			(width 0.1)
 			(type solid)
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "58c7fac7-2651-598a-8475-ad542f7467a1")
+		(uuid "3fb651ae-4784-5b55-a103-f7cb9fcee678")
 	)
 	(fp_rect
-		(start -4.5 -9.5)
-		(end 4.5 9.5)
+		(start -4.5 -10)
+		(end 4.5 10)
 		(stroke
 			(width 0.05)
 			(type solid)
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "7ea43939-1ca9-5863-a438-bcc90e7f11cf")
+		(uuid "a9ddbf4c-3036-5272-ae9b-460bd5c41a06")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "18075f27-d8bd-5c48-80e4-e5ca37c67b0a")
+		(uuid "7a6c859c-ba2e-58a9-909a-85933d867be2")
 		(effects
 			(font
 				(size 1 1)
@@ -101,21 +101,21 @@
 		(size 3 5)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.2)
-		(uuid "31db8c93-7aad-53e0-8f93-5d1d0171a3c9")
+		(uuid "ce0a82a8-63db-571b-b669-6471934f62b9")
 	)
 	(pad "2" smd roundrect
-		(at 0 -6)
+		(at 0 -7)
 		(size 6 4)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.2)
-		(uuid "11291932-437d-588f-87af-9d090fe05f87")
+		(uuid "03ef2231-3a89-59c0-afdb-c336eb13513d")
 	)
 	(pad "2" smd roundrect
-		(at 0 6)
+		(at 0 7)
 		(size 6 4)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.2)
-		(uuid "cfe04bcd-4e2c-5656-8d29-f45ad1afda92")
+		(uuid "19f913f0-d5cb-50c2-b4d1-1be4e8c30761")
 	)
 	(embedded_fonts no)
 )

@@ -11,9 +11,10 @@ w JSON. Ty decydujesz, co przyjąć. Odpowiadasz po polsku.
 - `review/`: BRIEF, prompt recenzenta, datasheety, paczka `pack/`, uwagi `findings_roundN.json`, `log.md`.
 
 ## Projekt w skrócie (szczegóły: HF_PA_2xHT20340S/README.md i review/BRIEF.md)
-Wzmacniacz mocy KF push-pull, 2× HT20340S, ok. 600 W wyjścia, zasilanie +50 V. Schemat rev M
-(1 arkusz A3, 79 elementów, 33 sieci; od rev L wszystko SMD, spód PCB = GND na płycie Cu 3 mm; od rev M końce kabli
-TLT T2/T3 w pasie między rdzeniami jak na szkicu `main_scheme/main_scheme.jpg`, zmiany PCB: `tools/tlt_rev_m.py`). PCB: rozmieszczenie z generatora `hfpa_pcb/` (etap place).
+Wzmacniacz mocy KF push-pull, 2× HT20340S, ok. 600 W wyjścia, zasilanie +50 V. Schemat rev N
+(1 arkusz A3, 79 elementów, 32 sieci; od rev L wszystko SMD, spód PCB = GND na płycie Cu 3 mm; od rev M końce kabli
+TLT T2/T3 w pasie między rdzeniami jak na szkicu `main_scheme/main_scheme.jpg`, zmiany PCB: `tools/tlt_rev_m.py`,
+`tools/rev_n.py`). PCB: rozmieszczenie z generatora `hfpa_pcb/` (etap place).
 ERC schematu: pass (runda 2). PCB generujesz: `"C:/Program Files/KiCad/10.0/bin/python.exe" hfpa_pcb/build.py HF_PA_2xHT20340S`
 (ma kończyć się `ERRORS: 0`); opis w `hfpa_pcb/README.md`.
 
@@ -42,6 +43,10 @@ zostaną nadpisane przy kolejnym uruchomieniu `gen.py`. Dlatego:
   ręcznie przez użytkownika (regulamin planu konsumenckiego Google nie obejmuje automatycznego wywoływania agy).
 
 ## Decyzje użytkownika, których NIE zmieniasz bez nowego dowodu
+- **Szkic `main_scheme/main_scheme.jpg` jest schematem głównym i zawsze decyduje** (2026-12-08). Szkic narysowano dla MRF300;
+  projekt używa HT20340S, więc Q1/Q2 mają jeden footprint, a wynikła mała asymetria miedzi drenów jest zaakceptowana.
+  Z tego (rev N): środek C3–R6–R7–C4 do masy; T2/T3 = 3 zw. przez parę tulei 2643102002 na linię; balun T4 3 zw.;
+  odstępy RF od GND: wyjście ≥ 2,0 mm, dreny ≥ 1,5 mm (reguły w `.kicad_dru`).
 - Schemat ma pozostać zgodny z odręcznym szkicem. Jedyny dodatek: R10–R13 (bramki 2×4,7 Ω równolegle) i elementy z rev. C–F.
 - Brak diod Zenera na bramkach (usunięte celowo; analiza w README projektu, sekcja „Uwagi audytu rev. E, których nie wdrożono").
 - Wspólna sieć +50V (L1, L2 osobno) wynika z topologii Guanella: dreny są połączone DC przez T2/T3.

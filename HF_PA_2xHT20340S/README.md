@@ -1,4 +1,4 @@
-# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. F)
+# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. N)
 
 Schemat w KiCad 10, wierne odwzorowanie odręcznego szkicu. Jedyny dodatek względem szkicu to
 rezystory bramkowe 2×4,7 Ω równolegle przy każdej bramce (R10‖R11, R12‖R13).
@@ -59,10 +59,26 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
 | `HF_PA_2xHT20340S.kicad_pro` | projekt: otwórz w KiCad 10 |
 | `HF_PA_2xHT20340S.kicad_sch` | schemat, 1 arkusz A3 |
 | `HF_PA.kicad_sym`, `sym-lib-table` | symbole projektu (HT20340S, TLT, L7805, IRF9520N …) |
-| `HF_PA.pretty/`, `fp-lib-table` | footprinty: T1 (`Binocular_4Pad_26x15`), linie TLT T2–T3 (rev M: `Coax_Core_2643102002_TLT_Gorny` / `_Dolny`; `Coax_Core_2643102002` nieużywany), balun T4 (`Coax_Balun_2x2643102002`), dławiki L1/L2 (`Wound_2Pad_Large`), pigtail wejścia/wyjścia (`Coax_Pigtail_Pads`); rev L: J4/J5 (`WE_REDCUBE_7466005R`), C48 (`CP_Elec_18x16.5_Panasonic_K16`), J3 (`Wire_Pads_3x_SMD`); od rev K nieużywane: `Wound_4Pad_Small`, `Coax_Line_4Pad`, `Coax_Sleeve_39x22` |
+| `HF_PA.pretty/`, `fp-lib-table` | footprinty: T1 (`Binocular_4Pad_26x15`), linie TLT T2–T3 (rev N: `Coax_Core_2x2643102002_TLT_Gorny` / `_Dolny`; `Coax_Core_2643102002` nieużywany), balun T4 (`Coax_Balun_2x2643102002`), dławiki L1/L2 (`Wound_2Pad_Large`), pigtail wejścia/wyjścia (`Coax_Pigtail_Pads`); rev L: J4/J5 (`WE_REDCUBE_7466005R`), C48 (`CP_Elec_18x16.5_Panasonic_K16`), J3 (`Wire_Pads_3x_SMD`); od rev K nieużywane: `Wound_4Pad_Small`, `Coax_Line_4Pad`, `Coax_Sleeve_39x22` |
 | `HF_PA_2xHT20340S_BOM.csv` | BOM (separator `;`): wartość, footprint, specyfikacja, przykładowy MPN |
 | `podglad_schematu.png` | podgląd poglądowy (własny render, nie eksport z KiCad) |
 
+
+## Rev. N (2026-12-08, decyzje użytkownika: szkic `main_scheme/main_scheme.jpg` zawsze decyduje)
+Szkic narysowano dla MRF300; projekt używa HT20340S z jednym footprintem dla Q1/Q2 (bez wersji lustrzanej), więc
+niewielka asymetria miedzi drenów przy C49/C50 i oknie Q2 jest zaakceptowana.
+* **Środek łańcucha C3–R6–R7–C4 do masy**, jak na szkicu (symbol masy między 10 Ω, ten sam co przy źródłach).
+  Daje tłumienie wspólne na bramkach (każda bramka: 10 nF + 10 Ω do masy). Netlista: R6.2, R7.1 → GND (32 sieci).
+  PCB: węzeł w strefie GND + przelotka (122; 107).
+* **T2/T3 wg szkicu:** każda linia 3 zw. kabla 25 Ω przez **parę tulei** 2643102002 obok siebie (jak rdzeń
+  dwuotworowy), osie tulei prostopadle do osi płytki; oba końce kabla z bliższego czoła, pętle na dalszym.
+  Footprinty `Coax_Core_2x2643102002_TLT_Gorny` / `_Dolny` (pady bez zmian względem rev M). Razem 4 tuleje na TLT.
+  OA/OB poprowadzone obok tulei (x 212,1), nie pod rdzeniem. **T4 (balun): 3 zw.** wg szkicu (Forte: 2 zw.).
+* **Odstępy RF od masy** (reguły w `HF_PA_2xHT20340S.kicad_dru`): RF_OUT, OUT_A/B, TLT_OA/OB, TLT_MID ≥ 2,0 mm
+  (ok. 245 V szczytu przy 600 W / 50 Ω, odkryte pady), D_A/D_B ≥ 1,5 mm (było 1,0 mm). J1/J2 (`Coax_Pigtail_Pads`):
+  odstęp żyła–ekran 1,5 → 2,5 mm. Usunięte 4 przelotki GND zbyt blisko sieci wyjściowych.
+* Zmiany PCB: `tools/rev_n.py` (generator PCB zamknięty). ERC 0, DRC 0 błędów, parity 0, pcb_check bez błędów
+  (`review/pcb_check_rev_N.md`). Symetria drenów jak w rev M (dalsza linia 2,06 | 2,20 kw).
 
 ## Rev. M (2026-12-08, TLT 1:4 wykonany jak na szkicu i w Forte 600)
 Schemat elektrycznie bez zmian (netlista identyczna, ERC 0). Zmienione tylko footprinty T2/T3 i sekcja drenów na PCB.
@@ -156,16 +172,16 @@ złącza zasilania, więc zmiany przeniesiono do `gen.py` zgodnie z decyzjami u�
 
 ## Tor zgodny ze szkicem
 
-* **Wejście:** J1 (BNC) → tłumik Pi −4 dB / 50 Ω: R1 220 Ω, R2 24 Ω, R3 220 Ω (TO-220 20 W, na radiator).
+* **Wejście:** J1 (pola pod kabel, rev J2) → tłumik Pi −4 dB / 50 Ω: R1 220 Ω, R2 24 Ω, R3 220 Ω (TO-220 20 W, na radiator).
   Przy 20 W straty wynoszą 4,5 W, 5,7 W i 1,8 W.
 * **T1:** TLT 4:1 (50 → 12,5 Ω).
 * **Bramki:** R4‖R5 2×60 Ω 2 W (w szeregu E96 jest 60,4 Ω), C1/C2 10 nF (separacja DC), łańcuch
   bramka–bramka C3 10 nF – R6 10 Ω – R7 10 Ω – C4 10 nF. Polaryzacja przez R8/R9 1 kΩ,
   odsprzęgnięta C46/C47 (10 nF) i podawana z trymerów RV1/RV2 1 kΩ (zakres ograniczony do ok. 4,1 V
   rezystorami R16/R17 390 Ω).
-* **Q1, Q2:** HT20340S. Dren → 4×100 pF (400 pF) do masy na każdą stronę.
+* **Q1, Q2:** HT20340S. Dren → 390 pF C0G do masy na każdą stronę (rev J; szkic: 4×100 pF = 400 pF).
 * **Zasilanie:** osobne dławiki L1 („A”) i L2 („B”) z odsprzęganiem 100 nF + 10 nF → wspólna sieć +50V (J4 +50V, J5 GND, C48 470 µF przy wejściu).
-* **Wyjście:** TLT 1:4 (T2, T3: Guanella, 2 linie, 3 zwoje) → blokada DC 2×(12×10 nF) → balun 1:1 T4 (3 zwoje) → J2.
+* **Wyjście:** TLT 1:4 (T2, T3: Guanella, 2 linie, każda 3 zwoje przez parę tulei) → blokada DC 2×(12×10 nF) → balun 1:1 T4 (3 zwoje) → J2.
 * **Bias i PTT:** +12V (J3.1 → D3) → L7805 (dioda D1 w nóżce GND, Vout ≈ 5,6 V, C41 330 nF, C42–C44) → IRF9520N (R14 47 kΩ S–G,
   C45 10 nF G–S, R15 1 kΩ + D2 do PTT) → szyna BIAS → RV1/RV2.
 

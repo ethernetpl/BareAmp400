@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='M',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='N',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -45,8 +45,9 @@ FP_BINO = LIB + ':Binocular_4Pad_26x15'
 FP_CORE = LIB + ':Coax_Core_2643102002'  # rev K-L (nieuzywany od rev M)
 # rev M: konce kabli T2/T3 w pasie miedzy rdzeniami, jak na szkicu i w Forte TLT_Trafo (pady D_A nad osia,
 # D_B pod osia, kable krzyzuja sie w powietrzu); T3 = lustro T2, wiec osobny footprint (pady inaczej numerowane)
-FP_CORE_G = LIB + ':Coax_Core_2643102002_TLT_Gorny'
-FP_CORE_D = LIB + ':Coax_Core_2643102002_TLT_Dolny'
+# rev N (szkic decyduje): kazda linia na parze tulei 2643102002 obok siebie (jak dwuotworowy), 3 zw.
+FP_CORE_G = LIB + ':Coax_Core_2x2643102002_TLT_Gorny'
+FP_CORE_D = LIB + ':Coax_Core_2x2643102002_TLT_Dolny'
 FP_BALUN = LIB + ':Coax_Balun_2x2643102002'
 
 # ======================================================================= RF INPUT + ATTENUATOR
@@ -114,7 +115,10 @@ C4 = s.part('C', 'C?', '10n', XR, 31.5, fp=FP_C1206, Spec='C0G 100 V')
 R6 = s.part('R', 'R?', '10', XR, 34.5, fp=FP_2816, Spec='3 W 2816 grubowarstwowy')
 R7 = s.part('R', 'R?', '10', XR, 41.5, fp=FP_2816, Spec='3 W 2816 grubowarstwowy')
 C5 = s.part('C', 'C?', '10n', XR, 44.5, fp=FP_C1206, Spec='C0G 100 V')
-s.wire(R6.p('2'), R7.p('1'))
+# rev N: srodek lancucha do masy, jak na szkicu main_scheme.jpg (symbol masy miedzy 10 ohm)
+_rm = (R6.p('2')[0], round((R6.p('2')[1] + R7.p('1')[1]) / 2 / U) * U)
+s.wire(R6.p('2'), _rm, R7.p('1'))
+s.wire(_rm, (_rm[0] + 2 * U, _rm[1])); s.gnd((_rm[0] + 2 * U, _rm[1]))
 # bias injection
 R16 = s.part('R', 'R?', '1k', 49, 31.5, fp=FP_R0805, Spec='0,125 W 0805; izolacja RF zasilania bias')
 R17 = s.part('R', 'R?', '1k', 49, 44.5, fp=FP_R0805, Spec='0,125 W 0805; izolacja RF zasilania bias')
@@ -207,7 +211,7 @@ s.text('UWAGA: tylko JEDEN zasilacz 50 V.\nDreny Q1/Q2 są zwarte DC przez T2/T3
 # ======================================================================= OUTPUT TLT 1:4 (Guanella, 2 lines)
 XT = 110
 T2 = s.part('TLT_Line', 'T?', 'TLT 1:4 linia 1', XT, 26, fp=FP_CORE_G,
-            Spec='5 zw. kabla 25 ohm PTFE (RG316-25) na 1 rdzeniu Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm), jak TLT 1:4 w Forte 600 (rev K); Guanella 1:4: wejścia równolegle, wyjścia szeregowo',
+            Spec='3 zw. kabla 25 ohm PTFE (RG316-25) przez parę rdzeni Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm) obok siebie, jak dwuotworowy; wg szkicu main_scheme.jpg (rev N); Guanella 1:4: wejścia równolegle, wyjścia szeregowo',
             MPN='nawijany')
 T3 = s.part('TLT_Line', 'T?', 'TLT 1:4 linia 2', XT, 50, fp=FP_CORE_D, Spec='jak T2', MPN='nawijany')
 fpos(T3, (XT, 47.4, 0, None), (XT, 53.4, 0, None))
@@ -242,7 +246,7 @@ s.label('OUT_B', (XC * U, 44 * U))
 s.text('BLOKADA DC\n%s-%s, %s-%s:\n10 nF C0G 630 V' % (bank[0], bank[11], bank[12], bank[23]), 117, 19, 1.1, True)
 
 T4 = s.part('TLT_Line', 'T?', 'Balun 1:1', 137, 38, fp=FP_BALUN,
-            Spec='2 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) obok siebie, jak balun Forte 600 (rev K)', MPN='nawijany')
+            Spec='3 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) obok siebie; liczba zwojów wg szkicu main_scheme.jpg (rev N; Forte: 2 zw.)', MPN='nawijany')
 fpos(T4, (137, 34.6, 0, None), (137, 41.6, 0, None))
 s.wire((XC * U, 37 * U), T4.p('1'))
 s.wire((XC * U, 39 * U), T4.p('3'))

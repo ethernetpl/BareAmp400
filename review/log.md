@@ -249,3 +249,16 @@ Wniosek: dokładna symetria tylko z przejściem (dwa jednakowe mostki); równe d
   szczytu przy 600 W/50 Ω, więcej przy SWR. Wartości IPC-2221B do sprawdzenia w normie (brak w review/datasheets).
 - znane/pozostałe: szyna +50V do L2 pod rdzeniami T4; BIAS_A/B pod T1 (14,9 | 12,8 mm); resztka asymetrii drenów 0,15 kw
   (C49/C50, okno Q2); króciec C3/C4 4,8 %; README nieaktualne (tytuł rev. F, J1 BNC, 4×100 pF, „3 zwoje”).
+
+2026-12-08: rev N (decyzje użytkownika do przeglądu: 1 tak, 2 szkic zawsze decyduje, 3 popraw, 4 szkic dla MRF300 - ten sam
+footprint Q1/Q2). Zbudowane i sprawdzone najpierw na kopii projektu, potem w projekcie.
+- Schemat: środek C3–R6–R7–C4 → GND (netlista: R6.2, R7.1 w GND, 32 sieci); T2/T3 footprint para tulei
+  Coax_Core_2x2643102002_TLT_Gorny/_Dolny, Spec 3 zw.; T4 Spec 3 zw.; rev N. ERC 0, filecheck identical.
+- Footprinty: para tulei (osie ⟂ do osi płytki, końce kabla z bliższego czoła); Coax_Pigtail_Pads ekran ±7 (odstęp 2,5 mm).
+  Usunięte nieużywane Coax_Core_2643102002_TLT_Gorny/_Dolny (rev M).
+- .kicad_dru: HV_wyjscie_RF_do_GND 2,0 mm, HV_dreny_do_GND 1,5 mm.
+- PCB (tools/rev_n.py): T2/T3/J1/J2 podmienione, węzeł R6–R7 w GND + przelotka (122; 107), OA/OB pion x 212,1 (2,9 mm)
+  obok tulei, usunięte 4 przelotki GND (287,5; 87,5), (237,5; 67,5), (282,5; 87,5), (247,5; 87,5).
+- Wynik: DRC 0 błędów (5 ostrzeżeń sitodruku jak wcześniej), 0 nieprowadzonych, parity 0; pcb_check OK 19 UWAGA 5 BLAD 0
+  (review/pcb_check_rev_N.md). Odstępy zmierzone: wyjście ok. 2,0 mm, dreny ok. 1,5 mm od GND. Symetria jak rev M.
+- README: rev N, poprawione nieaktualne opisy (tytuł, J1, 390 pF, zwoje). CLAUDE.md: decyzja „szkic decyduje”.

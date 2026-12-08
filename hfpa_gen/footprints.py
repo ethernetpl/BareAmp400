@@ -90,27 +90,32 @@ def write_all(d):
             (-17, -15.5, 17, 15.5), (-27.5, -20, 27.5, 20), -17.5, 17.5,
             notes=[('1', -22, -7.2), ('3', -22, 7.2), ('2', 22, -7.2), ('4', 22, 7.2)],
             fab=[(-14.3, -12.95, 14.3, 12.95)]),
-        # rev M: T2/T3 wg szkicu main_scheme.jpg i Forte TLT_Trafo (pady drenow po obu stronach osi, wszystkie konce
-        # kabli danego drenu w jednym miejscu). Rdzen jak wyzej; konce kabli schodza do pasa miedzy rdzeniami T2/T3:
-        # wejscie przy lewym czole (x -23,5 / -17), wyjscie przy prawym (x 17 / 24). Pady D_A obu linii nad osia,
-        # D_B pod osia, wiec konce kabli T2 i T3 krzyzuja sie w powietrzu (izolacja/koszulka). Gorny = T2, dolny = T3
-        # (lustro: 1<->3 i 2<->4 zamienione miejscami, zeby D_A/D_B i OA/OB lezaly lustrzanie).
+        # rev N (szkic decyduje): T2/T3 - kazda linia przez PARE tulei Fair-Rite 2643102002 (OD 25,9 x dl. 28,6 mm)
+        # obok siebie jak rdzen dwuotworowy, 3 zw. (szkic main_scheme.jpg). Osie tulei prostopadle do osi plytki (Y),
+        # oba konce kabla wychodza z blizszego czola (od strony osi plytki): wejscie z lewego otworu, wyjscie z prawego;
+        # petle na dalszym czole. Pady jak w rev M (pas miedzy T2 i T3): D_A nad osia, D_B pod osia, konce kabli T2 i T3
+        # krzyzuja sie w powietrzu. Gorny = T2 (tuleje nad osia), dolny = T3 (lustro, 1<->3 i 2<->4 zamienione).
         **{n: _fp(
-            n, 'Linia koncentryczna TLT 1:4 (Guanella) na rdzeniu Fair-Rite 2643102002 (mat. 43, OD 25,9 x ID 12,8 x '
-            'dł. 28,6 mm), rdzeń osią wzdłuż X. Rev M wg szkicu i Forte 600 TLT_Trafo: końce kabla w pasie między rdzeniami '
-            'T2/T3, pady D_A (pin 1 obu linii) nad osią, D_B (pin 3) pod osią, końce kabli T2 i T3 krzyżują się w powietrzu '
-            '(koszulka). 1-2 = żyła, 3-4 = ekran; 1/3 = wejście (lewe czoło), 2/4 = wyjście (prawe). ' + d,
-            'coax tlt guanella ferrite core pads 2643102002 forte',
+            n, 'Linia koncentryczna TLT 1:4 (Guanella): 3 zw. przez parę tulei Fair-Rite 2643102002 (mat. 43, OD 25,9 x '
+            'ID 12,8 x dł. 28,6 mm) obok siebie, jak rdzeń dwuotworowy, osie tulei prostopadle do osi płytki (szkic '
+            'main_scheme.jpg, rev N). Oba końce kabla z bliższego czoła: wejście z lewego otworu, wyjście z prawego; '
+            'pętle na dalszym czole (rezerwacja 4,4 mm). Pady D_A (pin 1 obu linii) nad osią, D_B (pin 3) pod osią, '
+            'końce kabli T2 i T3 krzyżują się w powietrzu (koszulka). 1-2 = żyła, 3-4 = ekran. ' + d,
+            'coax tlt guanella binocular ferrite cores pads 2643102002',
             [(k, x, y, 5, 5) for k, (x, y) in P.items()],
-            (-15.5, -13.3, 15.5, 13.3), (-16, -14.5, 16, 14.5), -15.2 * sg, 10 * sg,
+            (-26.2, min(-15.9 * sg, 13.3 * sg), 26.2, max(-15.9 * sg, 13.3 * sg)),
+            (-26.5, min(-20 * sg, 13.5 * sg), 26.5, max(-20 * sg, 13.5 * sg)), -18 * sg, -8 * sg,
             notes=[(k, x + (-3.4 if x < 0 else 3.4), y) for k, (x, y) in P.items()],
-            fab=[(-14.3, -12.95, 14.3, 12.95)],
+            fab=[(-25.9, min(-15.6 * sg, 13 * sg), 0, max(-15.6 * sg, 13 * sg)),
+                 (0, min(-15.6 * sg, 13 * sg), 25.9, max(-15.6 * sg, 13 * sg))],
             raw=['(fp_line (start %s %s) (end %s %s) (stroke (width 0.1) (type dash)) (layer "F.Fab") (uuid %%s))' % (
-                -14.3 if k in ('1', '3') else 14.3, 12.95 * sg, x, y) for k, (x, y) in P.items()])
+                -12.95 if k in ('1', '3') else 12.95, 13 * sg, x, y) for k, (x, y) in P.items()] +
+                ['(fp_circle (center %s %s) (end %s %s) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") '
+                 '(uuid %%s))' % (cx, 13 * sg, cx + 6.4, 13 * sg) for cx in (-12.95, 12.95)])
            for n, sg, d, P in (
-               ('Coax_Core_2643102002_TLT_Gorny', 1, 'Wersja górna (T2, rdzeń nad osią).',
+               ('Coax_Core_2x2643102002_TLT_Gorny', 1, 'Wersja górna (T2, tuleje nad osią).',
                 {'1': (-23.5, 16.5), '3': (-17, 23.5), '2': (24, 16.5), '4': (17, 23.5)}),
-               ('Coax_Core_2643102002_TLT_Dolny', -1, 'Wersja dolna (T3, lustro górnej).',
+               ('Coax_Core_2x2643102002_TLT_Dolny', -1, 'Wersja dolna (T3, lustro górnej).',
                 {'1': (-17, -23.5), '3': (-23.5, -16.5), '2': (17, -23.5), '4': (24, -16.5)}))},
         # T4: balun na 2 rdzeniach Fair-Rite 2643102002 obok siebie (jak dwuotworowy), osie wzdluz X; oba konce kabla
         # wychodza z prawego czola: poczatek z gornego rdzenia, koniec z dolnego. Pady i obrys jak Forte Trafo_623-2661102002.
@@ -188,10 +193,10 @@ def write_all(d):
             (-7.0, -3.0, 7.0, 3.0), (-7.5, -5.2, 7.5, 3.5), 4.6, 4.6,
             notes=[('+12', -5.08, -4.0), ('PTT', 0, -4.0), ('GND', 5.08, -4.0)]),
         'Coax_Pigtail_Pads': _fp(
-            'Coax_Pigtail_Pads', 'Pola pod przylutowanie kabla koncentrycznego: 1 = żyła, 2 = ekran (dwa pola)',
+            'Coax_Pigtail_Pads', 'Pola pod przylutowanie kabla koncentrycznego: 1 = żyła, 2 = ekran (dwa pola), odstęp 2,5 mm',
             'coax pigtail',
-            [('1', 0, 0, 3, 5), ('2', 0, -6, 6, 4), ('2', 0, 6, 6, 4)],
-            (-4, -9, 4, 9), (-4.5, -9.5, 4.5, 9.5), -10.5, 10.5),
+            [('1', 0, 0, 3, 5), ('2', 0, -7, 6, 4), ('2', 0, 7, 6, 4)],  # rev N: odstep zyla-ekran 2,5 mm (RF 245 V)
+            (-4, -9.5, 4, 9.5), (-4.5, -10, 4.5, 10), -11, 11),
     }
     for n, t in fps.items():
         if n.endswith('_UNUSED'):
