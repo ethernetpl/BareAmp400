@@ -7,7 +7,7 @@ C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, 
 C41;1;330n;Capacitor_SMD:C_0805_2012Metric;"X7R 50 V; wejście L7805, CI = 0,33 uF wg karty (rev G)";;TAK
 C42, C43;2;10n;Capacitor_SMD:C_0805_2012Metric;X7R 50 V;;TAK
 C44;1;10u;Capacitor_SMD:C_1206_3216Metric;X7R 25 V 1206;;TAK
-C45;1;10n;Capacitor_SMD:C_0805_2012Metric;X7R 50 V, bramka Q3 - masa (rev J: decyzja użytkownika);;TAK
+C45;1;10n;Capacitor_SMD:C_0805_2012Metric;X7R 50 V, bramka-źródło Q3 (rev J1: bez impulsu biasu przy włączaniu +12V);;TAK
 C46, C47;2;10n;Capacitor_SMD:C_0805_2012Metric;"X7R 50 V (blokada RF, ""0,01"" wg konwencji szkicu)";;TAK
 C48;1;470u;Capacitor_THT:CP_Radial_D18.0mm_P7.50mm;"elektrolit 470 uF 100 V, 105 °C, Ø18 mm, raster 7,5 mm (rev G, jak C15 470 uF w EVB HT20340S); ESR tłumi rezonans z przewodami";do dobrania (etap fp);TAK
 C49, C50;2;390p;Capacitor_SMD:C_1210_3225Metric;C0G 390 pF, min. 500 V, 1210 (rev J: zamiast 4x100 pF C0G 1 kV);do dobrania (C0G/NP0, >= 500 V, 1210);TAK

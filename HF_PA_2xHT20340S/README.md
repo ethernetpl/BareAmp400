@@ -64,14 +64,18 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
 | `podglad_schematu.png` | podgląd poglądowy (własny render, nie eksport z KiCad) |
 
 
+## Rev. J1 (2026-12-08)
+- C45 (10 nF) wraca na bramka–źródło Q3 (jak rev G), decyzja użytkownika. Kondensator trzyma U_GS = 0 przy narastaniu
+  wyjścia L7805, więc po włączeniu +12 V Q3 nie podaje impulsu biasu bez PTT (przy C45 do masy: ok. 0,5 ms, τ = R14·C45).
+  Filtracja RF bez zmian: źródło Q3 jest zwarte dla RF przez C43/C44. ERC 0, DRC 0 błędów, parity 0.
+
 ## Rev. J (2026-12-08, decyzje użytkownika po ręcznej edycji schematu)
 Użytkownik ręcznie zmienił schemat (commit „Manual scheme changes"). Przegląd netlisty wykazał 3 błędy ERC i usunięte
 złącza zasilania, więc zmiany przeniesiono do `gen.py` zgodnie z decyzjami użytkownika:
 - Kondensatory drenowe: zamiast 4×100 pF C0G 1 kV (C5–C12) jeden kondensator na dren: **C49 (D_A), C50 (D_B) 390 pF C0G,
   min. 500 V, 1210** (użytkownik chciał 400 pF X7R; X7R odrzucony z powodu strat i zależności pojemności od napięcia RF).
   Oznaczenia C13–C48 bez zmian (licznik przesunięty o 8).
-- C45 (10 nF): bramka Q3 – masa (było bramka–źródło z rev G). Decyzja użytkownika; skutek: po włączeniu +12 V Q3
-  może chwilę przewodzić (krótki impuls biasu bez PTT).
+- C45 (10 nF): bramka Q3 – masa (było bramka–źródło z rev G). Cofnięte w rev J1.
 - Przywrócone (ręczne usunięcie było niezamierzone lub odrzucone przez użytkownika): J3 3-pinowe (+12V/PTT/GND) z D3,
   J4/J5 (+50 V/GND, M5), C48 470 µF/100 V, R10–R13 (2×4,7 Ω na bramkę), R15 = 1 kΩ (przy 10 kΩ VGS Q3 ≈ −3,6 V,
   poniżej |VGS(th) max| = 4 V), etykiety sieci (D_A, TLT_OA/OB, PTT, BIAS_RAIL, V_BIAS_IN) dla klas sieci.

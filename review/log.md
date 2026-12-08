@@ -111,3 +111,5 @@ usunięte R10–R13, C45 bramka–masa, utracone etykiety sieci (D_A i TLT_* wyp
 Decyzje użytkownika: J3 3-pin – przywrócić; J4/J5/470 µF – przywrócić; R15 1 kΩ; R10–R13 przywrócić; dreny 1×390 pF C0G
 (C49/C50); C45 bramka–masa zostaje. Wdrożono w `gen.py` (rev J) i `placement.py`; ERC 0, filecheck identical, build ERRORS 0,
 DRC 0 błędów / 0 nieprowadzonych / parity 0, 15 ostrzeżeń sitodruku (jak w rundzie 5).
+Rev J1 (2026-12-08): C45 z powrotem bramka–źródło Q3 (decyzja użytkownika po wyjaśnieniu impulsu biasu przy włączaniu).
+ERC 0, filecheck identical, build ERRORS 0, DRC 0 błędów / 0 nieprowadzonych / parity 0.

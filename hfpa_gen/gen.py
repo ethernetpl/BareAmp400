@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='J',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='J1',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -277,9 +277,9 @@ Q3 = s.part('Q_PMOS_GDS', 'Q?', 'IRF9520N', 48, 71, rot=90, fp='Package_TO_SOT_T
 fpos(Q3, (48, 66.9, 0, None), (48, 68.0, 0, None))
 s.wire(U1.p('3'), Q3.p('3'))
 R14 = s.part('R', 'R?', '47k', 41, 71.5, fp=FP_R0805, Spec='0,125 W 0805; S-G, domyślnie wyłączony')
-C13 = s.part('C', 'C?', '10n', 45, 74.5, fp=FP_C0805, Spec='X7R 50 V, bramka Q3 - masa (rev J: decyzja użytkownika)')
+C13 = s.part('C', 'C?', '10n', 45, 74.5, fp=FP_C0805, Spec='X7R 50 V, bramka-źródło Q3 (rev J1: bez impulsu biasu przy włączaniu +12V)')
 s.wire(R14.p('2'), Q3.p('1'))
-s.gnd(C13.p('2'))  # rev J: C45 bramka-masa (decyzja użytkownika 2026-12-08), zamiast bramka-źródło z rev G
+s.wire(C13.p('2'), (45 * U, 77.5 * U)); s.label('V_BIAS_IN', (45 * U, 77.5 * U))  # rev J1: C45 G-S (jak rev G), decyzja użytkownika 2026-12-08
 R15 = s.part('R', 'R?', '1k', 48, 74.5, fp=FP_R0805, Spec='0,125 W 0805; rev G: 1k (VGS Q3 ok. -4,9 V przy PTT, VGS(th) max -4 V)')
 D3 = s.part('D', 'D?', '1N4148W', 48, 78.5, rot=270, fp=FP_SOD123, MPN='1N4148W', Spec='blokuje napięcie z linii PTT')
 fpos(D3, (49.2, 78, 0, 'left'), (49.2, 79.2, 0, 'left'))
