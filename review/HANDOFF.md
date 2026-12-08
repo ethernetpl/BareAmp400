@@ -8,7 +8,7 @@ Recenzji Gemini dla routingu nie było (limit wyczerpany, decyzja użytkownika: 
 przegląd deterministyczny skryptem `tools/pcb_check.py` (raport: `review/pcb_check_round5.md`).
 
 ## Stan
-- Schemat rev J1: 79 elementów, 33 sieci, ERC 0.
+- Schemat rev J2: 79 elementów, 33 sieci, ERC 0.
 - PCB 200 × 120 mm, 2 warstwy, miedź 70 µm (2 oz), FR-4 1,6 mm, PCBWay.
 - DRC: 0 błędów, 0 nieprowadzonych połączeń, zgodność ze schematem. 12 ostrzeżeń sitodruku (H1/H2 przy krawędzi,
   numery padów T2/T3), bez wpływu na działanie.
@@ -16,7 +16,7 @@ przegląd deterministyczny skryptem `tools/pcb_check.py` (raport: `review/pcb_ch
 
 ## Co zrobiono
 - **Masa:** B.Cu = jedna strefa GND (96,7 % płytki bez okien, 1 wyspa), bez żadnej innej miedzi. F.Cu: strefa GND
-  o najniższym priorytecie. Przelotki GND 0,8/0,4 mm: siatka zszywająca 5 mm (453), przy każdym padzie SMD GND (17),
+  o najniższym priorytecie. Przelotki GND 0,8/0,4 mm: siatka zszywająca 5 mm (453), przy każdym padzie SMD GND (19),
   skupiska przy źródłach Q1/Q2 (po 8: 4 w padzie S, 4 obok) i przy padach GND C49/C50 (po 4).
 - **Maska B.Mask otwarta nad całym rozpraszaczem** (x 22–106, y 4–92 mm, współrzędne płytki): goła miedź GND dociskana
   do rozpraszacza. **Wykończenie: ENIG** (płaskie; HASL daje nierówną powierzchnię styku). Zaznacz ENIG w zamówieniu.
