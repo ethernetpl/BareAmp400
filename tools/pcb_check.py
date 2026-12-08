@@ -204,7 +204,7 @@ def main():
         f"(lambda/20 przy 30 MHz w FR-4 ok. 250 mm)")
 
     # 5. symetria dlugosci
-    out.append("\n## 5. Symetria A/B (suma odcinkow sciezek)")
+    out.append("\n## 5. Symetria A/B (suma odcinkow sciezek; bez stref - pelna kontrola w sekcji 10)")
     rows, worst = [], 0.0
     lens = defaultdict(float)
     for n, _, w, a, c in tracks:
@@ -293,6 +293,28 @@ def main():
         rows.append(f"strefa {z.GetNetname()} ({'B' if z.GetLayerSet().Contains(pcbnew.B_Cu) else 'F'}.Cu): "
                     f"polaczenie padow = {['brak', 'thermal', 'pelne', 'THT thermal/SMD pelne'][z.GetPadConnection()]}")
     rep("OK", "polaczenia stref z padami", *rows)
+
+    # 10. symetria na rzeczywistej miedzi (strefy + sciezki + pady): dlugosc drogi, przewezenia, pole
+    out.append("\n## 10. Symetria A/B na rzeczywistej miedzi F.Cu (tools/pcb_sym.py)")
+    out.append("Droga = najkrotsza po miedzi od padu zrodla do padu celu; przewezenie = najwezsza szyjka na "
+               "najszerszej drodze; progi: dlugosc UWAGA >2 % i >0,5 mm, BLAD >5 % i >1 mm; przewezenie "
+               "UWAGA >10 % i >0,3 mm, BLAD >25 % i >0,5 mm; pole UWAGA >5 %. Sieci DC tylko informacyjnie.")
+    import pcb_sym
+    rows = pcb_sym.analyze(b, (OX, OY))
+    order = {"OK": 0, "INFO": 0, "UWAGA": 1, "BLAD": 2}
+    for pair in dict.fromkeys(r["pair"] for r in rows):
+        rr = [r for r in rows if r["pair"] == pair]
+        worst = max(rr, key=lambda r: order[r["status"]])["status"]
+        bad = [r for r in rr if r["status"] in ("UWAGA", "BLAD")]
+        area = rr[0]
+        lines = [f"pole {area['a']:.1f} | {area['b']:.1f} mm2 ({100 * area['rel']:.1f} %), {area['note']}"]
+        lines += pcb_sym.format_rows(bad)
+        if not bad:
+            lens = [r for r in rr if r.get("metric") == "dlugosc [mm]"]
+            if lens:
+                mx = max(lens, key=lambda r: r["rel"])
+                lines.append(f"{len(lens)} drog, najwieksza roznica {100 * mx['rel']:.1f} % ({mx['item']})")
+        rep("OK" if worst == "INFO" else worst, f"{pair} ({rr[0]['kind']})", *lines)
 
     out.append(f"\n**Podsumowanie:** OK {counts['OK']}, UWAGA {counts['UWAGA']}, BLAD {counts['BLAD']}")
     txt = "\n".join(x for x in out if x != "  - ")

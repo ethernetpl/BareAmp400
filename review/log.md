@@ -179,3 +179,13 @@ RV1/RV2 = Bourns 3269W, Q3 = IRF9520NS (D2PAK), U1 = L7805CD2T (D2PAK), J3 = pol
 2026-12-08: rev L wdrożona (zgoda użytkownika na regenerację schematu i otwarcie generatora PCB). Wszystko SMD, spód = GND
 na płycie Cu 3 mm; wyprowadzenia D²PAK (ST s. 3, IRF s. 8) i 3269W (Bourns s. 1) sprawdzone z kart. Nowa reguła DRC
 `HF_PA_2xHT20340S.kicad_dru` (NPTH w polu J4/J5). DRC 0 / unconnected 0 / parity 0; pcb_check: 14 OK, 3 uwagi, 0 błędów.
+
+2026-12-08: kontrola symetrii na rzeczywistej miedzi (tools/pcb_sym.py, sekcja 10 w tools/pcb_check.py; prośba użytkownika).
+Wcześniejsza kontrola (sekcja 5, „0,0 mm") sumowała tylko odcinki ścieżek, bez stref. Nowa liczy drogę po miedzi
+(pady + ścieżki + wypełnione strefy) od padu do padu, najwęższe przewężenie i pole/objętość miedzi każdej pary A/B.
+Wynik na pliku z 14:40 (do poprawienia przez użytkownika w KiCadzie, generator zamknięty):
+- BLAD D_A: szyjka strefy przy (102,2; 36,0) lok. ok. 1,9 mm (D_B 4,9 mm); przez nią płynie cały prąd drenu Q1 (10 A DC + RF).
+- BLAD Q1.D→T3.1 = 53,7 mm, Q2.D→T2.3 = 67,5 mm (+13,8 mm, 20 %): korytarz D_B obchodzi pad T3.3 (x 119,7 lok.),
+  korytarz D_A startuje wewnątrz strefy (x 106,3). Ok. 2,6 nH różnicy, ok. 0,5 Ω i 0,9° przy 30 MHz (ε_eff ≈ 3,6). do użytkownika.
+- UWAGA G: C1.2→C3.1 11,8 | 12,4 mm (stub C3/C4, znany). Reszta (Q-G, SEC, TLT_O, OUT): różnice ≤ 0,4 %, przewężenia równe.
+- Q1.D→L1.1 39,97 | Q2.D→L2.1 39,60 mm (0,9 %): OK.
