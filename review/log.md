@@ -202,3 +202,18 @@ w przeciwnych połówkach. Pad D_B na T2 leży wtedy w połówce Q1, sieć D_B m
 (D_A) przecina oś w tym samym P: zwarcie. Nie zależy od obrotu LDMOS ani od rozmiaru płytki. Symetria punktowa
 (obrót o 180°) wymaga MID między końcami T2 i T3 o długości ≥ 88 mm (prąd obciążenia): gorsze niż obecna asymetria.
 Wniosek: dokładna symetria tylko z przejściem (dwa jednakowe mostki); równe długości bez mostka tylko objazdem D_A (c).
+
+2026-12-08, gałąź exp/c-objazd-DA (wariant c na prośbę użytkownika; master bez zmian):
+- Objazd korytarza D_A: odcinek 5 mm x 156,3 skrócony do y 88,6, dalej 4 odcinki 4,5 mm (y 88,6 / 95,1 / 101,6 / 108,1,
+  od x 156,3 do x 147,65, odstęp 2 mm), zejście x 156,3 do y 114,5 (stary odcinek 3,5 mm do T3.1 bez zmian).
+  Usunięte przelotki GND (147,5; 87,5…107,5), 5 szt.; najdalsza przelotka od sąsiadki 10 → 12,7 mm.
+- Strojenie na rezystancję miedzi w kwadratach (pcb_sym.squares, Laplace): Q1.D→T3.1 13,00 | Q2.D→T2.3 13,04 kw
+  (master 8,28 | 13,04). Droga środkiem 75,9 | 74,1 mm. Najkrótsza droga 56,4 | 67,5 mm (ścina narożniki meandra,
+  dla meandra niemiarodajna). Pierwsza próba strojona na najkrótszą drogę dała 20,1 | 13,0 kw: odrzucona.
+- Błąd po drodze (mój): zapis przez pcbnew z kopii w katalogu tymczasowym nadpisał .kicad_pro domyślnymi klasami
+  sieci; wykryte przez pcb_check (sekcja 1), plik przywrócony z gita, wariant zbudowany ponownie na właściwym projekcie.
+- DRC: 0 błędów (5 ostrzeżeń sitodruku jak na master), 0 nieprowadzonych, parity 0. pcb_check: OK 19, UWAGA 4, BLAD 1
+  (pole miedzi D_A +117 mm², ok. +2,9 pF do masy, ok. 1,8 kΩ przy 30 MHz: pomijalne). Uwaga istniejąca też na master:
+  bliższa gałąź Q1→T2.1 2,35 | Q2→T3.3 2,70 kw (13 %, ok. 0,3 nH).
+- pcb_sym: nowa miara rezystancji w kwadratach dla dróg drenowych; pcb_check sekcja 5 (suma odcinków) informacyjnie.
+- Rysunek: review/wariant_c_objazd.png. Raport: review/pcb_check_wariant_c.md. Decyzja o scaleniu: użytkownik.

@@ -2,6 +2,7 @@
 
 Dla kazdej pary sieci A/B (warstwa F.Cu, siatka RES mm):
   - pole i objetosc miedzi calej sieci,
+  - rezystancja miedzi drog drenowych w kwadratach (rownanie Laplace, miara ~ indukcyjnosci nad masa),
   - dlugosc drogi przez miedz od padu zrodla do kazdego padu docelowego (najkrotsza droga po miedzi,
     Dijkstra 8-sasiadow + wygladzenie "string pulling" z kontrola widocznosci, wiec wynik ~ euklidesowy),
   - najwezsze przewezenie na najszerszej mozliwej drodze (maximin po lokalnej szerokosci miedzi);
@@ -44,6 +45,8 @@ LEN_ERR = (0.05, 1.0)      # 5 % i 1 mm  -> BLAD (ROUTING_RULES 2.2: 5 %)
 NECK_WARN = (0.10, 0.3)
 NECK_ERR = (0.25, 0.5)
 AREA_WARN = 0.05
+SQ_WARN = (0.05, 0.2)      # rezystancja w kwadratach (tylko dreny): 5 % -> UWAGA
+SQ_ERR = (0.10, 0.5)       # 10 % -> BLAD
 
 
 def _mm(v):
@@ -298,6 +301,62 @@ class Net:
         return out
 
 
+def _pad_cells(board, g, refpin):
+    """Komorki siatki g lezace w padzie (zacisk dla rownania Laplace'a)."""
+    ps = pcbnew.SHAPE_POLY_SET()
+    _pad(board, refpin).TransformShapeToPolygon(ps, pcbnew.F_Cu, 0, MAXERR, pcbnew.ERROR_INSIDE)
+    m = np.zeros_like(g.mask)
+    for grp in _chains(ps):
+        m |= g._fill(grp)
+    return m & g.mask
+
+
+def squares(board, net, src, dst, tol=1e-7, maxit=20000):
+    """Rezystancja miedzi sieci miedzy padami src i dst w kwadratach (R / R_sq).
+
+    Rownanie Laplace'a na siatce RES (5-punktowe, Neumann na krawedziach miedzi), pady = zaciski
+    ekwipotencjalne, pozostale pady sieci plywajace; gradienty sprzezone bez macierzy. Nad plaszczyzna
+    masy L ~ mu0*h*kwadraty, wiec to miara proporcjonalna do indukcyjnosci drogi (bez sprzezen wzajemnych).
+    """
+    g = Net(board, net).g
+    cu = g.mask
+    s = _pad_cells(board, g, src)
+    t = _pad_cells(board, g, dst)
+    free = cu & ~s & ~t
+    V0 = s.astype(float)                                  # 1 V na src, 0 V na dst
+
+    def lap(V, active):
+        """Suma (V_i - V_j) po sasiadach miedzianych, tylko dla komorek active."""
+        out = np.zeros_like(V)
+        for sl_a, sl_b in (((slice(1, None), slice(None)), (slice(None, -1), slice(None))),
+                           ((slice(None, -1), slice(None)), (slice(1, None), slice(None))),
+                           ((slice(None), slice(1, None)), (slice(None), slice(None, -1))),
+                           ((slice(None), slice(None, -1)), (slice(None), slice(1, None)))):
+            both = cu[sl_a] & cu[sl_b]
+            out[sl_a] += np.where(both, V[sl_a] - V[sl_b], 0.0)
+        return np.where(active, out, 0.0)
+
+    b = -lap(V0, free)
+    x = np.zeros_like(V0)
+    r = b.copy()
+    p = r.copy()
+    rr = (r * r).sum()
+    b2 = rr
+    for _ in range(maxit):
+        Ap = lap(p, free)
+        a = rr / (p * Ap).sum()
+        x += a * p
+        r -= a * Ap
+        rn = (r * r).sum()
+        if rn < tol * tol * b2:
+            break
+        p = r + (rn / rr) * p
+        rr = rn
+    V = V0 + x
+    cur = lap(V, s).sum()                                 # prad wyplywajacy z src (G * 1 V)
+    return 1.0 / cur
+
+
 def _status(a, b, warn, err):
     d = abs(a - b)
     rel = d / max(abs(a), abs(b), 1e-9)
@@ -346,6 +405,12 @@ def analyze(board, origin=(0.0, 0.0)):
             st, rel = _status(ra[0], rb[0], LEN_WARN, LEN_ERR)
             rows.append(dict(pair=f"{na}|{nb}", kind=kind, item=item, a=ra[0], b=rb[0], metric="dlugosc [mm]",
                              status=st if kind != "DC" else "INFO", rel=rel, note=""))
+            if na == "/D_A":
+                qa, qb = squares(board, na, sa, ta), squares(board, nb, sb, tb)
+                st, rel = _status(qa, qb, SQ_WARN, SQ_ERR)
+                rows.append(dict(pair=f"{na}|{nb}", kind=kind, item=item, a=qa, b=qb,
+                                 metric="rezystancja miedzi [kw]", status=st, rel=rel,
+                                 note="~ indukcyjnosc nad masa (Laplace, prad skupia sie w narozach)"))
             st, rel = _status(ra[1], rb[1], NECK_WARN, NECK_ERR)
             loc = lambda p: f"({p[0] - ox:.1f},{p[1] - oy:.1f})" if p else "?"
             rows.append(dict(pair=f"{na}|{nb}", kind=kind, item=item, a=ra[1], b=rb[1],

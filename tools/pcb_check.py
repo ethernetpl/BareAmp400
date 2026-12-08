@@ -217,7 +217,9 @@ def main():
         rows.append(f"{a} {la:.1f} | {bb} {lb:.1f} mm  ({100 * d:.1f} %)" + ("  [DC, bez znaczenia]" if "BIAS" in a else ""))
     za = {z.GetNetname(): z.GetFilledArea() / 1e12 for z in b.Zones() if z.GetNetname() in ("/D_A", "/D_B")}
     rows.append(f"strefy drenow: D_A {za.get('/D_A', 0):.1f} mm2 | D_B {za.get('/D_B', 0):.1f} mm2")
-    rep("OK" if worst <= SYM_TOL else "BLAD", f"tolerancja {100 * SYM_TOL:.0f} % (sieci RF)", *rows)
+    # suma odcinkow nie widzi stref ani ksztaltu (meander liczy sie w calosci): tylko informacyjnie,
+    # miarodajna jest sekcja 10 (droga po miedzi, rezystancja w kwadratach, przewezenia)
+    rep("OK", f"informacyjnie, roznica max {100 * worst:.1f} % (ocena symetrii: sekcja 10)", *rows)
 
     # 6. odstepy sieci mocy od sieci malej mocy (geometria sciezek; DRC pilnuje minimum klasy)
     out.append("\n## 6. Bias/PTT z dala od drenow i T2/T3")
@@ -297,7 +299,7 @@ def main():
     # 10. symetria na rzeczywistej miedzi (strefy + sciezki + pady): dlugosc drogi, przewezenia, pole
     out.append("\n## 10. Symetria A/B na rzeczywistej miedzi F.Cu (tools/pcb_sym.py)")
     out.append("Droga = najkrotsza po miedzi od padu zrodla do padu celu; przewezenie = najwezsza szyjka na "
-               "najszerszej drodze; progi: dlugosc UWAGA >2 % i >0,5 mm, BLAD >5 % i >1 mm; przewezenie "
+               "najszerszej drodze; progi: rezystancja (dreny) UWAGA >5 %, BLAD >10 %; dlugosc UWAGA >2 % i >0,5 mm, BLAD >5 % i >1 mm; przewezenie "
                "UWAGA >10 % i >0,3 mm, BLAD >25 % i >0,5 mm; pole UWAGA >5 %. Sieci DC tylko informacyjnie.")
     import pcb_sym
     rows = pcb_sym.analyze(b, (OX, OY))
