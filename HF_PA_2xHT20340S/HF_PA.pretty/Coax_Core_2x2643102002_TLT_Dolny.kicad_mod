@@ -252,5 +252,14 @@
 		(layer "F.Fab")
 		(uuid "aaa1d61c-bd04-5bb6-ad68-05bf6e779fc2")
 	)
+	(model "${KIPRJMOD}/HF_PA.3dshapes/TLT_Para_2643102002_Dolny.wrl"
+		(offset (xyz 0 0 0))
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 	(embedded_fonts no)
 )

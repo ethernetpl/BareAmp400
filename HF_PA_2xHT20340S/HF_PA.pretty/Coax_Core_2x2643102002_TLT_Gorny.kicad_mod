@@ -252,5 +252,14 @@
 		(layer "F.Fab")
 		(uuid "9a2cf067-cdd7-5336-b8e0-c470f2a09bf7")
 	)
+	(model "${KIPRJMOD}/HF_PA.3dshapes/TLT_Para_2643102002_Gorny.wrl"
+		(offset (xyz 0 0 0))
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 	(embedded_fonts no)
 )

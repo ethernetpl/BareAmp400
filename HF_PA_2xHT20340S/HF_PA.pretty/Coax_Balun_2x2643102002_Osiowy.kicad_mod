@@ -1,0 +1,203 @@
+(footprint "Coax_Balun_2x2643102002_Osiowy"
+	(version 20241229)
+	(generator "hfpa_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Balun 1:1 wg szkicu main_scheme.jpg: 3 zw. kabla PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm) jeden nad drugim, osie wzdłuż X, środek na osi płytki. Oba końce kabla z lewego czoła: początek z górnego otworu -> pady 1 (żyła) / 3 (ekran) po lewej, koniec z dolnego otworu -> kabel owija dolny rdzeń (rezerwacja do y +32) -> pady 2 (żyła) / 4 (ekran) po prawej. Rdzenie przymocować (klej/opaska)")
+	(tags "coax balun ferrite cores pads 2643102002 axial")
+	(property "Reference" "REF**"
+		(at 0 -28 0)
+		(layer "F.SilkS")
+		(uuid "fa601b33-6a7b-5e84-8527-e0ca8fdffccb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Coax_Balun_2x2643102002_Osiowy"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "19f8ced2-7ffe-5187-8abc-130d621cc49b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "22ebde89-1186-52b9-8064-542242a347a5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b7ed0e83-6065-5809-951c-5b6bde146d13")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -14.6 -26.2)
+		(end 14.6 26.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "1f36769d-8691-53c8-be5e-12307f76c892")
+	)
+	(fp_rect
+		(start -14.6 -26.2)
+		(end 14.6 26.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "0860426f-546e-55eb-86f2-c80efdd55f2f")
+	)
+	(fp_rect
+		(start -14.3 -25.9)
+		(end 14.3 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "b8a59881-2080-593b-9d0a-c587d4b663bd")
+	)
+	(fp_rect
+		(start -14.3 0)
+		(end 14.3 25.9)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "c9fd75f9-abeb-5b64-9d22-aa34252094d3")
+	)
+	(fp_rect
+		(start -24 -26.1)
+		(end 24 32.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "3093af98-81d9-51f7-bb9d-29e6bc8a70bb")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "488f4d85-fb30-5e0e-bd98-7acf7d44b8d0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "1"
+		(at -19 -9.6 0)
+		(layer "F.SilkS")
+		(uuid "f5e8e751-d8cb-5463-acbf-aee2a25133e9")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "3"
+		(at -19 9.6 0)
+		(layer "F.SilkS")
+		(uuid "b174afb9-ae7f-5781-acb8-91ed31d2425d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "2"
+		(at 19 -9.6 0)
+		(layer "F.SilkS")
+		(uuid "4124a07c-4b36-5880-9e32-70ee020c4d8e")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "4"
+		(at 19 9.6 0)
+		(layer "F.SilkS")
+		(uuid "cbf0e798-e896-5592-b908-da1e6a638241")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -19 -5)
+		(size 8 7)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "10d86fa1-72d1-5040-9d30-e2e21ff5e323")
+	)
+	(pad "3" smd roundrect
+		(at -19 5)
+		(size 8 7)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "8114bed3-3e92-5c14-9c54-d7a019338554")
+	)
+	(pad "2" smd roundrect
+		(at 19 -5)
+		(size 8 7)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "45146465-904a-5b9e-995e-7ad0353707ec")
+	)
+	(pad "4" smd roundrect
+		(at 19 5)
+		(size 8 7)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "5876e3d9-5042-5f9d-a4a7-72483c8d5274")
+	)
+	(model "${KIPRJMOD}/HF_PA.3dshapes/Balun_2x2643102002_Osiowy.wrl"
+		(offset (xyz 0 0 0))
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(embedded_fonts no)
+)

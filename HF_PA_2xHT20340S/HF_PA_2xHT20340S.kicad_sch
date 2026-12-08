@@ -7,7 +7,7 @@
 	(title_block
 		(title "Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)")
 		(date "2026-12-08")
-		(rev "N")
+		(rev "O")
 		(company "")
 		(comment 1 "Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm")
 		(comment 2 "Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)")
@@ -12321,7 +12321,7 @@
 				)
 			)
 		)
-		(property "Footprint" "HF_PA:Coax_Balun_2x2643102002"
+		(property "Footprint" "HF_PA:Coax_Balun_2x2643102002_Osiowy"
 			(at 355.6 96.52 0)
 			(hide yes)
 			(show_name no)

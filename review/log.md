@@ -262,3 +262,13 @@ footprint Q1/Q2). Zbudowane i sprawdzone najpierw na kopii projektu, potem w pro
 - Wynik: DRC 0 błędów (5 ostrzeżeń sitodruku jak wcześniej), 0 nieprowadzonych, parity 0; pcb_check OK 19 UWAGA 5 BLAD 0
   (review/pcb_check_rev_N.md). Odstępy zmierzone: wyjście ok. 2,0 mm, dreny ok. 1,5 mm od GND. Symetria jak rev M.
 - README: rev N, poprawione nieaktualne opisy (tytuł, J1, 390 pF, zwoje). CLAUDE.md: decyzja „szkic decyduje”.
+
+2026-12-08: rev O (pytanie użytkownika: T4 na środku jak na szkicu; zgoda na przeniesienie H12 i C48; prośba o render 3D).
+- T4: footprint Coax_Balun_2x2643102002_Osiowy w (264; 98), obrót 0: rdzenie jeden nad drugim, y 72,1–123,9 (środek na
+  osi), pady bez zmian. Schemat: tylko pole Footprint T4, rev O; netlista bez zmian, ERC 0.
+- H12 (250; 81) → (250; 135), C48 (263,9; 64) → (263,9; 61). Odstęp C48–górny rdzeń ok. 1,6 mm (bryły 3D).
+- Bryły 3D: hfpa_gen/models3d.py (VRML, jednostka 0,1 cala, oś y odbita: odwrócona kolejność wierzchołków przy zapisie),
+  modele podpięte w footprints.py (parametr models). Pętle kabli w rezerwacjach footprintów (pierwsza wersja wychodziła
+  1,8 mm poza obrys TLT w stronę L2: poprawione).
+- Wynik: DRC 0 błędów, 0 nieprowadzonych, parity 0; pcb_check OK 19 UWAGA 5 BLAD 0 (review/pcb_check_rev_O.md).
+  OUT_A | OUT_B: 12 dróg, max 0,2 %. Szyna +50V dalej pod T4 (bez zmian). Rendery review/render_3d_rev_O*.png.

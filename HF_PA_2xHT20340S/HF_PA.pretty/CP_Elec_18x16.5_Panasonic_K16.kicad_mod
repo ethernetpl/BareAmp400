@@ -8,7 +8,7 @@
 	(property "Reference" "REF**"
 		(at 0 -10.8 0)
 		(layer "F.SilkS")
-		(uuid "9563e61a-8e3f-5d2e-a6d7-c196d76be0a0")
+		(uuid "4aad8455-b223-5d5b-84d5-2e928638c541")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "CP_Elec_18x16.5_Panasonic_K16"
 		(at 0 10.8 0)
 		(layer "F.Fab")
-		(uuid "13d54636-9a99-51be-b852-bc1b74e9bd3c")
+		(uuid "f9520f5d-a409-5e74-bf13-c40cfef217f1")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "972319be-f6a1-5472-9a6b-c36cb260cf03")
+		(uuid "82ad2a37-6606-54ee-a31c-b423e7b42f9a")
 		(effects
 			(font
 				(size 1 1)
@@ -43,7 +43,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "30237b06-b948-5449-afff-1ef02763c3bd")
+		(uuid "0457d3a5-b010-5566-b993-12be984e407d")
 		(effects
 			(font
 				(size 1 1)
@@ -60,7 +60,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "df859515-706d-5ff7-9d8b-952418215037")
+		(uuid "bc57cad0-2485-52d6-9e98-ec79db636163")
 	)
 	(fp_line
 		(start -9.6 9.6)
@@ -70,7 +70,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "f27ad3b9-da96-5e0e-a4d7-1949b4204787")
+		(uuid "f284a9fe-a66c-56a7-af50-c5a8f5dee601")
 	)
 	(fp_line
 		(start -9.6 -9.6)
@@ -80,7 +80,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "16738b82-4aaa-58ba-a8b2-df4b77362d02")
+		(uuid "8267b59b-94a7-5339-bf8f-56429a6bb62c")
 	)
 	(fp_line
 		(start -9.6 1.9)
@@ -90,7 +90,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "6e6666c8-4f8c-577a-9fcc-a4726ed6c971")
+		(uuid "8d6bb76c-b03a-5179-a6a5-8eb899225a5c")
 	)
 	(fp_line
 		(start 9.6 -9.6)
@@ -100,7 +100,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "2f8451ef-5795-51c0-a71b-e0222d38ee39")
+		(uuid "f221426e-f34e-59f8-98f2-7da65c1470f1")
 	)
 	(fp_line
 		(start 9.6 1.9)
@@ -110,7 +110,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "e63f6aa7-c9c8-5291-ab97-8b64b199f506")
+		(uuid "8ba1ba02-421a-5b51-bdb1-5ffafce66c26")
 	)
 	(fp_line
 		(start -9.6 -6.0)
@@ -120,7 +120,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "a00bb069-3420-59e1-97e8-f44e1a9f4ec9")
+		(uuid "7fc90c13-441d-5d00-ad4a-952734dae974")
 	)
 	(fp_rect
 		(start -9.5 -9.5)
@@ -131,7 +131,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "a01ac454-c229-5977-bbd6-114593fc0017")
+		(uuid "1580fd00-6144-5adb-b1bd-d98a3bd26cfe")
 	)
 	(fp_rect
 		(start -9.0 -9.0)
@@ -142,7 +142,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "1546fe94-bffc-54a1-858b-80fb59d54e6b")
+		(uuid "26f65f15-3c81-55d8-b47c-4e78883f70fe")
 	)
 	(fp_rect
 		(start -11.4 -10.0)
@@ -153,12 +153,12 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "40cc3bdd-79e9-5b3a-965e-3da1a7555b2d")
+		(uuid "0a5a7bab-b077-58a3-8958-416d16a2dcb5")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "a2e93160-75ad-5cdf-aff7-bf60ba3aa70b")
+		(uuid "a20e891a-d788-5d72-9bc0-4f6358d58e56")
 		(effects
 			(font
 				(size 1 1)
@@ -169,7 +169,7 @@
 	(fp_text user "+"
 		(at -10.6 -2.6 0)
 		(layer "F.SilkS")
-		(uuid "d17d07b9-99af-50b4-856c-86be704a8dc0")
+		(uuid "59a37eb8-d79c-5cfb-9352-05f80fcd616e")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -182,14 +182,23 @@
 		(size 7.9 2.5)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.2)
-		(uuid "2b7eba20-736c-5e15-b25c-a2b2f6ef6f3e")
+		(uuid "cc225cb6-e55a-5e2d-aedc-c5b0648cfe06")
 	)
 	(pad "2" smd roundrect
 		(at 6.95 0)
 		(size 7.9 2.5)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.2)
-		(uuid "864c7fcd-d474-5e52-9799-e9edc2cabb9f")
+		(uuid "dd37aee2-336b-54ed-8581-f7a95fa2893c")
+	)
+	(model "${KIPRJMOD}/HF_PA.3dshapes/CP_Panasonic_FK_K16.wrl"
+		(offset (xyz 0 0 0))
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
 	)
 	(embedded_fonts no)
 )

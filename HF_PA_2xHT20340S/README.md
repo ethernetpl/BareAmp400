@@ -1,4 +1,4 @@
-# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. N)
+# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. O)
 
 Schemat w KiCad 10, wierne odwzorowanie odręcznego szkicu. Jedyny dodatek względem szkicu to
 rezystory bramkowe 2×4,7 Ω równolegle przy każdej bramce (R10‖R11, R12‖R13).
@@ -59,10 +59,23 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
 | `HF_PA_2xHT20340S.kicad_pro` | projekt: otwórz w KiCad 10 |
 | `HF_PA_2xHT20340S.kicad_sch` | schemat, 1 arkusz A3 |
 | `HF_PA.kicad_sym`, `sym-lib-table` | symbole projektu (HT20340S, TLT, L7805, IRF9520N …) |
-| `HF_PA.pretty/`, `fp-lib-table` | footprinty: T1 (`Binocular_4Pad_26x15`), linie TLT T2–T3 (rev N: `Coax_Core_2x2643102002_TLT_Gorny` / `_Dolny`; `Coax_Core_2643102002` nieużywany), balun T4 (`Coax_Balun_2x2643102002`), dławiki L1/L2 (`Wound_2Pad_Large`), pigtail wejścia/wyjścia (`Coax_Pigtail_Pads`); rev L: J4/J5 (`WE_REDCUBE_7466005R`), C48 (`CP_Elec_18x16.5_Panasonic_K16`), J3 (`Wire_Pads_3x_SMD`); od rev K nieużywane: `Wound_4Pad_Small`, `Coax_Line_4Pad`, `Coax_Sleeve_39x22` |
+| `HF_PA.3dshapes/` | bryły 3D (VRML) elementów nawijanych i C48, z `hfpa_gen/models3d.py` (rev O) |
+| `HF_PA.pretty/`, `fp-lib-table` | footprinty: T1 (`Binocular_4Pad_26x15`), linie TLT T2–T3 (rev N: `Coax_Core_2x2643102002_TLT_Gorny` / `_Dolny`; `Coax_Core_2643102002` nieużywany), balun T4 (rev O: `Coax_Balun_2x2643102002_Osiowy`; `Coax_Balun_2x2643102002` nieużywany), dławiki L1/L2 (`Wound_2Pad_Large`), pigtail wejścia/wyjścia (`Coax_Pigtail_Pads`); rev L: J4/J5 (`WE_REDCUBE_7466005R`), C48 (`CP_Elec_18x16.5_Panasonic_K16`), J3 (`Wire_Pads_3x_SMD`); od rev K nieużywane: `Wound_4Pad_Small`, `Coax_Line_4Pad`, `Coax_Sleeve_39x22` |
 | `HF_PA_2xHT20340S_BOM.csv` | BOM (separator `;`): wartość, footprint, specyfikacja, przykładowy MPN |
 | `podglad_schematu.png` | podgląd poglądowy (własny render, nie eksport z KiCad) |
 
+
+## Rev. O (2026-12-08, balun T4 wg szkicu + bryły 3D)
+* **T4 jak na szkicu:** dwa rdzenie 2643102002 jeden nad drugim, osie wzdłuż płytki, środek footprintu na osi
+  (y 72,1–123,9; długi bok wzdłuż krótszego boku płytki). Wcześniej oba rdzenie leżały pod osią (y 107–138), obok banku
+  OB, a daleko od OA. Footprint `Coax_Balun_2x2643102002_Osiowy`, pady w tych samych miejscach (OUT_A/OUT_B po lewej,
+  RF_OUT/GND po prawej), ścieżki bez zmian. **Montaż:** 3 zw. RG142, oba końce z lewego czoła: początek (górny otwór)
+  → pady 1 (żyła) / 3 (ekran); koniec (dolny otwór) → kabel owija dolny rdzeń → pady 2 (żyła) / 4 (ekran), jak wygięty
+  kabel wyjściowy na szkicu. Kable doprowadzić do padów w ekranie, rozplot dopiero przy padzie.
+* Przeniesione (kolizja z górnym rdzeniem): otwór H12 (płyta Cu) (250; 81) → (250; 135), C48 o 3 mm w górę (y 61).
+* **Bryły 3D** (`HF_PA.3dshapes/`, generator `hfpa_gen/models3d.py`): rdzenie T1–T4 i L1/L2 z wymiarów kart
+  katalogowych, uproszczone zwoje kabli i drutu (średnice kabli orientacyjne), C48. Rendery: `review/render_3d_rev_O*.png`.
+* Zmiany PCB: `tools/rev_o.py`. ERC 0, DRC 0 błędów, parity 0, pcb_check bez błędów (`review/pcb_check_rev_O.md`).
 
 ## Rev. N (2026-12-08, decyzje użytkownika: szkic `main_scheme/main_scheme.jpg` zawsze decyduje)
 Szkic narysowano dla MRF300; projekt używa HT20340S z jednym footprintem dla Q1/Q2 (bez wersji lustrzanej), więc

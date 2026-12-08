@@ -1,0 +1,284 @@
+"""Bryly 3D (VRML 2.0) elementow nawijanych projektu: rdzenie z kart katalogowych + uproszczone zwoje kabla.
+
+Uklad wspolrzednych przy budowie: jak footprint (mm, x w prawo, y w dol, z w gore od powierzchni plytki).
+Zapis: jednostka VRML w KiCad = 0,1 cala (2,54 mm), os Y w gore -> y_vrml = -y_fp.
+Wymiary rdzeni (review/datasheets): Fair-Rite 2643102002 OD 25,9 x ID 12,8 x 28,6; Micrometals T106-26 po powloce
+OD 27,43 x ID 13,97 x 11,73; Fair-Rite 2843000302 13,3 x 10,3 x 7,5, otwory 2 x O3,8 w rozstawie 5,7.
+Kable (tylko wizualizacja, bez karty): RG316-25 ok. O2,5 mm, RG142 ok. O4,95 mm, drut dlawika O1,5 mm.
+"""
+import math
+import os
+
+FERRITE = (0.22, 0.22, 0.24)
+IRONPOWDER = (0.92, 0.86, 0.45)      # mix 26: zolta/biala farba
+PTFE_BROWN = (0.72, 0.50, 0.30)      # RG316 / RG142 (FEP)
+COPPER = (0.80, 0.50, 0.25)
+SILVER = (0.80, 0.80, 0.82)
+
+
+class Mesh:
+    def __init__(self):
+        self.shapes = []  # (kolor, punkty, sciany)
+
+    def add(self, color, pts, faces):
+        self.shapes.append((color, pts, faces))
+
+    # ------------------------------------------------------------------ bryly
+    def tube(self, color, center, axis, ro, ri, length, n=56):
+        """Tuleja (rura) wzdluz osi 'x' | 'y' | 'z', srodek center (mm)."""
+        cx, cy, cz = center
+        pts, faces = [], []
+
+        def P(u, a, r):  # u wzdluz osi, a kat, r promien
+            c, s = r * math.cos(a), r * math.sin(a)
+            if axis == 'x':
+                return (cx + u, cy + c, cz + s)
+            if axis == 'y':
+                return (cx + c, cy + u, cz + s)
+            return (cx + c, cy + s, cz + u)
+        h = length / 2
+        for u in (-h, h):
+            for r in (ro, ri):
+                for k in range(n):
+                    pts.append(P(u, 2 * math.pi * k / n, r))
+        O0, I0, O1, I1 = 0, n, 2 * n, 3 * n
+        for k in range(n):
+            k2 = (k + 1) % n
+            faces.append([O0 + k, O0 + k2, O1 + k2, O1 + k])          # zewnetrzna
+            faces.append([I0 + k, I1 + k, I1 + k2, I0 + k2])          # wewnetrzna
+            faces.append([O0 + k, I0 + k, I0 + k2, O0 + k2])          # czolo -
+            faces.append([O1 + k, O1 + k2, I1 + k2, I1 + k])          # czolo +
+        ax = {'x': (1, 0, 0), 'y': (0, 1, 0), 'z': (0, 0, 1)}[axis]
+
+        def want(f):  # kierunek, w ktory ma patrzec sciana f (na zewnatrz bryly)
+            c = _centroid(pts, f)
+            rel = _sub(c, center)
+            along = _dot(rel, ax)
+            radial = _sub(rel, _mul(ax, along))
+            rr = math.sqrt(_dot(radial, radial))
+            if abs(abs(along) - h) < 1e-6:                     # czolo
+                return _mul(ax, 1 if along > 0 else -1)
+            return radial if rr > (ro + ri) / 2 else _mul(radial, -1)
+        self.add(color, pts, _orient(pts, faces, want))
+
+    def sweep(self, color, path, r, n=12):
+        """Kabel/drut: rura o promieniu r wzdluz lamanej (punkty mm), z zaokragleniem naroznikow."""
+        path = _smooth(path, r * 2.5)
+        pts, faces = [], []
+        prev_n = None
+        rings = []
+        for i, p in enumerate(path):
+            a = path[max(i - 1, 0)]
+            b = path[min(i + 1, len(path) - 1)]
+            t = _norm(_sub(b, a))
+            if prev_n is None:
+                ref = (0, 0, 1) if abs(t[2]) < 0.9 else (1, 0, 0)
+                nn = _norm(_cross(t, ref))
+            else:
+                nn = _norm(_sub(prev_n, _mul(t, _dot(prev_n, t))))
+            bb = _cross(t, nn)
+            prev_n = nn
+            ring = []
+            for k in range(n):
+                ang = 2 * math.pi * k / n
+                ring.append(len(pts))
+                pts.append(_add(p, _add(_mul(nn, r * math.cos(ang)), _mul(bb, r * math.sin(ang)))))
+            rings.append(ring)
+        for r1, r2 in zip(rings, rings[1:]):
+            for k in range(n):
+                k2 = (k + 1) % n
+                faces.append([r1[k], r1[k2], r2[k2], r2[k]])
+        centers = []
+        for r1, r2, p1, p2 in zip(rings, rings[1:], path, path[1:]):
+            for k in range(n):
+                centers.append(_mul(_add(p1, p2), 0.5))
+        want_list = [_sub(_centroid(pts, f), c) for f, c in zip(faces, centers)]
+        faces.append(list(rings[0]))
+        want_list.append(_sub(path[0], path[1]))
+        faces.append(list(rings[-1]))
+        want_list.append(_sub(path[-1], path[-2]))
+        it = iter(want_list)
+        self.add(color, pts, _orient(pts, faces, lambda f: next(it)))
+
+    def mirror_y(self):
+        m = Mesh()
+        for c, pts, faces in self.shapes:
+            m.add(c, [(x, -y, z) for x, y, z in pts], [list(reversed(f)) for f in faces])
+        return m
+
+    def write(self, path):
+        o = ['#VRML V2.0 utf8', '# hfpa_gen/models3d.py - jednostka 0,1 cala (KiCad)']
+        for color, pts, faces in self.shapes:
+            o.append('Shape { appearance Appearance { material Material { diffuseColor %.3f %.3f %.3f '
+                     'specularColor 0.2 0.2 0.2 shininess 0.3 } }' % color)
+            o.append(' geometry IndexedFaceSet { creaseAngle 0.9 solid FALSE coord Coordinate { point [')
+            o.append(','.join('%.4f %.4f %.4f' % (x / 2.54, -y / 2.54, z / 2.54) for x, y, z in pts))
+            o.append('] } coordIndex [')
+            # zapis odbija os y (y_vrml = -y), co zmienia skretnosc: odwrocona kolejnosc wierzcholkow
+            o.append(','.join(' '.join(str(i) for i in reversed(f)) + ' -1' for f in faces))
+            o.append('] } }')
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write('\n'.join(o) + '\n')
+
+
+# ---------------------------------------------------------------------- wektory
+def _add(a, b): return (a[0] + b[0], a[1] + b[1], a[2] + b[2])
+def _sub(a, b): return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+def _mul(a, s): return (a[0] * s, a[1] * s, a[2] * s)
+def _dot(a, b): return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+def _cross(a, b): return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _norm(a):
+    L = math.sqrt(_dot(a, a)) or 1.0
+    return (a[0] / L, a[1] / L, a[2] / L)
+
+
+def _centroid(pts, f):
+    n = len(f)
+    return (sum(pts[i][0] for i in f) / n, sum(pts[i][1] for i in f) / n, sum(pts[i][2] for i in f) / n)
+
+
+def _orient(pts, faces, want):
+    """Odwraca sciany, ktorych normalna (regula prawej dloni) nie patrzy w kierunku want(f)."""
+    out = []
+    for f in faces:
+        a, b, c = pts[f[0]], pts[f[1]], pts[f[2]]
+        nrm = _cross(_sub(b, a), _sub(c, a))
+        if _dot(nrm, nrm) < 1e-18 and len(f) > 3:
+            nrm = _cross(_sub(pts[f[2]], a), _sub(pts[f[3]], a))
+        out.append(f if _dot(nrm, want(f)) >= 0 else list(reversed(f)))
+    return out
+
+
+def _smooth(path, rad, steps=6):
+    """Zaokragla narozniki lamanej lukiem (Bezier 2. st.) o zasiegu rad."""
+    if len(path) < 3:
+        return list(path)
+    out = [path[0]]
+    for a, b, c in zip(path, path[1:], path[2:]):
+        ab, bc = _sub(b, a), _sub(c, b)
+        la, lc = math.sqrt(_dot(ab, ab)), math.sqrt(_dot(bc, bc))
+        d = min(rad, la / 2, lc / 2)
+        p0 = _sub(b, _mul(_norm(ab), d))
+        p2 = _add(b, _mul(_norm(bc), d))
+        for k in range(steps + 1):
+            t = k / steps
+            out.append(_add(_add(_mul(p0, (1 - t) ** 2), _mul(b, 2 * t * (1 - t))), _mul(p2, t * t)))
+    out.append(path[-1])
+    return out
+
+
+# ---------------------------------------------------------------------- modele
+TUBE_OD, TUBE_ID, TUBE_L = 25.9, 12.8, 28.6          # Fair-Rite 2643102002
+
+
+def tlt_pair_gorny(swap=False):
+    """T2: para tulei obok siebie (x -/+12,95), osie wzdluz y od -15,6 (dalsze czolo) do 13 (blizsze), 3 zw. RG316-25.
+    Start: lewy otwor, blizsze czolo -> pady 1 (zyla) i 3 (ekran); koniec: prawy otwor -> pady 2 i 4."""
+    m = Mesh()
+    zc, yf, yn = TUBE_OD / 2, -15.6, 13.0
+    for xc in (-12.95, 12.95):
+        m.tube(FERRITE, (xc, (yf + yn) / 2, zc), 'y', TUBE_OD / 2, TUBE_ID / 2, TUBE_L)
+    rc = 1.25
+    offs = [(-2.6, -1.6), (2.6, -1.6), (0.0, 2.9)]       # 3 przejscia w otworze (dx, dz)
+    path = [(-20.0, 19.5, 3.0), (-12.95 + offs[0][0], yn + 4.0, zc + offs[0][1])]
+    for k in range(3):
+        dx, dz = offs[k]
+        path += [(-12.95 + dx, yn + 1.5, zc + dz), (-12.95 + dx, yf - 1.5, zc + dz),          # lewa tuleja ->
+                 (-12.95 + dx, yf - 3.0, zc + dz), (12.95 + dx, yf - 3.0, zc + dz),    # petla dalsze czolo (w rezerwacji 4,4 mm)
+                 (12.95 + dx, yf - 1.5, zc + dz), (12.95 + dx, yn + 1.5, zc + dz)]             # prawa tuleja <-
+        if k < 2:
+            ndx, ndz = offs[k + 1]
+            path += [(12.95 + dx, yn + 2.8, zc + dz), (-12.95 + ndx, yn + 2.8, zc + ndz)]  # petla blizsze czolo
+    path += [(12.95 + offs[2][0], yn + 4.0, zc + offs[2][1]), (20.0, 19.5, 3.0)]
+    m.sweep(PTFE_BROWN, path, rc)
+    # rozplot: zyla (srebrna) i ekran (miedz) do padow
+    for (sx, sy), p_in, p_sh in (((-20.0, 19.5), (-23.5, 16.5), (-17.0, 23.5)),
+                                 ((20.0, 19.5), (24.0, 16.5), (17.0, 23.5))):
+        if swap:  # T3: pady 1<->3 i 2<->4 zamienione miejscami (po odbiciu zyla trafia na pin 1/2)
+            p_in, p_sh = p_sh, p_in
+        m.sweep(SILVER, [(sx, sy, 3.0), (p_in[0], p_in[1], 1.5), (p_in[0], p_in[1], 0.3)], 0.45)
+        m.sweep(COPPER, [(sx, sy, 3.0), (p_sh[0], p_sh[1], 1.5), (p_sh[0], p_sh[1], 0.3)], 0.8)
+    return m
+
+
+def balun_osiowy():
+    """T4: dwa rdzenie jeden nad drugim (y -/+12,95), osie wzdluz x (-14,3..14,3), 3 zw. RG142.
+    Oba konce z lewego czola: start gorny otwor -> pady 1/3 (lewo), koniec dolny otwor -> kabel owija dolny rdzen
+    i dochodzi do padow 2/4 (prawo), jak wygiety kabel wyjsciowy na szkicu."""
+    m = Mesh()
+    zc, xl, xr = TUBE_OD / 2, -TUBE_L / 2, TUBE_L / 2
+    for yc in (-12.95, 12.95):
+        m.tube(FERRITE, (0.0, yc, zc), 'x', TUBE_OD / 2, TUBE_ID / 2, TUBE_L)
+    rc = 2.45
+    offs = [(-2.9, -1.7), (2.9, -1.7), (0.0, 3.0)]       # (dy, dz) w otworze
+    path = [(-19.0, -2.0, 4.5), (xl - 3.5, -12.95 + offs[0][0], zc + offs[0][1])]
+    for k in range(3):
+        dy, dz = offs[k]
+        path += [(xl - 1.5, -12.95 + dy, zc + dz), (xr + 1.5, -12.95 + dy, zc + dz),              # gorny ->
+                 (xr + 3.5, -12.95 + dy, zc + dz), (xr + 3.5, 12.95 + dy, zc + dz),  # petla prawa
+                 (xr + 1.5, 12.95 + dy, zc + dz), (xl - 1.5, 12.95 + dy, zc + dz)]              # dolny <-
+        if k < 2:
+            ndy, ndz = offs[k + 1]
+            path += [(xl - 3.5, 12.95 + dy, zc + dz), (xl - 3.5, -12.95 + ndy, zc + ndz)]
+    path += [(xl - 6.5, 12.95 + offs[2][0], zc + offs[2][1]), (xl - 7.0, 29.5, 6.0),             # owiniecie
+             (xr + 7.0, 29.5, 6.0), (19.0, 9.0, 4.5)]
+    m.sweep(PTFE_BROWN, path, rc)
+    for (sx, sy), p_in, p_sh in (((-19.0, -2.0), (-19.0, -5.0), (-19.0, 5.0)),
+                                 ((19.0, 9.0), (19.0, -5.0), (19.0, 5.0))):
+        m.sweep(SILVER, [(sx, sy, 4.5), (p_in[0], p_in[1], 1.5), (p_in[0], p_in[1], 0.3)], 0.6)
+        m.sweep(COPPER, [(sx, sy, 4.5), (p_sh[0], p_sh[1], 1.5), (p_sh[0], p_sh[1], 0.3)], 1.0)
+    return m
+
+
+def dlawik_t106():
+    """L1/L2: T106-26 pionowo, os wzdluz y, pady -/+10; ok. 7 zw. drutu O1,5 mm."""
+    m = Mesh()
+    od, idd, ht = 27.43, 13.97, 11.73
+    zc = od / 2 + 0.3
+    m.tube(IRONPOWDER, (0.0, 0.0, zc), 'y', od / 2, idd / 2, ht)
+    rw, n = 0.75, 7
+    ro, ri = od / 2 + rw, idd / 2 - rw
+    path = [(-10.0, 0.0, 0.3)]
+    for k in range(n):  # zwoje rozlozone na gornej polowie toroidu (kat 200..340 st. od osi x)
+        a = math.radians(200 + 140 * k / (n - 1))
+        cx, cz = math.cos(a), math.sin(a)
+        y0 = ht / 2 + rw
+        path += [(ri * cx, -y0, zc - ri * cz), (ro * cx, -y0, zc - ro * cz),
+                 (ro * cx, y0, zc - ro * cz), (ri * cx, y0, zc - ri * cz)]
+    path += [(10.0, 0.0, 0.3)]
+    m.sweep(COPPER, path, rw, n=8)
+    return m
+
+
+def binocular_bn43_302():
+    """T1: Fair-Rite 2843000302 13,3 x 10,3 x 7,5, otwory wzdluz x (dl. 10,3), w rozstawie 5,7 (y -/+2,85)."""
+    m = Mesh()
+    for yc in (-2.85, 2.85):
+        m.tube(FERRITE, (0.0, yc, 3.75), 'x', 3.75, 1.9, 10.3)
+    return m
+
+
+def elektrolit_k16():
+    """C48: Panasonic FK rozmiar K16 (karta FK s. 2): O18 x 16,5 mm na podstawie 19 x 19."""
+    m = Mesh()
+    m.tube((0.12, 0.12, 0.14), (0.0, 0.0, 1.5 + 15.0 / 2), 'z', 9.0, 0.4, 15.0)
+    m.tube((0.75, 0.75, 0.78), (0.0, 0.0, 0.75), 'z', 9.5, 0.4, 1.5)
+    return m
+
+
+MODELS = {
+    'TLT_Para_2643102002_Gorny': tlt_pair_gorny,
+    'TLT_Para_2643102002_Dolny': lambda: tlt_pair_gorny(swap=True).mirror_y(),
+    'Balun_2x2643102002_Osiowy': balun_osiowy,
+    'Dlawik_T106-26_pionowo': dlawik_t106,
+    'Binocular_BN43-302': binocular_bn43_302,
+    'CP_Panasonic_FK_K16': elektrolit_k16,
+}
+
+
+def write_all(d):
+    os.makedirs(d, exist_ok=True)
+    for name, fn in MODELS.items():
+        fn().write(os.path.join(d, name + '.wrl'))

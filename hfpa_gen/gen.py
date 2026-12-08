@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='N',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='O',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -48,7 +48,7 @@ FP_CORE = LIB + ':Coax_Core_2643102002'  # rev K-L (nieuzywany od rev M)
 # rev N (szkic decyduje): kazda linia na parze tulei 2643102002 obok siebie (jak dwuotworowy), 3 zw.
 FP_CORE_G = LIB + ':Coax_Core_2x2643102002_TLT_Gorny'
 FP_CORE_D = LIB + ':Coax_Core_2x2643102002_TLT_Dolny'
-FP_BALUN = LIB + ':Coax_Balun_2x2643102002'
+FP_BALUN = LIB + ':Coax_Balun_2x2643102002_Osiowy'  # rev O: rdzenie na osi plytki, wg szkicu (bylo: Coax_Balun_2x2643102002)
 
 # ======================================================================= RF INPUT + ATTENUATOR
 YA, YB, YM = 30, 46, 38
@@ -359,6 +359,8 @@ open(os.path.join(OUT, 'sym-lib-table'), 'w').write(
 open(os.path.join(OUT, 'fp-lib-table'), 'w').write(
     '(fp_lib_table\n\t(version 7)\n\t(lib (name "%s") (type "KiCad") (uri "${KIPRJMOD}/%s.pretty") (options "") (descr "Footprinty elementów nawijanych HF PA"))\n)\n' % (LIB, LIB))
 footprints.write_all(os.path.join(OUT, LIB + '.pretty'))
+import models3d  # rev O: bryly 3D elementow nawijanych (T1-T4, L1/L2)
+models3d.write_all(os.path.join(OUT, LIB + '.3dshapes'))
 
 pro = {
     "meta": {"filename": PRJ + ".kicad_pro", "version": 3},

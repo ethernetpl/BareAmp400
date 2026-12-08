@@ -8,7 +8,7 @@
 	(property "Reference" "REF**"
 		(at 0 -9.5 0)
 		(layer "F.SilkS")
-		(uuid "d9a85330-e36d-5b85-83cb-fee92c5a474b")
+		(uuid "449984ac-6b15-511c-acc3-287217ebfc5d")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "Wound_2Pad_Large"
 		(at 0 9.5 0)
 		(layer "F.Fab")
-		(uuid "cc33077b-01b8-51e7-b380-02a962693f55")
+		(uuid "d516fb9b-b004-5ac9-a950-437ab97ee5c1")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "598afe1e-6324-5e94-8d8f-659d029208f3")
+		(uuid "e39d9e2e-53e0-5014-940f-940ddfaaa10d")
 		(effects
 			(font
 				(size 1 1)
@@ -43,7 +43,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "0ccd7831-cd1c-52a6-9255-f7f10dd8194d")
+		(uuid "f429dee8-d262-50fd-8296-83a3a6e924e0")
 		(effects
 			(font
 				(size 1 1)
@@ -61,7 +61,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "b0fe2846-d7d6-5e6a-992b-5e8d7f08e6ad")
+		(uuid "7d62d9da-22e6-5c86-9208-dfac57307e6d")
 	)
 	(fp_rect
 		(start -15.5 -8)
@@ -72,7 +72,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "daae2a44-08d1-5432-845e-a0de4222e1ce")
+		(uuid "9c348c77-6382-5bd1-bcdb-96c5321011db")
 	)
 	(fp_rect
 		(start -16 -8.5)
@@ -83,12 +83,12 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "6c4f2bc4-14b2-59c8-acd3-89f5f2768cda")
+		(uuid "c077a60f-73b3-5744-bbe3-f4db2c4bfca0")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "56cb2848-aede-5526-beef-0a32735cb4cb")
+		(uuid "13d9b440-86d3-5a15-97e6-9b779090d0af")
 		(effects
 			(font
 				(size 1 1)
@@ -99,7 +99,7 @@
 	(fp_text user "1"
 		(at -10 -4.2 0)
 		(layer "F.SilkS")
-		(uuid "686cae36-d95d-58ea-bfcb-18a83974f331")
+		(uuid "0829fec6-f333-5481-95d1-9a7750d5e426")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -110,7 +110,7 @@
 	(fp_text user "2"
 		(at 10 -4.2 0)
 		(layer "F.SilkS")
-		(uuid "a0e84c93-e9dc-5db5-a206-03ec133c9235")
+		(uuid "f1f43820-2cee-503b-908a-9c9c1b8be00f")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -123,14 +123,23 @@
 		(size 6 6)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.2)
-		(uuid "c090e712-3b18-56b1-94b3-9368ce45caab")
+		(uuid "91df4739-1530-57e1-ac4e-ed1745da1914")
 	)
 	(pad "2" smd roundrect
 		(at 10 0)
 		(size 6 6)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.2)
-		(uuid "a7d06986-0f70-56e5-b8f1-daf9ee0783d6")
+		(uuid "4f245905-71ba-557c-997d-b27a26b9972a")
+	)
+	(model "${KIPRJMOD}/HF_PA.3dshapes/Dlawik_T106-26_pionowo.wrl"
+		(offset (xyz 0 0 0))
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
 	)
 	(embedded_fonts no)
 )

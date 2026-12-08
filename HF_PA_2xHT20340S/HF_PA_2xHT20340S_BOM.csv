@@ -37,5 +37,5 @@ RV1, RV2;2;1k;Potentiometer_SMD:Potentiometer_Bourns_3269W_Vertical;"rev L: SMD 
 T1;1;TLT 4:1;HF_PA:Binocular_4Pad_26x15;"TLT 4:1 (50 -> 12,5 ohm) na rdzeniu dwuotworowym Fair-Rite 2843000302 (BN43-302, mat. 43, 13,3 x 10,3 x 7,5 mm; rdzeń wejściowy Forte 600) (rev K)";nawijany;TAK
 T2;1;TLT 1:4 linia 1;HF_PA:Coax_Core_2x2643102002_TLT_Gorny;"3 zw. kabla 25 ohm PTFE (RG316-25) przez parę rdzeni Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm) obok siebie, jak dwuotworowy; wg szkicu main_scheme.jpg (rev N); Guanella 1:4: wejścia równolegle, wyjścia szeregowo";nawijany;TAK
 T3;1;TLT 1:4 linia 2;HF_PA:Coax_Core_2x2643102002_TLT_Dolny;jak T2;nawijany;TAK
-T4;1;Balun 1:1;HF_PA:Coax_Balun_2x2643102002;"3 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) obok siebie; liczba zwojów wg szkicu main_scheme.jpg (rev N; Forte: 2 zw.)";nawijany;TAK
+T4;1;Balun 1:1;HF_PA:Coax_Balun_2x2643102002_Osiowy;"3 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) obok siebie; liczba zwojów wg szkicu main_scheme.jpg (rev N; Forte: 2 zw.)";nawijany;TAK
 U1;1;L7805CD2T;Package_TO_SOT_SMD:TO-263-2;"rev L: D2PAK (karta ST s. 3: 1=IN, tab=GND, 3=OUT); tab = pin GND podniesiony diodą - pole tabu bez połączenia z masą";ST L7805CD2T-TR;TAK

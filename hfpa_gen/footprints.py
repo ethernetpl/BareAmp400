@@ -5,7 +5,7 @@ from kicad import uid, q, pretty
 FP_VERSION = '20241229'
 
 
-def _fp(name, descr, tags, pads, body, crt, ref_y, val_y, notes=(), fab=(), silk=True, raw=(), attr='smd'):
+def _fp(name, descr, tags, pads, body, crt, ref_y, val_y, notes=(), fab=(), silk=True, raw=(), attr='smd', models=()):
     o = ['(footprint %s (version %s) (generator "hfpa_gen") (generator_version "1.0") (layer "F.Cu")' % (q(name), FP_VERSION),
          '(descr %s) (tags %s)' % (q(descr), q(tags))]
     ef = '(effects (font (size 1 1) (thickness 0.15)))'
@@ -38,6 +38,8 @@ def _fp(name, descr, tags, pads, body, crt, ref_y, val_y, notes=(), fab=(), silk
             q(num), x, y, w, h, q(uid('pad'))))
     for r in raw:
         o.append(r % q(uid('pad')))
+    for m in models:  # rev O: bryly 3D z hfpa_gen/models3d.py
+        o.append('(model %s (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))' % q('${KIPRJMOD}/HF_PA.3dshapes/%s.wrl' % m))
     o.append('(embedded_fonts no))')
     return pretty('\n'.join(o))
 
@@ -78,7 +80,7 @@ def write_all(d):
             [('1', -10, -4, 5, 4.5), ('2', -10, 4, 5, 4.5), ('3', 10, -4, 5, 4.5), ('4', 10, 4, 5, 4.5)],
             (-12.8, -7.3, 12.8, 7.3), (-13, -7.5, 13, 7.5), -8.8, 8.8,
             notes=[('1', -6.6, -4), ('2', -6.6, 4), ('3', 6.6, -4), ('4', 6.6, 4)],
-            fab=[(-5.15, -6.65, 5.15, 6.65)]),
+            fab=[(-5.15, -6.65, 5.15, 6.65)], models=['Binocular_BN43-302']),
         # T2/T3: jedna linia na 1 rdzeniu Fair-Rite 2643102002 (OD 25,9 x ID 12,8 x dl. 28,6 mm), rdzen lezy osia wzdluz X.
         # Forte TLT_Trafo rezerwuje 55 x 80 mm na dwie linie -> 55 x 40 mm na linie (T2 + T3 obok siebie = 55 x 80).
         'Coax_Core_2643102002': _fp(
@@ -111,7 +113,8 @@ def write_all(d):
             raw=['(fp_line (start %s %s) (end %s %s) (stroke (width 0.1) (type dash)) (layer "F.Fab") (uuid %%s))' % (
                 -12.95 if k in ('1', '3') else 12.95, 13 * sg, x, y) for k, (x, y) in P.items()] +
                 ['(fp_circle (center %s %s) (end %s %s) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") '
-                 '(uuid %%s))' % (cx, 13 * sg, cx + 6.4, 13 * sg) for cx in (-12.95, 12.95)])
+                 '(uuid %%s))' % (cx, 13 * sg, cx + 6.4, 13 * sg) for cx in (-12.95, 12.95)],
+            models=['TLT_Para_2643102002_' + ('Gorny' if sg > 0 else 'Dolny')])
            for n, sg, d, P in (
                ('Coax_Core_2x2643102002_TLT_Gorny', 1, 'Wersja górna (T2, tuleje nad osią).',
                 {'1': (-23.5, 16.5), '3': (-17, 23.5), '2': (24, 16.5), '4': (17, 23.5)}),
@@ -128,6 +131,22 @@ def write_all(d):
             (-22, -26.5, 8.6, 26.5), (-27.5, -27.5, 27.5, 27.5), -24, 24,
             notes=[('1', 23, -25.5), ('3', 13, -25.5), ('2', 23, 25.5), ('4', 13, 25.5)],
             fab=[(-21, -25.9, 7.6, 0), (-21, 0, 7.6, 25.9)]),
+        # rev O (szkic decyduje, decyzja uzytkownika 2026-12-08): balun T4 jak na szkicu - dwa rdzenie 2643102002 jeden nad
+        # drugim, srodek footprintu na osi plytki, osie rdzeni wzdluz X (dlugi bok 51,8 mm wzdluz krotszego boku plytki).
+        # 3 zw. RG142; oba konce kabla z lewego czola: poczatek (gorny otwor) -> pady 1/3 po lewej (OUT_A/OUT_B, symetrycznie
+        # wokol osi), koniec (dolny otwor) -> kabel owija dolny rdzen do padow 2/4 po prawej (RF_OUT/GND), jak na szkicu.
+        'Coax_Balun_2x2643102002_Osiowy': _fp(
+            'Coax_Balun_2x2643102002_Osiowy', 'Balun 1:1 wg szkicu main_scheme.jpg: 3 zw. kabla PTFE 50 ohm (RG142/RG303) przez '
+            '2 rdzenie Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm) jeden nad drugim, osie wzdłuż X, środek na osi '
+            'płytki. Oba końce kabla z lewego czoła: początek z górnego otworu -> pady 1 (żyła) / 3 (ekran) po lewej, koniec '
+            'z dolnego otworu -> kabel owija dolny rdzeń (rezerwacja do y +32) -> pady 2 (żyła) / 4 (ekran) po prawej. '
+            'Rdzenie przymocować (klej/opaska)',
+            'coax balun ferrite cores pads 2643102002 axial',
+            [('1', -19, -5, 8, 7), ('3', -19, 5, 8, 7), ('2', 19, -5, 8, 7), ('4', 19, 5, 8, 7)],
+            (-14.6, -26.2, 14.6, 26.2), (-24, -26.1, 24, 32.5), -28, 0,
+            notes=[('1', -19, -9.6), ('3', -19, 9.6), ('2', 19, -9.6), ('4', 19, 9.6)],
+            fab=[(-14.3, -25.9, 14.3, 0), (-14.3, 0, 14.3, 25.9)],
+            models=['Balun_2x2643102002_Osiowy']),
         'Wound_4Pad_Large_UNUSED': _fp(
             'Wound_4Pad_Large', 'Pola lutownicze (6x6 mm) pod TLT/balun/dławik bifilarny wysokiej mocy. '
             'Piny 1-2 = przewodnik 1 (kropka przy 1), 3-4 = przewodnik 2 (kropka przy 3)', 'tlt balun choke pads high power',
@@ -140,7 +159,7 @@ def write_all(d):
             'choke toroid pads',
             [('1', -10, 0, 6, 6), ('2', 10, 0, 6, 6)],
             (-15.5, -8, 15.5, 8), (-16, -8.5, 16, 8.5), -9.5, 9.5,
-            notes=[('1', -10, -4.2), ('2', 10, -4.2)]),
+            notes=[('1', -10, -4.2), ('2', 10, -4.2)], models=['Dlawik_T106-26_pionowo']),
         # Montaz w oknie PCB (rev H): tab na rozpraszaczu pod plytka, nozki przyciete i lutowane plasko na F.Cu.
         # TO-247-3L wg karty HT20340S s. 5-6: raster G 5,44; nozka F 1,2 (max 1,4); korpus A 16,1 x B 22,2 max.
         # Okno w PCB rysuje generator plytki (hfpa_pcb/placement.py): korpus + 0,5 mm.
@@ -184,7 +203,8 @@ def write_all(d):
             notes=[('+', -10.6, -2.6)],
             fab=[(-9.0, -9.0, 9.0, 9.0)],
             silk=[(-9.6, -9.6, 9.6, -9.6), (-9.6, 9.6, 9.6, 9.6), (-9.6, -9.6, -9.6, -1.9), (-9.6, 1.9, -9.6, 9.6),
-                  (9.6, -9.6, 9.6, -1.9), (9.6, 1.9, 9.6, 9.6), (-9.6, -6.0, -6.0, -9.6)]),
+                  (9.6, -9.6, 9.6, -1.9), (9.6, 1.9, 9.6, 9.6), (-9.6, -6.0, -6.0, -9.6)],
+            models=['CP_Panasonic_FK_K16']),
         # J3: pola pod przewody (+12V, PTT, GND) zamiast zacisku THT; przewod odciazony (opaska/klej).
         'Wire_Pads_3x_SMD': _fp(
             'Wire_Pads_3x_SMD', 'Pola SMD pod przylutowanie 3 przewodow (1 = +12V, 2 = PTT, 3 = GND), raster 5,08 mm; '
