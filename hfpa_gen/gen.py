@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='J1',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='J2',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -63,8 +63,8 @@ def stub_label(pt, name, dx=0, dy=0, ang=0):
     s.label(name, e, ang)
 
 
-J1 = s.part('Conn_Coax_R', 'J1', 'RF IN ~20W', 5, 36, fp='Connector_Coaxial:BNC_Amphenol_B6252HB-NPP3G-50_Horizontal',
-            Spec='BNC 50 ohm PCB')
+J1 = s.part('Conn_Coax_R', 'J1', 'RF IN ~20W', 5, 36, fp=FP_COAX,
+            Spec='rev J2: pola pod przewód do gniazda UHF (SO-239) w obudowie; 1 = żyła, 2 = ekran (kabel PTFE RG316/RG142)')
 fpos(J1, (5, 32.5, 0, None), (5, 33.6, 0, None))
 s.gnd(J1.p('2'))
 R1 = s.part('R', 'R?', '220', 10, 37.5, fp=FP_TO220, Spec='20 W, TO-220 grubowarstwowy bezindukcyjny, na radiator; P=4,5 W przy 20 W',
@@ -238,7 +238,7 @@ fpos(T4, (137, 34.6, 0, None), (137, 41.6, 0, None))
 s.wire((XC * U, 37 * U), T4.p('1'))
 s.wire((XC * U, 39 * U), T4.p('3'))
 J2 = s.part('Conn_Coax_L', 'J2', 'RF OUT 600W', 148, 37, fp=FP_COAX,
-            Spec='pigtail do gniazda N/UHF na panelu (kabel PTFE RG142/RG400)')
+            Spec='pola pod przewód do gniazda UHF (SO-239) w obudowie; 1 = żyła, 2 = ekran (kabel PTFE RG142/RG400)')
 fpos(J2, (148, 33.5, 0, None), (148, 34.6, 0, None))
 s.wire(T4.p('2'), J2.p('1'))
 s.gnd(J2.p('2'))

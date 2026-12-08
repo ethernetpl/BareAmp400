@@ -30,7 +30,7 @@ AXIS = (Y1 + Y2) / 2       # os T1 / T2 / T3
 # ref: (x, y, obrot, strona)
 P = {
     # --- wejscie ---
-    "J1": (12.7, Y1, 90, "F"),          # BNC, front w lewo; kolnierz na krawedzi x = 0
+    "J1": (6.0, Y1, 0, "F"),            # rev J2: pola pod przewod do gniazda UHF w obudowie (zyla x = 6, ekran y +-6)
     "R1": (31.0, Y1, 0, "F"),           # tlumik Pi, taby w gore (okno R)
     "R2": (43.0, Y1, 0, "F"),
     "R3": (55.0, Y1, 0, "F"),

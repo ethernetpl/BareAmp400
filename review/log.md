@@ -133,3 +133,7 @@ Wynik: DRC 0 błędów, 0 nieprowadzonych, parity 0, 15 ostrzeżeń sitodruku; p
 Zamknięcie etapu route bez recenzji Gemini (decyzja użytkownika). Przekazanie: review/HANDOFF.md, tag handoff-to-user.
 
 2026-12-08: gniazdo jack 2,5 mm na PTT - rezygnacja (decyzja użytkownika). PTT przez J3 (pin 2 = PTT, pin 3 = GND), przewód/zworka; bez zmian w schemacie i PCB.
+Rev J2 (2026-12-08, generator otwarty ponownie za zgodą użytkownika; płytka bez jego zmian): J1 BNC -> pola pod przewód
+(Coax_Pigtail_Pads, x = 6), gniazda UHF w obudowie plastikowej. HT20340S zostają z rzędem nóżek G-S-D wzdłuż przepływu
+sygnału (obrót o 90° postawiłby G i D po stronie wyjścia: sprzężenie, utrata symetrii przesunięcia). DRC 0 błędów,
+0 nieprowadzonych, parity 0, 12 ostrzeżeń sitodruku. Ponowne przekazanie (tag handoff-to-user przesunięty).

@@ -64,6 +64,11 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
 | `podglad_schematu.png` | podgląd poglądowy (własny render, nie eksport z KiCad) |
 
 
+## Rev. J2 (2026-12-08)
+- J1 (wejście RF): BNC na płytce zastąpione polami `HF_PA:Coax_Pigtail_Pads` (żyła 3×5 mm, ekran 2× 6×4 mm po obu stronach),
+  jak J2. Gniazda UHF (SO-239) w obudowie, połączone krótkim przewodem PTFE (decyzja użytkownika: na TME brak kątowych
+  SO-239 do druku). J1 przy lewej krawędzi (x = 6 mm), J2 przy prawej (x = 195 mm). DRC 0 błędów, parity 0.
+
 ## Rev. J1 (2026-12-08)
 - C45 (10 nF) wraca na bramka–źródło Q3 (jak rev G), decyzja użytkownika. Kondensator trzyma U_GS = 0 przy narastaniu
   wyjścia L7805, więc po włączeniu +12 V Q3 nie podaje impulsu biasu bez PTT (przy C45 do masy: ok. 0,5 ms, τ = R14·C45).

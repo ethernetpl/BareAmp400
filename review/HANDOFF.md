@@ -10,7 +10,7 @@ przegląd deterministyczny skryptem `tools/pcb_check.py` (raport: `review/pcb_ch
 ## Stan
 - Schemat rev J1: 79 elementów, 33 sieci, ERC 0.
 - PCB 200 × 120 mm, 2 warstwy, miedź 70 µm (2 oz), FR-4 1,6 mm, PCBWay.
-- DRC: 0 błędów, 0 nieprowadzonych połączeń, zgodność ze schematem. 15 ostrzeżeń sitodruku (J1 i H1/H2 przy krawędzi,
+- DRC: 0 błędów, 0 nieprowadzonych połączeń, zgodność ze schematem. 12 ostrzeżeń sitodruku (H1/H2 przy krawędzi,
   numery padów T2/T3), bez wpływu na działanie.
 - `pcb_check.py`: 14 OK, 3 uwagi (opisane niżej jako kompromisy), 0 błędów.
 
@@ -26,6 +26,8 @@ przegląd deterministyczny skryptem `tools/pcb_check.py` (raport: `review/pcb_ch
 - **Wyjście:** szyny TLT_OA/OB 1,8 mm na rzędach banków C17–C40, OUT_A/B 3,2 mm w środku bloku i 4,3 mm do T4
   (3,0 mm na ostatnich 2,5 mm, bo pady T4.1/T4.3 są 5 mm od siebie).
 - **Bias/PTT/+12V:** router A*, tylko F.Cu, 0,5 mm.
+- **Wejście/wyjście RF (rev J2):** J1 i J2 to pola pod przewód (żyła w środku, ekran na dwa pola po bokach), gniazda UHF
+  w obudowie. Przewód PTFE (RG316 na wejściu, RG142/RG400 na wyjściu), możliwie krótki, ekran lutowany do obu pól.
 
 ## Kluczowe liczby (symetria A | B, suma odcinków ścieżek)
 SEC 33,6 | 33,6; G 27,6 | 28,0 (1,5 %); Q-G 11,0 | 11,0; korytarze D 31,2 | 31,2; TLT 51,8 | 51,8; OUT 35,1 | 35,1;
@@ -49,5 +51,8 @@ strefy drenów 368,5 | 368,5 mm²; BIAS 89,5 | 101,9 (DC, bez znaczenia). Źród
 - Odstępy 50 V przy krawędziach okien i otworach M3.
 - Oferta PCBWay: 2 oz, ENIG, min. ścieżka/odstęp 0,2/0,2 mm, wiertło 0,3 mm.
 - Ostrzeżenia sitodruku (opcjonalnie przesuń teksty).
+- **Obudowa plastikowa:** brak ekranowania przy 600 W (promieniowanie, RF na przewodach PTT/zasilania, zakłócenia
+  odbiornika) i ok. 300–400 W ciepła z rozpraszacza do odprowadzenia na zewnątrz. Rozważ metalową ściankę/ekran albo
+  przynajmniej metalową płytę pod rozpraszaczem połączoną z masą gniazd UHF.
 
 Przed zamówieniem płytek zrób własny przegląd; to układ 600 W na 50 V.

@@ -14,8 +14,8 @@ C49, C50;2;390p;Capacitor_SMD:C_1210_3225Metric;C0G 390 pF, min. 500 V, 1210 (re
 D1;1;1N4148W;Diode_SMD:D_SOD-123;dioda w nóżce GND stabilizatora (Vout ok. 5,6 V);1N4148W;TAK
 D2;1;1N4148W;Diode_SMD:D_SOD-123;blokuje napięcie z linii PTT;1N4148W;TAK
 D3;1;1N4148W;Diode_SMD:D_SOD-123;"rev G: ochrona przed odwrotną polaryzacją +12V (prąd ok. 15 mA); potwierdzić IF/IFSM w karcie";1N4148W;TAK
-J1;1;RF IN ~20W;Connector_Coaxial:BNC_Amphenol_B6252HB-NPP3G-50_Horizontal;BNC 50 ohm PCB;;TAK
-J2;1;RF OUT 600W;HF_PA:Coax_Pigtail_Pads;pigtail do gniazda N/UHF na panelu (kabel PTFE RG142/RG400);;TAK
+J1;1;RF IN ~20W;HF_PA:Coax_Pigtail_Pads;"rev J2: pola pod przewód do gniazda UHF (SO-239) w obudowie; 1 = żyła, 2 = ekran (kabel PTFE RG316/RG142)";;TAK
+J2;1;RF OUT 600W;HF_PA:Coax_Pigtail_Pads;"pola pod przewód do gniazda UHF (SO-239) w obudowie; 1 = żyła, 2 = ekran (kabel PTFE RG142/RG400)";;TAK
 J3;1;+12V/PTT/GND;TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal;1=+12V 2=PTT (zwierany do masy przy TX) 3=GND;;TAK
 J4;1;+50V;MountingHole:MountingHole_5.3mm_M5_Pad;zacisk M5 (Keystone / oczko), przewód ≥2,5 mm2;;TAK
 J5;1;GND;MountingHole:MountingHole_5.3mm_M5_Pad;zacisk M5 (Keystone / oczko), przewód ≥2,5 mm2;;TAK

@@ -7,7 +7,7 @@
 	(title_block
 		(title "Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)")
 		(date "2026-12-08")
-		(rev "J1")
+		(rev "J2")
 		(company "")
 		(comment 1 "Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm")
 		(comment 2 "Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)")
@@ -5350,7 +5350,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:BNC_Amphenol_B6252HB-NPP3G-50_Horizontal"
+		(property "Footprint" "HF_PA:Coax_Pigtail_Pads"
 			(at 20.32 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -5383,7 +5383,7 @@
 				)
 			)
 		)
-		(property "Spec" "BNC 50 ohm PCB"
+		(property "Spec" "rev J2: pola pod przewód do gniazda UHF (SO-239) w obudowie; 1 = żyła, 2 = ekran (kabel PTFE RG316/RG142)"
 			(at 20.32 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -12339,7 +12339,7 @@
 				)
 			)
 		)
-		(property "Spec" "pigtail do gniazda N/UHF na panelu (kabel PTFE RG142/RG400)"
+		(property "Spec" "pola pod przewód do gniazda UHF (SO-239) w obudowie; 1 = żyła, 2 = ekran (kabel PTFE RG142/RG400)"
 			(at 383.54 93.98 0)
 			(hide yes)
 			(show_name no)
