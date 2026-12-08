@@ -189,3 +189,9 @@ Wynik na pliku z 14:40 (do poprawienia przez użytkownika w KiCadzie, generator 
   korytarz D_A startuje wewnątrz strefy (x 106,3). Ok. 2,6 nH różnicy, ok. 0,5 Ω i 0,9° przy 30 MHz (ε_eff ≈ 3,6). do użytkownika.
 - UWAGA G: C1.2→C3.1 11,8 | 12,4 mm (stub C3/C4, znany). Reszta (Q-G, SEC, TLT_O, OUT): różnice ≤ 0,4 %, przewężenia równe.
 - Q1.D→L1.1 39,97 | Q2.D→L2.1 39,60 mm (0,9 %): OK.
+2026-12-08 (zgoda użytkownika: „popraw sam płytkę"; zmiana przez API pcbnew, bez build.py): strefa D_A, prawa krawędź
+lewej części x 152,6 → 154,0 (y 77–85,3); strefa zlewa się z korytarzem D_A (ścieżka 5 mm, x 153,8–158,8).
+Przewężenie Q1.D→T2.1 1,9 → 4,9 mm (= D_B), Q1.D→L1.1 3,5 = 3,5 mm. Wariant odrzucony: wierzchołki (149,5; 72–75),
+szyjka tylko 3,5 mm, i zabiera miedź GND F.Cu przy źródle Q1 (przelotka zszywająca 147,5; 72,5).
+Koszt: Q1.D→T3.1 53,7 → 47,3 mm, asymetria korytarzy 13,8 → 20,2 mm (Q2.D→T2.3 67,5 mm bez zmian), ok. 3,8 nH,
+1,3° przy 30 MHz. DRC: 0 błędów (5 ostrzeżeń sitodruku jak wcześniej), 0 nieprowadzonych, parity 0. Korytarze: do użytkownika.
