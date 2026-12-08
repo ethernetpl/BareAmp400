@@ -235,3 +235,17 @@ Wniosek: dokładna symetria tylko z przejściem (dwa jednakowe mostki); równe d
 - Problemy po drodze: BOARD.Remove w pętli psuł typy SWIG (zamiana na BOARD.Delete); generator nadpisuje .kicad_pro
   (te same klasy, inny zapis) i UUID innych footprintów: przywrócone z gita.
 - Rysunek: review/rev_m_tlt.png. Raport: review/pcb_check_rev_M.md. Scalenie do master: decyzja użytkownika.
+
+2026-12-08: przegląd rev M względem main_scheme.jpg (polecenie użytkownika: szkic jest schematem głównym). Bez zmian w plikach.
+- ERC 0, DRC 0 błędów / 0 nieprowadzonych / parity 0, pcb_check OK 19 UWAGA 5 BLAD 0 (review/pcb_check_rev_M.md).
+- Zgodne ze szkicem (lub zmienione decyzją użytkownika): tłumik 220/24/220, T1 4:1, R4‖R5, C1/C2, bias R8/R9 + C46/C47 +
+  RV1/RV2 (+R16/R17 rev F), Q3 + R14 + C45 (rev G G-S) + R15 1k (rev G) + D2 do PTT, U1 + D1/C42 w masie + C43/C44,
+  D3 (rev G), C49/C50 390 pF (rev J), L1/L2 + C13–C16, TLT 1:4, 2×12×10 nF, balun, R10–R13.
+- do użytkownika: węzeł R6–R7 (N$R6.2) nie jest połączony z masą; na szkicu środek dwóch 10 Ω ma symbol masy „⊢”
+  (ten sam co przy źródłach Q1/Q2). W dokumentach brak decyzji o tym.
+- do użytkownika: konstrukcja TLT/balunu: szkic = para tulei na linię, 3 zw. (balun 3 zw.); BOM = 1 tuleja 2643102002,
+  5 zw. (balun 2 zw.), wg Forte (rev K, polecenie użytkownika).
+- do użytkownika: odstęp miedzi sieci wyjściowych od GND 1,0 mm (klasa RF_HiPwr) przy odkrytych padach; RF_OUT ok. 245 V
+  szczytu przy 600 W/50 Ω, więcej przy SWR. Wartości IPC-2221B do sprawdzenia w normie (brak w review/datasheets).
+- znane/pozostałe: szyna +50V do L2 pod rdzeniami T4; BIAS_A/B pod T1 (14,9 | 12,8 mm); resztka asymetrii drenów 0,15 kw
+  (C49/C50, okno Q2); króciec C3/C4 4,8 %; README nieaktualne (tytuł rev. F, J1 BNC, 4×100 pF, „3 zwoje”).
