@@ -11,8 +11,9 @@ w JSON. Ty decydujesz, co przyjąć. Odpowiadasz po polsku.
 - `review/`: BRIEF, prompt recenzenta, datasheety, paczka `pack/`, uwagi `findings_roundN.json`, `log.md`.
 
 ## Projekt w skrócie (szczegóły: HF_PA_2xHT20340S/README.md i review/BRIEF.md)
-Wzmacniacz mocy KF push-pull, 2× HT20340S, ok. 600 W wyjścia, zasilanie +50 V. Schemat rev L
-(1 arkusz A3, 79 elementów, 33 sieci; od rev L wszystko SMD, spód PCB = GND na płycie Cu 3 mm). PCB: rozmieszczenie z generatora `hfpa_pcb/` (etap place).
+Wzmacniacz mocy KF push-pull, 2× HT20340S, ok. 600 W wyjścia, zasilanie +50 V. Schemat rev M
+(1 arkusz A3, 79 elementów, 33 sieci; od rev L wszystko SMD, spód PCB = GND na płycie Cu 3 mm; od rev M końce kabli
+TLT T2/T3 w pasie między rdzeniami jak na szkicu `main_scheme/main_scheme.jpg`, zmiany PCB: `tools/tlt_rev_m.py`). PCB: rozmieszczenie z generatora `hfpa_pcb/` (etap place).
 ERC schematu: pass (runda 2). PCB generujesz: `"C:/Program Files/KiCad/10.0/bin/python.exe" hfpa_pcb/build.py HF_PA_2xHT20340S`
 (ma kończyć się `ERRORS: 0`); opis w `hfpa_pcb/README.md`.
 

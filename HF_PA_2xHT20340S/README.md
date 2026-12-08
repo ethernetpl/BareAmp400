@@ -59,10 +59,27 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
 | `HF_PA_2xHT20340S.kicad_pro` | projekt: otwórz w KiCad 10 |
 | `HF_PA_2xHT20340S.kicad_sch` | schemat, 1 arkusz A3 |
 | `HF_PA.kicad_sym`, `sym-lib-table` | symbole projektu (HT20340S, TLT, L7805, IRF9520N …) |
-| `HF_PA.pretty/`, `fp-lib-table` | footprinty: T1 (`Binocular_4Pad_26x15`), linie TLT T2–T3 (`Coax_Core_2643102002`), balun T4 (`Coax_Balun_2x2643102002`), dławiki L1/L2 (`Wound_2Pad_Large`), pigtail wejścia/wyjścia (`Coax_Pigtail_Pads`); rev L: J4/J5 (`WE_REDCUBE_7466005R`), C48 (`CP_Elec_18x16.5_Panasonic_K16`), J3 (`Wire_Pads_3x_SMD`); od rev K nieużywane: `Wound_4Pad_Small`, `Coax_Line_4Pad`, `Coax_Sleeve_39x22` |
+| `HF_PA.pretty/`, `fp-lib-table` | footprinty: T1 (`Binocular_4Pad_26x15`), linie TLT T2–T3 (rev M: `Coax_Core_2643102002_TLT_Gorny` / `_Dolny`; `Coax_Core_2643102002` nieużywany), balun T4 (`Coax_Balun_2x2643102002`), dławiki L1/L2 (`Wound_2Pad_Large`), pigtail wejścia/wyjścia (`Coax_Pigtail_Pads`); rev L: J4/J5 (`WE_REDCUBE_7466005R`), C48 (`CP_Elec_18x16.5_Panasonic_K16`), J3 (`Wire_Pads_3x_SMD`); od rev K nieużywane: `Wound_4Pad_Small`, `Coax_Line_4Pad`, `Coax_Sleeve_39x22` |
 | `HF_PA_2xHT20340S_BOM.csv` | BOM (separator `;`): wartość, footprint, specyfikacja, przykładowy MPN |
 | `podglad_schematu.png` | podgląd poglądowy (własny render, nie eksport z KiCad) |
 
+
+## Rev. M (2026-12-08, TLT 1:4 wykonany jak na szkicu i w Forte 600)
+Schemat elektrycznie bez zmian (netlista identyczna, ERC 0). Zmienione tylko footprinty T2/T3 i sekcja drenów na PCB.
+* Szkic `main_scheme/main_scheme.jpg` i Forte (`TLT_Trafo`: jeden pad na dren po obu stronach osi, rys. 2.35d pracy
+  „Optimization HF amplifier TLT”) prowadzą końce kabli obu linii do środka, między rdzenie. Rev K–L miały pady na
+  środku każdego rdzenia (40 mm od siebie): kolejność A, B, A, B wymuszała obejście padu T3.3 przez gałąź D_B i
+  asymetrię dróg drenowych (13 kw | 8 kw miedzi, potem objazd D_A, wariant C).
+* T2 `Coax_Core_2643102002_TLT_Gorny`, T3 `Coax_Core_2643102002_TLT_Dolny` (lustro): rdzenie bez zmian (T2 nad osią,
+  T3 pod), pady 5 × 5 mm w pasie między rdzeniami (y 92–104). Wejście: D_A = T2.1 + T3.1 nad osią, D_B = T3.3 + T2.3
+  pod osią. Wyjście: OA = T2.2 (góra), OB = T3.4 (dół), MID = T2.4 + T3.2 obok siebie (7 mm zamiast 33 mm).
+* **Montaż T2/T3:** żyła (pin 1) obu linii na pady D_A, ekran (pin 3) obu linii na pady D_B, więc końce kabli T2 i T3
+  krzyżują się nad płytką (koszulka na żyłę). Na wyjściu: żyła T2 → OA, ekran T2 → MID, żyła T3 → MID, ekran T3 → OB.
+  Przebieg końców narysowany na warstwie F.Fab footprintów. Kable wyprowadzić z rdzenia od strony środka płytki.
+* PCB (przez API, `tools/tlt_rev_m.py`, generator PCB zamknięty): strefy D_A/D_B lustrzane od drenu do padów,
+  usunięte korytarze i objazd D_A. Rezystancja miedzi Q1→T2.1 | Q2→T3.3 1,73 | 1,88 kw, Q1→T3.1 | Q2→T2.3
+  2,06 | 2,20 kw (było 13,0 | 13,0 kw), Q→L1/L2 8,50 | 8,35 kw. Resztkowa różnica ok. 0,15 kw: Q1/Q2 mają ten sam
+  footprint (decyzja), C49 leży między Q1 a osią, a nad Q2 jest okno pod korpus. Raport: `review/pcb_check_rev_M.md`.
 
 ## Rev. L (2026-12-08, spód PCB na płycie Cu: wszystko SMD)
 Decyzja użytkownika: płyta miedziana 3 mm pod CAŁĄ płytką (252 × 120 mm), przez termopastę na dużym radiatorze. Spód

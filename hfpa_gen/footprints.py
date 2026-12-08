@@ -90,6 +90,28 @@ def write_all(d):
             (-17, -15.5, 17, 15.5), (-27.5, -20, 27.5, 20), -17.5, 17.5,
             notes=[('1', -22, -7.2), ('3', -22, 7.2), ('2', 22, -7.2), ('4', 22, 7.2)],
             fab=[(-14.3, -12.95, 14.3, 12.95)]),
+        # rev M: T2/T3 wg szkicu main_scheme.jpg i Forte TLT_Trafo (pady drenow po obu stronach osi, wszystkie konce
+        # kabli danego drenu w jednym miejscu). Rdzen jak wyzej; konce kabli schodza do pasa miedzy rdzeniami T2/T3:
+        # wejscie przy lewym czole (x -23,5 / -17), wyjscie przy prawym (x 17 / 24). Pady D_A obu linii nad osia,
+        # D_B pod osia, wiec konce kabli T2 i T3 krzyzuja sie w powietrzu (izolacja/koszulka). Gorny = T2, dolny = T3
+        # (lustro: 1<->3 i 2<->4 zamienione miejscami, zeby D_A/D_B i OA/OB lezaly lustrzanie).
+        **{n: _fp(
+            n, 'Linia koncentryczna TLT 1:4 (Guanella) na rdzeniu Fair-Rite 2643102002 (mat. 43, OD 25,9 x ID 12,8 x '
+            'dł. 28,6 mm), rdzeń osią wzdłuż X. Rev M wg szkicu i Forte 600 TLT_Trafo: końce kabla w pasie między rdzeniami '
+            'T2/T3, pady D_A (pin 1 obu linii) nad osią, D_B (pin 3) pod osią, końce kabli T2 i T3 krzyżują się w powietrzu '
+            '(koszulka). 1-2 = żyła, 3-4 = ekran; 1/3 = wejście (lewe czoło), 2/4 = wyjście (prawe). ' + d,
+            'coax tlt guanella ferrite core pads 2643102002 forte',
+            [(k, x, y, 5, 5) for k, (x, y) in P.items()],
+            (-15.5, -13.3, 15.5, 13.3), (-16, -14.5, 16, 14.5), -15.2 * sg, 10 * sg,
+            notes=[(k, x + (-3.4 if x < 0 else 3.4), y) for k, (x, y) in P.items()],
+            fab=[(-14.3, -12.95, 14.3, 12.95)],
+            raw=['(fp_line (start %s %s) (end %s %s) (stroke (width 0.1) (type dash)) (layer "F.Fab") (uuid %%s))' % (
+                -14.3 if k in ('1', '3') else 14.3, 12.95 * sg, x, y) for k, (x, y) in P.items()])
+           for n, sg, d, P in (
+               ('Coax_Core_2643102002_TLT_Gorny', 1, 'Wersja górna (T2, rdzeń nad osią).',
+                {'1': (-23.5, 16.5), '3': (-17, 23.5), '2': (24, 16.5), '4': (17, 23.5)}),
+               ('Coax_Core_2643102002_TLT_Dolny', -1, 'Wersja dolna (T3, lustro górnej).',
+                {'1': (-17, -23.5), '3': (-23.5, -16.5), '2': (17, -23.5), '4': (24, -16.5)}))},
         # T4: balun na 2 rdzeniach Fair-Rite 2643102002 obok siebie (jak dwuotworowy), osie wzdluz X; oba konce kabla
         # wychodza z prawego czola: poczatek z gornego rdzenia, koniec z dolnego. Pady i obrys jak Forte Trafo_623-2661102002.
         'Coax_Balun_2x2643102002': _fp(

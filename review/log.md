@@ -217,3 +217,21 @@ Wniosek: dokładna symetria tylko z przejściem (dwa jednakowe mostki); równe d
   bliższa gałąź Q1→T2.1 2,35 | Q2→T3.3 2,70 kw (13 %, ok. 0,3 nH).
 - pcb_sym: nowa miara rezystancji w kwadratach dla dróg drenowych; pcb_check sekcja 5 (suma odcinków) informacyjnie.
 - Rysunek: review/wariant_c_objazd.png. Raport: review/pcb_check_wariant_c.md. Decyzja o scaleniu: użytkownik.
+
+2026-12-08, gałąź exp/tlt-wg-szkicu: rev M (prośba użytkownika: TLT jak na main_scheme.jpg).
+- Szkic: dwa rdzenie (nad i pod osią), oba kable biegną środkiem, końce na osi, dreny dochodzą z góry i z dołu. Forte
+  (TLT_Trafo.kicad_mod, Forte_PA_Deck-F_Cu.pdf, praca rys. 2.32 i 2.35d): jeden pad na dren po obu stronach osi, końce
+  kabli lutowane na nich, połączenia jak nasz schemat (pin 1 = żyła = D_A w obu liniach, pin 3 = ekran = D_B).
+  Rev K–L odeszły od tego (pady na środku rdzeni) i stąd asymetria; moja wcześniejsza „niemożliwość bez mostka” dotyczyła
+  tylko miedzi PCB, mostkiem są końce kabli.
+- Zmiany: footprinty Coax_Core_2643102002_TLT_Gorny/_Dolny (hfpa_gen/footprints.py), pola Footprint T2/T3 w gen.py,
+  rev M; netlista identyczna z rev L, ERC 0, filecheck identical. PCB przez tools/tlt_rev_m.py (zbudowane i sprawdzone
+  najpierw na kopii projektu): strefy D_A/D_B od drenów do padów, OA/OB 3,5 mm do banków, MID 5 mm (7 mm długości),
+  usunięte stare korytarze/objazd, 1 przelotka GND (147,5; 112,5).
+- Wynik: DRC 0 błędów (5 ostrzeżeń sitodruku jak wcześniej), 0 nieprowadzonych, parity 0; pcb_check OK 19, UWAGA 5,
+  BLAD 0. Rezystancja miedzi: bliższa linia 1,73 | 1,88 kw, dalsza 2,06 | 2,20 kw (było 13,0 | 13,0), L1/L2 8,50 | 8,35.
+  Najkrótsza droga dalsza 31,7 | 31,7 mm, środkiem 34,1 | 34,1 mm. Pole D_A | D_B 701 | 739 mm² (ok. 1 pF różnicy).
+  Resztka ok. 0,15 kw: C49 między Q1 a osią, okno Q2 nad Q2 (ten sam footprint Q1/Q2, decyzja użytkownika).
+- Problemy po drodze: BOARD.Remove w pętli psuł typy SWIG (zamiana na BOARD.Delete); generator nadpisuje .kicad_pro
+  (te same klasy, inny zapis) i UUID innych footprintów: przywrócone z gita.
+- Rysunek: review/rev_m_tlt.png. Raport: review/pcb_check_rev_M.md. Scalenie do master: decyzja użytkownika.

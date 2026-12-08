@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='L',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='M',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -42,7 +42,11 @@ FP_COAX = LIB + ':Coax_Pigtail_Pads'
 FP_SLEEVE = LIB + ':Coax_Sleeve_39x22'  # rev I (nieuzywany od rev K)
 # rev K: rdzenie i rezerwacje miejsca wg Forte 600 (SP6GK); karty Fair-Rite w review/datasheets/
 FP_BINO = LIB + ':Binocular_4Pad_26x15'
-FP_CORE = LIB + ':Coax_Core_2643102002'
+FP_CORE = LIB + ':Coax_Core_2643102002'  # rev K-L (nieuzywany od rev M)
+# rev M: konce kabli T2/T3 w pasie miedzy rdzeniami, jak na szkicu i w Forte TLT_Trafo (pady D_A nad osia,
+# D_B pod osia, kable krzyzuja sie w powietrzu); T3 = lustro T2, wiec osobny footprint (pady inaczej numerowane)
+FP_CORE_G = LIB + ':Coax_Core_2643102002_TLT_Gorny'
+FP_CORE_D = LIB + ':Coax_Core_2643102002_TLT_Dolny'
 FP_BALUN = LIB + ':Coax_Balun_2x2643102002'
 
 # ======================================================================= RF INPUT + ATTENUATOR
@@ -202,10 +206,10 @@ s.text('UWAGA: tylko JEDEN zasilacz 50 V.\nDreny Q1/Q2 są zwarte DC przez T2/T3
 
 # ======================================================================= OUTPUT TLT 1:4 (Guanella, 2 lines)
 XT = 110
-T2 = s.part('TLT_Line', 'T?', 'TLT 1:4 linia 1', XT, 26, fp=FP_CORE,
+T2 = s.part('TLT_Line', 'T?', 'TLT 1:4 linia 1', XT, 26, fp=FP_CORE_G,
             Spec='5 zw. kabla 25 ohm PTFE (RG316-25) na 1 rdzeniu Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm), jak TLT 1:4 w Forte 600 (rev K); Guanella 1:4: wejścia równolegle, wyjścia szeregowo',
             MPN='nawijany')
-T3 = s.part('TLT_Line', 'T?', 'TLT 1:4 linia 2', XT, 50, fp=FP_CORE, Spec='jak T2', MPN='nawijany')
+T3 = s.part('TLT_Line', 'T?', 'TLT 1:4 linia 2', XT, 50, fp=FP_CORE_D, Spec='jak T2', MPN='nawijany')
 fpos(T3, (XT, 47.4, 0, None), (XT, 53.4, 0, None))
 for T in (T2, T3):
     stub_label(T.p('1'), 'D_A', dx=-2, ang=180)
