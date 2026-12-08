@@ -195,3 +195,10 @@ Przewężenie Q1.D→T2.1 1,9 → 4,9 mm (= D_B), Q1.D→L1.1 3,5 = 3,5 mm. Wari
 szyjka tylko 3,5 mm, i zabiera miedź GND F.Cu przy źródle Q1 (przelotka zszywająca 147,5; 72,5).
 Koszt: Q1.D→T3.1 53,7 → 47,3 mm, asymetria korytarzy 13,8 → 20,2 mm (Q2.D→T2.3 67,5 mm bez zmian), ok. 3,8 nH,
 1,3° przy 30 MHz. DRC: 0 błędów (5 ostrzeżeń sitodruku jak wcześniej), 0 nieprowadzonych, parity 0. Korytarze: do użytkownika.
+2026-12-08: review/asymetria_drenow.png (przed/po, miedź F.Cu i drogi prądu z pcb_sym). Analiza wariantu „inne ułożenie
+T2/T3 (pary wejściowe w poprzek osi)": niewykonalny na jednej warstwie, dowód w odpowiedzi do użytkownika i poniżej.
+Lustro A↔B przeprowadza zestaw sieci T2 {D_A, D_B, OA, MID} w zestaw T3 {D_B, D_A, OB, MID}, więc T2 i T3 leżą
+w przeciwnych połówkach. Pad D_B na T2 leży wtedy w połówce Q1, sieć D_B musi przeciąć oś w punkcie P, a jej lustro
+(D_A) przecina oś w tym samym P: zwarcie. Nie zależy od obrotu LDMOS ani od rozmiaru płytki. Symetria punktowa
+(obrót o 180°) wymaga MID między końcami T2 i T3 o długości ≥ 88 mm (prąd obciążenia): gorsze niż obecna asymetria.
+Wniosek: dokładna symetria tylko z przejściem (dwa jednakowe mostki); równe długości bez mostka tylko objazdem D_A (c).
