@@ -18,11 +18,19 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
 - **Montaż:** od rev L wyłącznie SMD (0805/1206/1210/2512/2816, D²PAK, 3269W, REDCUBE, elektrolit K16) plus Q1/Q2 i R1–R3 w oknach (nóżki lutowane płasko). Montaż ręczny (własny), decyzja użytkownika 2026-12-08.
 
 ## Decyzje podjęte (recenzent nie ponawia ich bez NOWEGO dowodu)
-- Schemat zgodny z odręcznym szkicem użytkownika; dodano tylko R10–R13 oraz poprawki z rev. C–F.
+- **Szkic `main_scheme.jpg` (w paczce) jest schematem głównym i zawsze decyduje** (decyzja użytkownika 2026-12-08).
+  Rozbieżność schematu, BOM, konstrukcji lub płytki ze szkicem jest błędem, chyba że jest wymieniona na tej liście.
+- **Wyjątek: tranzystory.** Szkic narysowano dla MRF300 (MRF300AN/BN mają wersje lustrzane). Projekt używa HT20340S,
+  który nie ma wersji lustrzanej, więc Q1 i Q2 mają ten sam symbol i ten sam footprint (G=1, S=2, D=3); Q2 jest tylko
+  graficznie odbity. Wynikła mała asymetria miedzi drenów (C49 między Q1 a osią, okno korpusu nad Q2) jest zaakceptowana.
+- Zatwierdzone odstępstwa od szkicu: R10–R13 (bramki 2×4,7 Ω), R16/R17 390 Ω, R15 1 kΩ, C45 bramka–źródło Q3,
+  C41 330 nF, D3, C49/C50 390 pF C0G zamiast 4×100 pF, wspólna sieć +50V, J4/J5/C48, wszystko SMD (rev L).
+- Wykonane wg szkicu (rev N): środek C3–R6–R7–C4 do masy; T2/T3 = 3 zw. kabla 25 Ω przez parę tulei 2643102002 na
+  linię, końce kabli w pasie między rdzeniami (pady D_A nad osią, D_B pod osią); balun T4 3 zw.
+- Odstępy RF od GND (reguły w `.kicad_dru`): wyjście (RF_OUT, OUT_A/B, TLT_OA/OB, TLT_MID) ≥ 2,0 mm, dreny ≥ 1,5 mm.
 - Brak diod Zenera na bramkach (powody w README.md, sekcja o nieujętych uwagach audytu rev. E).
 - Wspólna sieć +50V: dreny są połączone DC przez T2/T3 (Guanella), więc to jest jeden zasilacz.
 - L7805 bez obciążenia minimalnego; wzorzec klasy sieci `+50V` jest poprawny w KiCad 10.
-- Q1 i Q2 mają identyczne piny (G=1, S=2, D=3); Q2 tylko odbity graficznie.
 - Tłumik wejściowy −4 dB (220/24/220 Ω) wg szkicu; sterowanie z radia ograniczone do 12–15 W (szczyt VGS ok. +8,4…+9,0 V,
   granica +10 V). Wariant −6 dB (150/37,4/150 Ω) tylko po pomiarze wzmocnienia; płytka bez zmian.
 

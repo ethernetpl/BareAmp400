@@ -47,7 +47,8 @@ zostaną nadpisane przy kolejnym uruchomieniu `gen.py`. Dlatego:
   projekt używa HT20340S, więc Q1/Q2 mają jeden footprint, a wynikła mała asymetria miedzi drenów jest zaakceptowana.
   Z tego (rev N): środek C3–R6–R7–C4 do masy; T2/T3 = 3 zw. przez parę tulei 2643102002 na linię; balun T4 3 zw.;
   odstępy RF od GND: wyjście ≥ 2,0 mm, dreny ≥ 1,5 mm (reguły w `.kicad_dru`).
-- Schemat ma pozostać zgodny z odręcznym szkicem. Jedyny dodatek: R10–R13 (bramki 2×4,7 Ω równolegle) i elementy z rev. C–F.
+- Schemat ma pozostać zgodny z odręcznym szkicem. Zatwierdzone odstępstwa (R10–R13, elementy z rev. C–F, C49/C50 390 pF,
+  SMD z rev L) są wymienione w `review/BRIEF.md`, sekcja „Decyzje podjęte”; recenzent dostaje szkic w paczce (`main_scheme.jpg`).
 - Brak diod Zenera na bramkach (usunięte celowo; analiza w README projektu, sekcja „Uwagi audytu rev. E, których nie wdrożono").
 - Wspólna sieć +50V (L1, L2 osobno) wynika z topologii Guanella: dreny są połączone DC przez T2/T3.
 - L7805 bez dodatkowego obciążenia minimalnego; wzorzec klasy sieci `+50V` jest poprawny w KiCad 10.

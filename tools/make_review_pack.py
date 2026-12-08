@@ -159,6 +159,12 @@ def main() -> int:
         src = work / "review" / name
         if src.exists():
             shutil.copy2(src, pack / name)
+    # szkic odreczny = schemat glowny (decyzja uzytkownika 2026-12-08: zawsze decyduje)
+    sketch = work / "main_scheme" / "main_scheme.jpg"
+    if sketch.exists():
+        shutil.copy2(sketch, pack / "main_scheme.jpg")
+    else:
+        print("UWAGA: brak main_scheme/main_scheme.jpg - recenzent nie dostanie szkicu glownego")
     notes = root / "README.md"
     if notes.exists():
         shutil.copy2(notes, pack / "project_notes.md")
