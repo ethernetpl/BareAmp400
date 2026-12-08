@@ -113,3 +113,12 @@ Decyzje użytkownika: J3 3-pin – przywrócić; J4/J5/470 µF – przywrócić;
 DRC 0 błędów / 0 nieprowadzonych / parity 0, 15 ostrzeżeń sitodruku (jak w rundzie 5).
 Rev J1 (2026-12-08): C45 z powrotem bramka–źródło Q3 (decyzja użytkownika po wyjaśnieniu impulsu biasu przy włączaniu).
 ERC 0, filecheck identical, build ERRORS 0, DRC 0 błędów / 0 nieprowadzonych / parity 0.
+
+## Runda 5: przegląd skryptem `tools/pcb_check.py` (bez Gemini, limit wyczerpany; raport: review/pcb_check_round5.md)
+Wynik: OK 12, UWAGA 5, BŁĄD 0. Moja ocena uwag:
+Runda 5 | S-1 | major | do poprawy (propozycja) | Masa źródeł: Q1.2/Q2.2 mają po 1 przelotce GND 0,8/0,4 mm (w padzie), następna 9,7 mm; C49.2/C50.1 po 1 przelotce (1 mm), następna 3,5 mm. ROUTING_RULES 2.3 wymaga gęstego zszycia. Propozycja: +2 przelotki w padzie S, 3–4 pod padem S, 3 przy padzie GND C49/C50 (symetrycznie A/B).
+Runda 5 | S-2 | do użytkownika | B.Mask | Brak otwarcia maski na B.Cu pod rozpraszaczem (22–106 × 4–92 mm). Taby Q1/Q2 leżą na rozpraszaczu przez okna, więc dotyczy to masy RF płytka–rozpraszacz i ciepła C49/C50/R. Otwarcie maski wymaga decyzji o wykończeniu (HASL/ENIG) i montażu.
+Runda 5 | S-3 | minor | przyjęte jako kompromis | Zwężenia klasy RF_HiPwr: TLT_OA/OB 1,8 mm (szyny rzędów banku, 6 kondensatorów równolegle, ok. 0,6 A RMS na kondensator), OUT_A/B 3,0 mm (ok. 3,5 A RMS), korytarze D 3,5 mm (odcinki 5,6 mm przy padach T2/T3), TLT_MID/RF_OUT 3,5 mm. DRC 0 błędów (klasa = szerokość domyślna, nie minimum). Opcjonalnie: OUT_A/B do 4–5 mm.
+Runda 5 | S-4 | OK | prąd | +50V gałęzie 6 mm: ΔT 4,3 K przy 10 A; wspólny odcinek J4 10 mm: 9,0 K przy 20 A; DC drenów płynie strefami D_A/D_B.
+Runda 5 | S-5 | znany kompromis | courtyard | +50V pod tuleją T4 (39,9 mm), BIAS_A/B pod T1 (14,4/11,8 mm): opisane w rundzie 5, do sprawdzenia pomiarem w TX.
+Pozostałe OK: klasy sieci, B.Cu tylko GND (1 wyspa, 96,7 %), brak padów THT innych sieci nad rozpraszaczem, symetria A/B ≤ 1,5 %, bias ≥ 35 mm od drenów, brak równoległych odcinków bramka/dren < 5 mm, U1.2 ≠ GND.
