@@ -91,6 +91,9 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
   Dodane po rev P: Q1/Q2 (HT20340S TO-247-3L, karta s. 5–6) i R1–R3 (Bourns PWR220T-20, karta s. 2) w oknach na płycie Cu
   (spód obudowy 1,6 mm pod F.Cu); otwór TO-247 Ø3,6 orientacyjnie (karta nie podaje). `tools/modele_3d.py` przeładowuje
   footprinty z biblioteki. Rendery: `review/render_3d_rev_P.png`, `review/render_3d_wejscie_ldmos.png`.
+  T1: uzwojenia jak w Forte (praca s. 23: pierwotne 2 zw., wtórne 1 zw.), średnice przewodów orientacyjne. RV1/RV2:
+  bryła 3269W (karta Bourns) dopisana na płytce skryptem `tools/model_3269w.py` (KiCad 10 nie ma pliku .step z biblioteki;
+  po „Update footprints from library” uruchom skrypt ponownie). Render: `review/render_3d_wejscie_bias.png`.
 * Zmiany PCB: `tools/rev_o.py`. ERC 0, DRC 0 błędów, parity 0, pcb_check bez błędów (`review/pcb_check_rev_O.md`).
 
 ## Rev. N (2026-12-08, decyzje użytkownika: szkic `main_scheme/main_scheme.jpg` zawsze decyduje)

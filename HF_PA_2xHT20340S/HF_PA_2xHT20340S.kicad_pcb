@@ -2164,6 +2164,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2175,6 +2176,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5151,6 +5153,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_SMD.3dshapes/Potentiometer_Bourns_3269W_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/HF_PA.3dshapes/Potentiometer_Bourns_3269W.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8387,6 +8400,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8398,6 +8412,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8591,6 +8606,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8602,6 +8618,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9822,6 +9839,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_SMD.3dshapes/Potentiometer_Bourns_3269W_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/HF_PA.3dshapes/Potentiometer_Bourns_3269W.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12576,6 +12604,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12587,6 +12616,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14177,6 +14207,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14188,6 +14219,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17527,70 +17559,6 @@
 		(layer "F.Cu")
 		(net "/OUT_B")
 		(uuid "d45ff1ee-0fd2-4ba3-bc6f-cb803301ef55")
-	)
-	(segment
-		(start 81 78)
-		(end 81 85.5)
-		(width 2)
-		(layer "F.Cu")
-		(net "/RF_IN")
-		(uuid "3d4439a2-50d4-47bf-aaa7-f02fdd033afc")
-	)
-	(segment
-		(start 81 85.5)
-		(end 93 85.5)
-		(width 2)
-		(layer "F.Cu")
-		(net "/RF_IN")
-		(uuid "e4bb10fd-74c5-4494-9fe0-270a98159446")
-	)
-	(segment
-		(start 56 78)
-		(end 81 78)
-		(width 2)
-		(layer "F.Cu")
-		(net "/RF_IN")
-		(uuid "fa918778-b8d0-49ef-9519-4f2be134404d")
-	)
-	(segment
-		(start 93 85.5)
-		(end 93 78)
-		(width 2)
-		(layer "F.Cu")
-		(net "/RF_IN")
-		(uuid "ff2bb879-f9bd-45a1-bb4e-a64d20219f2d")
-	)
-	(segment
-		(start 98.08 78)
-		(end 105 78)
-		(width 2)
-		(layer "F.Cu")
-		(net "Net-(R2-~-Pad2)")
-		(uuid "06457e6e-0303-48fc-9509-ef1b47a7152a")
-	)
-	(segment
-		(start 85 90)
-		(end 85 104)
-		(width 2)
-		(layer "F.Cu")
-		(net "Net-(R2-~-Pad2)")
-		(uuid "43adee5a-db24-4437-99cd-de8873ce6030")
-	)
-	(segment
-		(start 98.08 78)
-		(end 98.08 90)
-		(width 2)
-		(layer "F.Cu")
-		(net "Net-(R2-~-Pad2)")
-		(uuid "46829870-0800-4f02-be27-fcf69b5384b9")
-	)
-	(segment
-		(start 98.08 90)
-		(end 85 90)
-		(width 2)
-		(layer "F.Cu")
-		(net "Net-(R2-~-Pad2)")
-		(uuid "afdb6c83-8ff8-44c8-b13c-b5dcfd07c990")
 	)
 	(segment
 		(start 132.5 126.96)
@@ -21625,6 +21593,38 @@
 		(uuid "ce261a0c-ab9a-49ef-98fd-4d3a19914035")
 	)
 	(segment
+		(start 81 78)
+		(end 81 85.5)
+		(width 2)
+		(layer "F.Cu")
+		(net "/RF_IN")
+		(uuid "3d4439a2-50d4-47bf-aaa7-f02fdd033afc")
+	)
+	(segment
+		(start 81 85.5)
+		(end 93 85.5)
+		(width 2)
+		(layer "F.Cu")
+		(net "/RF_IN")
+		(uuid "e4bb10fd-74c5-4494-9fe0-270a98159446")
+	)
+	(segment
+		(start 56 78)
+		(end 81 78)
+		(width 2)
+		(layer "F.Cu")
+		(net "/RF_IN")
+		(uuid "fa918778-b8d0-49ef-9519-4f2be134404d")
+	)
+	(segment
+		(start 93 85.5)
+		(end 93 78)
+		(width 2)
+		(layer "F.Cu")
+		(net "/RF_IN")
+		(uuid "ff2bb879-f9bd-45a1-bb4e-a64d20219f2d")
+	)
+	(segment
 		(start 115.47 86.96)
 		(end 115.47 88)
 		(width 1.5)
@@ -22167,6 +22167,38 @@
 		(layer "F.Cu")
 		(net "Net-(D3-A)")
 		(uuid "ec7cf60b-d64c-4879-b068-34d7a5534fd9")
+	)
+	(segment
+		(start 98.08 78)
+		(end 105 78)
+		(width 2)
+		(layer "F.Cu")
+		(net "Net-(R2-~-Pad2)")
+		(uuid "06457e6e-0303-48fc-9509-ef1b47a7152a")
+	)
+	(segment
+		(start 85 90)
+		(end 85 104)
+		(width 2)
+		(layer "F.Cu")
+		(net "Net-(R2-~-Pad2)")
+		(uuid "43adee5a-db24-4437-99cd-de8873ce6030")
+	)
+	(segment
+		(start 98.08 78)
+		(end 98.08 90)
+		(width 2)
+		(layer "F.Cu")
+		(net "Net-(R2-~-Pad2)")
+		(uuid "46829870-0800-4f02-be27-fcf69b5384b9")
+	)
+	(segment
+		(start 98.08 90)
+		(end 85 90)
+		(width 2)
+		(layer "F.Cu")
+		(net "Net-(R2-~-Pad2)")
+		(uuid "afdb6c83-8ff8-44c8-b13c-b5dcfd07c990")
 	)
 	(segment
 		(start 73.6 149.8)

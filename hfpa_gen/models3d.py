@@ -259,10 +259,45 @@ def dlawik_t106():
 
 
 def binocular_bn43_302():
-    """T1: Fair-Rite 2843000302 13,3 x 10,3 x 7,5, otwory wzdluz x (dl. 10,3), w rozstawie 5,7 (y -/+2,85)."""
+    """T1: Fair-Rite 2843000302 13,3 x 10,3 x 7,5, otwory O3,8 wzdluz x (dl. 10,3), w rozstawie 5,7 (y -/+2,85).
+    Uzwojenia jak w Forte 600 (praca SP6GK s. 23): pierwotne 2 zw. (pady 1/2 po lewej, x -10), wtorne 1 zw.
+    (pady 3/4 po prawej, x +10); w kazdym otworze 2 przejscia pierwotnego + 1 wtornego. Srednice orientacyjne."""
     m = Mesh()
+    zc, xl, xr = 3.75, -5.15, 5.15
     for yc in (-2.85, 2.85):
-        m.tube(FERRITE, (0.0, yc, 3.75), 'x', 3.75, 1.9, 10.3)
+        m.tube(FERRITE, (0.0, yc, zc), 'x', 3.75, 1.9, 10.3)
+    ya, yb = -2.85, 2.85
+    rp, rs = 0.45, 0.75
+    # pierwotne: pad 1 (-10, -4) -> otwor A L->P -> petla -> otwor B P->L -> petla -> otwor A -> ... -> pad 2 (-10, 4)
+    o1, o2 = (-0.9, -0.6), (0.9, -0.6)                   # (dy, dz) dwa przejscia w otworze
+    path = [(-10.0, -4.0, 0.3), (xl - 3.0, ya + o1[0], zc + o1[1])]
+    for k, (dy, dz) in enumerate((o1, o2)):
+        path += [(xl - 1.0, ya + dy, zc + dz), (xr + 1.0, ya + dy, zc + dz),
+                 (xr + 2.2, ya + dy, zc + dz + 1.2), (xr + 2.2, yb + dy, zc + dz + 1.2),
+                 (xr + 1.0, yb + dy, zc + dz), (xl - 1.0, yb + dy, zc + dz)]
+        if k == 0:
+            path += [(xl - 2.2, yb + dy, zc + dz + 1.2), (xl - 2.2, ya + o2[0], zc + o2[1] + 1.2)]
+    path += [(xl - 3.0, yb + o2[0], zc + o2[1]), (-10.0, 4.0, 0.3)]
+    m.sweep(COPPER, path, rp, n=8)
+    # wtorne 1 zw. (gorna czesc otworow): pad 3 (10, -4) -> otwor A P->L -> petla -> otwor B L->P -> pad 4 (10, 4)
+    dz = 0.9
+    path = [(10.0, -4.0, 0.3), (xr + 3.0, ya, zc + dz), (xr + 1.0, ya, zc + dz), (xl - 1.0, ya, zc + dz),
+            (xl - 3.4, ya, zc + dz + 1.0), (xl - 3.4, yb, zc + dz + 1.0), (xl - 1.0, yb, zc + dz),
+            (xr + 1.0, yb, zc + dz), (xr + 3.0, yb, zc + dz), (10.0, 4.0, 0.3)]
+    m.sweep(TIN, path, rs, n=10)
+    return m
+
+
+def pot_3269w():
+    """RV1/RV2: Bourns 3269W (karta: korpus 6,35 x 6,35, wys. 4,32, wyprowadzenia 1,02 mm, calk. 7,44 mm), na padach
+    KiCad Potentiometer_Bourns_3269W_Vertical (1 i 3: y -2,415, 2: y +2,415). Sruba regulacyjna orientacyjnie."""
+    m = Mesh()
+    h = 6.35 / 2
+    m.box((0.86, 0.78, 0.58), -h, -h, 0.25, h, h, 4.32)          # korpus (bezowy)
+    for x, sgn in ((2.54, -1), (-2.54, -1), (0.0, 1)):
+        m.box(TIN, x - 0.51, sgn * 1.3, 0.0, x + 0.51, sgn * 3.72, 0.3)
+    m.tube((0.75, 0.62, 0.30), (-1.4, -1.4, 4.32 + 0.4), 'z', 1.15, 0.05, 0.8)   # sruba (mosiadz)
+    m.box((0.15, 0.12, 0.05), -2.4, -1.5, 5.11, -0.4, -1.3, 5.14)                  # nacięcie
     return m
 
 
@@ -329,6 +364,7 @@ MODELS = {
     'CP_Panasonic_FK_K16': elektrolit_k16,
     'TO-247-3L_HT20340S': to247_ht20340s,
     'TO-220-2_PWR220T-20': to220_pwr220t,
+    'Potentiometer_Bourns_3269W': pot_3269w,
 }
 
 

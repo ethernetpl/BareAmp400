@@ -298,3 +298,8 @@ footprint Q1/Q2). Zbudowane i sprawdzone najpierw na kopii projektu, potem w pro
 otwór Ø3,6 orientacyjnie) i R1–R3 (PWR220T-20, karta s. 2: 10,1 × 6,0 + 8,63, grubość 4,0, tab 1,23, otwór Ø3,6,
 nóżki 0,72/5,08, oś 2,25). Footprinty TO-247-3_Cutout / TO-220-2_Cutout z modelami; na płytce przeładowane skryptem
 tools/modele_3d.py (pozycje bez zmian). Schemat bez zmian; DRC jak w rev P (0 błędów, 2 zamierzone ostrzeżenia T4).
+
+2026-12-08: bryły 3D: T1 z uzwojeniami (wg Forte, praca s. 23: 2 zw. pierwotne, 1 zw. wtórne; średnice orientacyjne) i
+RV1/RV2 Bourns 3269W (karta: 6,35 × 6,35 × 4,32, wyprowadzenia 1,02, na padach footprintu KiCada). Model 3269W dopisany
+na płytce (tools/model_3269w.py), bo biblioteczny .step nie istnieje w KiCad 10; DRC bez nowych ostrzeżeń.
+Uwaga: Spec T1 w BOM nie podaje liczby zwojów (tylko rdzeń); Forte: 2:1, wtórne = ekran RG142. Do decyzji użytkownika.
