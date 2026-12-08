@@ -272,3 +272,14 @@ footprint Q1/Q2). Zbudowane i sprawdzone najpierw na kopii projektu, potem w pro
   1,8 mm poza obrys TLT w stronę L2: poprawione).
 - Wynik: DRC 0 błędów, 0 nieprowadzonych, parity 0; pcb_check OK 19 UWAGA 5 BLAD 0 (review/pcb_check_rev_O.md).
   OUT_A | OUT_B: 12 dróg, max 0,2 %. Szyna +50V dalej pod T4 (bez zmian). Rendery review/render_3d_rev_O*.png.
+
+2026-12-08: przegląd rev O względem main_scheme.jpg (bez zmian w projekcie).
+- ERC 0, DRC 0 błędów / 0 nieprowadzonych / parity 0. Netlista zgodna ze szkicem; odstępstwa tylko z listy w BRIEF.md.
+- Symetria miedzi (kw, A | B): SEC 11,99 | 11,99; G→R10/R12 7,11 | 7,11; G→R11/R13 10,45 | 10,45; Q-G 3,25 | 3,25;
+  G→C3/C4 7,71 | 7,98 (-3,3 %, znany króciec); TLT_O 6,47 | 6,47; OUT 5,42 | 5,42; dreny jak rev M (0,15 kw, zaakceptowane).
+- Środki padów na osi y 98: T2, T3, T4; T1 na y 108 (10 mm pod osią; tor bramek elektrycznie równy), J2 na y 93.
+- do użytkownika: dokumenty nieaktualne: HANDOFF.md (rev K: korytarze 53,4 mm, T4 obrócony, 5/2 zw.),
+  PLACEMENT_RULES.md i ROUTING_RULES.md (C5–C12 4×100 pF, odstęp 1,0 mm), README „T1 na osi symetrii”.
+- znane: szyna +50V do L2 pod T4; BIAS_A/B pod T1; ciasne odstępy mechaniczne z brył 3D: zwoje L1/L2 – pętle T2/T3
+  ok. 1,8 mm, C48 – rdzeń T4 ok. 1,6 mm. Szkic: kabel balunu idzie wprost do gniazda wyjściowego (u nas pady T4.2/4 +
+  14 mm ścieżki RF_OUT + J2) - opcja.
