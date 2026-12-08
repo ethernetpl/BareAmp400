@@ -163,3 +163,5 @@ Rev K, PCB (2026-12-08, generator otwarty ponownie za zgodą użytkownika; płyt
   od C23.1 (OUT_A) i pion SEC_B na padzie GND C47 -> poprawione.
 - Wynik: build ERRORS 0, DRC 0 błędów / 0 nieprowadzonych / parity 0, 5 ostrzeżeń sitodruku; pcb_check 14 OK / 3 uwagi
   (zwężenia RF, BIAS pod T1, +50 V pod T4 55 mm) / 0 błędów. Ponowne przekazanie (tag handoff-to-user przesunięty).
+
+2026-12-08: tłumik wejściowy −4 dB (sterowanie 12–15 W) - decyzja zamknięta (potwierdzenie użytkownika); CLAUDE.md i BRIEF.md poprawione.

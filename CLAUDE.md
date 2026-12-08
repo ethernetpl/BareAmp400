@@ -46,8 +46,10 @@ zostaną nadpisane przy kolejnym uruchomieniu `gen.py`. Dlatego:
 - Wspólna sieć +50V (L1, L2 osobno) wynika z topologii Guanella: dreny są połączone DC przez T2/T3.
 - L7805 bez dodatkowego obciążenia minimalnego; wzorzec klasy sieci `+50V` jest poprawny w KiCad 10.
 - Q1 i Q2 mają ten sam symbol i footprint (brak wersji lustrzanej); Q2 jest tylko graficznie odbity.
-- OTWARTA decyzja użytkownika: tłumik wejściowy −4 dB (220/24/220 Ω) a margines VGS (+10 V max) lub tłumik −6 dB.
-  Nie zmieniaj sam. Jeśli recenzent to zgłosi, oznacz `do użytkownika` i przedstaw liczby.
+- Tłumik wejściowy −4 dB (220/24/220 Ω) wg szkicu, sterowanie ograniczone do 12–15 W (szczyt VGS ok. +8,4…+9,0 V
+  przy biasie 3 V; granica +10 V). Decyzja ZAMKNIĘTA (2026-12-06, potwierdzona 2026-12-08). Wariant −6 dB
+  (150/37,4/150 Ω, ta sama płytka) tylko po pomiarze: gdy 600 W wychodzi przy ≤ 12,6 W z radia. Uwagi recenzenta
+  o tłumiku bez nowego dowodu odrzucaj z odwołaniem do tej decyzji.
 
 ## Etap `place`: rozmieszczenie elementów (robisz Ty, recenzuje Gemini)
 Zakres: obrys płytki, rozmieszczenie wszystkich elementów, przypisanie sieci, klasy sieci i reguły. NIE routing

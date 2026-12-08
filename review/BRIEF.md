@@ -23,9 +23,11 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
 - Wspólna sieć +50V: dreny są połączone DC przez T2/T3 (Guanella), więc to jest jeden zasilacz.
 - L7805 bez obciążenia minimalnego; wzorzec klasy sieci `+50V` jest poprawny w KiCad 10.
 - Q1 i Q2 mają identyczne piny (G=1, S=2, D=3); Q2 tylko odbity graficznie.
+- Tłumik wejściowy −4 dB (220/24/220 Ω) wg szkicu; sterowanie z radia ograniczone do 12–15 W (szczyt VGS ok. +8,4…+9,0 V,
+  granica +10 V). Wariant −6 dB (150/37,4/150 Ω) tylko po pomiarze wzmocnienia; płytka bez zmian.
 
 ## Pytania otwarte, na których zależy użytkownikowi
-1. Tłumik −4 dB a margines VGS: przy 20 W szczyt na bramce ok. +9,9 V (granica +10 V). Co zalecasz i dlaczego? (liczby z datasheetu)
+1. (zamknięte, patrz decyzje wyżej: tłumik −4 dB i sterowanie 12–15 W)
 2. Czy uzwojenia i połączenia T1–T4 oraz numeracja pinów TLT są spójne z opisem w README (sekcja „Uwagi wykonawcze")?
 3. Czy dławiki L1/L2 (T106-26, ok. 7 zwojów) i kondensatory blokady DC (12×10 nF C0G 630 V na linię) mają zapas prądowy i napięciowy przy 600 W?
 4. Czy łańcuch biasu (L7805 + D1 → IRF9520N → RV1/RV2 → R8/R9) jest poprawny, w tym stan wyłączony i kolejność włączania napięć?
