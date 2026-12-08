@@ -27,8 +27,11 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
   C41 330 nF, D3, C49/C50 390 pF C0G zamiast 4×100 pF, wspólna sieć +50V, J4/J5/C48, wszystko SMD (rev L).
 - Wykonane wg szkicu (rev N): środek C3–R6–R7–C4 do masy; T2/T3 = 3 zw. kabla 25 Ω przez parę tulei 2643102002 na
   linię, końce kabli w pasie między rdzeniami (pady D_A nad osią, D_B pod osią); balun T4 3 zw.
-- Wykonane wg szkicu (rev O): balun T4 = dwa rdzenie jeden nad drugim, wyśrodkowane na osi płytki; oba końce kabla z
-  lewego czoła, kabel wyjściowy owija dolny rdzeń do padów RF_OUT/GND (pady bez zmian). H12 i C48 przesunięte.
+- Wykonane wg szkicu (rev O/P): balun T4 = dwa rdzenie jeden nad drugim, wyśrodkowane na osi płytki; oba końce kabla z
+  lewego czoła; kabel wyjściowy owija dolny rdzeń i biegnie **wprost do gniazda J2 na panelu** (J2 poza płytką, brak
+  ścieżki RF_OUT). Dwa ostrzeżenia DRC parity „No pad found for pin 2/4” w T4 są zamierzone: nie zgłaszaj ich. H12 i C48 przesunięte.
+- T1 leży 10 mm pod osią płytki (decyzja użytkownika 2026-12-08): tor bramek jest elektrycznie równy (rezystancja
+  miedzi A = B), nie zgłaszaj tego jako asymetrii.
 - Odstępy RF od GND (reguły w `.kicad_dru`): wyjście (RF_OUT, OUT_A/B, TLT_OA/OB, TLT_MID) ≥ 2,0 mm, dreny ≥ 1,5 mm.
 - Brak diod Zenera na bramkach (powody w README.md, sekcja o nieujętych uwagach audytu rev. E).
 - Wspólna sieć +50V: dreny są połączone DC przez T2/T3 (Guanella), więc to jest jeden zasilacz.

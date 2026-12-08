@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='O',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='P',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -246,12 +246,13 @@ s.label('OUT_B', (XC * U, 44 * U))
 s.text('BLOKADA DC\n%s-%s, %s-%s:\n10 nF C0G 630 V' % (bank[0], bank[11], bank[12], bank[23]), 117, 19, 1.1, True)
 
 T4 = s.part('TLT_Line', 'T?', 'Balun 1:1', 137, 38, fp=FP_BALUN,
-            Spec='3 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) obok siebie; liczba zwojów wg szkicu main_scheme.jpg (rev N; Forte: 2 zw.)', MPN='nawijany')
+            Spec='3 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) jeden nad drugim; wg szkicu main_scheme.jpg (rev N-P; Forte: 2 zw.); wyjście (piny 2/4) kablem wprost do gniazda J2 na panelu', MPN='nawijany')
 fpos(T4, (137, 34.6, 0, None), (137, 41.6, 0, None))
 s.wire((XC * U, 37 * U), T4.p('1'))
 s.wire((XC * U, 39 * U), T4.p('3'))
-J2 = s.part('Conn_Coax_L', 'J2', 'RF OUT 600W', 148, 37, fp=FP_COAX,
-            Spec='pola pod przewód do gniazda UHF (SO-239) w obudowie; 1 = żyła, 2 = ekran (kabel PTFE RG142/RG400)')
+# rev P (szkic decyduje): kabel balunu T4 idzie wprost do gniazda wyjściowego, bez pól i ścieżki RF_OUT na płytce
+J2 = s.part('Conn_Coax_L', 'J2', 'RF OUT 600W', 148, 37, fp='', board=False,
+            Spec='rev P: gniazdo UHF (SO-239) na panelu obudowy, POZA PŁYTKĄ; koniec kabla balunu T4 (RG142) lutowany wprost: żyła -> środek gniazda, ekran -> korpus gniazda (masa obudowy), jak na szkicu')
 fpos(J2, (148, 33.5, 0, None), (148, 34.6, 0, None))
 s.wire(T4.p('2'), J2.p('1'))
 s.gnd(J2.p('2'))

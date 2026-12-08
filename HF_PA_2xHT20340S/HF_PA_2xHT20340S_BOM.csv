@@ -15,7 +15,7 @@ D1;1;1N4148W;Diode_SMD:D_SOD-123F;dioda w nóżce GND stabilizatora (Vout ok. 5,
 D2;1;1N4148W;Diode_SMD:D_SOD-123F;blokuje napięcie z linii PTT;Diotec 1N4148W (SOD-123F);TAK
 D3;1;1N4148W;Diode_SMD:D_SOD-123F;"rev G: ochrona przed odwrotną polaryzacją +12V (prąd ok. 15 mA); karta Diotec: IFAV 150 mA, VRRM 100 V";Diotec 1N4148W (SOD-123F);TAK
 J1;1;RF IN ~20W;HF_PA:Coax_Pigtail_Pads;"rev J2: pola pod przewód do gniazda UHF (SO-239) w obudowie; 1 = żyła, 2 = ekran (kabel PTFE RG316/RG142)";;TAK
-J2;1;RF OUT 600W;HF_PA:Coax_Pigtail_Pads;"pola pod przewód do gniazda UHF (SO-239) w obudowie; 1 = żyła, 2 = ekran (kabel PTFE RG142/RG400)";;TAK
+J2;1;RF OUT 600W;;"rev P: gniazdo UHF (SO-239) na panelu obudowy, POZA PŁYTKĄ; koniec kabla balunu T4 (RG142) lutowany wprost: żyła -> środek gniazda, ekran -> korpus gniazda (masa obudowy), jak na szkicu";;TAK
 J3;1;+12V/PTT/GND;HF_PA:Wire_Pads_3x_SMD;"rev L: pola SMD pod przewody; 1=+12V 2=PTT (zwierany do masy przy TX) 3=GND";;TAK
 J4;1;+50V;HF_PA:WE_REDCUBE_7466005R;"rev L: zacisk SMD M5 REDCUBE, 70 A; oczko, przewód ≥2,5 mm2; śruba wkręcona max 5,5 mm (płyta Cu pod PCB)";Würth 7466005R;TAK
 J5;1;GND;HF_PA:WE_REDCUBE_7466005R;"rev L: zacisk SMD M5 REDCUBE, 70 A; oczko, przewód ≥2,5 mm2; śruba wkręcona max 5,5 mm (płyta Cu pod PCB)";Würth 7466005R;TAK
@@ -37,5 +37,5 @@ RV1, RV2;2;1k;Potentiometer_SMD:Potentiometer_Bourns_3269W_Vertical;"rev L: SMD 
 T1;1;TLT 4:1;HF_PA:Binocular_4Pad_26x15;"TLT 4:1 (50 -> 12,5 ohm) na rdzeniu dwuotworowym Fair-Rite 2843000302 (BN43-302, mat. 43, 13,3 x 10,3 x 7,5 mm; rdzeń wejściowy Forte 600) (rev K)";nawijany;TAK
 T2;1;TLT 1:4 linia 1;HF_PA:Coax_Core_2x2643102002_TLT_Gorny;"3 zw. kabla 25 ohm PTFE (RG316-25) przez parę rdzeni Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm) obok siebie, jak dwuotworowy; wg szkicu main_scheme.jpg (rev N); Guanella 1:4: wejścia równolegle, wyjścia szeregowo";nawijany;TAK
 T3;1;TLT 1:4 linia 2;HF_PA:Coax_Core_2x2643102002_TLT_Dolny;jak T2;nawijany;TAK
-T4;1;Balun 1:1;HF_PA:Coax_Balun_2x2643102002_Osiowy;"3 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) obok siebie; liczba zwojów wg szkicu main_scheme.jpg (rev N; Forte: 2 zw.)";nawijany;TAK
+T4;1;Balun 1:1;HF_PA:Coax_Balun_2x2643102002_Osiowy;"3 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) jeden nad drugim; wg szkicu main_scheme.jpg (rev N-P; Forte: 2 zw.); wyjście (piny 2/4) kablem wprost do gniazda J2 na panelu";nawijany;TAK
 U1;1;L7805CD2T;Package_TO_SOT_SMD:TO-263-2;"rev L: D2PAK (karta ST s. 3: 1=IN, tab=GND, 3=OUT); tab = pin GND podniesiony diodą - pole tabu bez połączenia z masą";ST L7805CD2T-TR;TAK

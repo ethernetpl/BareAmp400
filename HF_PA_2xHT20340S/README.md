@@ -1,4 +1,4 @@
-# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. O)
+# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. P)
 
 Schemat w KiCad 10, wierne odwzorowanie odręcznego szkicu. Jedyny dodatek względem szkicu to
 rezystory bramkowe 2×4,7 Ω równolegle przy każdej bramce (R10‖R11, R12‖R13).
@@ -64,6 +64,19 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
 | `HF_PA_2xHT20340S_BOM.csv` | BOM (separator `;`): wartość, footprint, specyfikacja, przykładowy MPN |
 | `podglad_schematu.png` | podgląd poglądowy (własny render, nie eksport z KiCad) |
 
+
+## Rev. P (2026-12-08, wyjście jak na szkicu: kabel balunu wprost do gniazda)
+* Szkic: kabel balunu idzie wprost do gniazda wyjściowego „600 W OUT”. Dotąd: pady T4.2/T4.4 → 14 mm ścieżki RF_OUT
+  (ok. 245 V szczytu) → pola J2 → przewód do gniazda. Teraz **koniec kabla T4 (RG142) owija dolny rdzeń i biegnie za
+  prawą krawędź płytki wprost do gniazda UHF J2 na panelu** (żyła → środek, ekran → korpus = masa obudowy).
+* Schemat: J2 = gniazdo UHF SO-239 na panelu, poza płytką (`on_board` = no, w BOM zostaje); połączenia bez zmian
+  (netlista identyczna). Generator: nowy parametr `board` w `hfpa_gen/kicad.py` (element poza płytką).
+* Footprint T4 `Coax_Balun_2x2643102002_Osiowy`: tylko pady 1/3 (OUT_A/OUT_B); przebieg kabla wyjściowego na F.Fab.
+  PCB (`tools/rev_p.py`): usunięte J2 (pola), ścieżka RF_OUT i ścieżki GND T4.4–J2 (przelotki GND zostają).
+* DRC: 0 błędów; 2 **zamierzone** ostrzeżenia zgodności: „No pad found for pin 2/4” w T4 (piny wychodzą kablem z płytki).
+* Decyzja użytkownika: **T1 zostaje 10 mm pod osią** (y 108): tor bramek jest elektrycznie równy (rezystancja miedzi
+  SEC 11,99 | 11,99 kw, bramki 7,11 | 7,11 i 10,45 | 10,45 kw).
+* Dokumenty recenzenta zaktualizowane do rev P: `review/HANDOFF.md` (przepisany), `PLACEMENT_RULES.md`, `ROUTING_RULES.md`.
 
 ## Rev. O (2026-12-08, balun T4 wg szkicu + bryły 3D)
 * **T4 jak na szkicu:** dwa rdzenie 2643102002 jeden nad drugim, osie wzdłuż płytki, środek footprintu na osi
@@ -194,7 +207,7 @@ złącza zasilania, więc zmiany przeniesiono do `gen.py` zgodnie z decyzjami u�
   rezystorami R16/R17 390 Ω).
 * **Q1, Q2:** HT20340S. Dren → 390 pF C0G do masy na każdą stronę (rev J; szkic: 4×100 pF = 400 pF).
 * **Zasilanie:** osobne dławiki L1 („A”) i L2 („B”) z odsprzęganiem 100 nF + 10 nF → wspólna sieć +50V (J4 +50V, J5 GND, C48 470 µF przy wejściu).
-* **Wyjście:** TLT 1:4 (T2, T3: Guanella, 2 linie, każda 3 zwoje przez parę tulei) → blokada DC 2×(12×10 nF) → balun 1:1 T4 (3 zwoje) → J2.
+* **Wyjście:** TLT 1:4 (T2, T3: Guanella, 2 linie, każda 3 zwoje przez parę tulei) → blokada DC 2×(12×10 nF) → balun 1:1 T4 (3 zwoje) → kabel balunu wprost do gniazda J2 na panelu (rev P).
 * **Bias i PTT:** +12V (J3.1 → D3) → L7805 (dioda D1 w nóżce GND, Vout ≈ 5,6 V, C41 330 nF, C42–C44) → IRF9520N (R14 47 kΩ S–G,
   C45 10 nF G–S, R15 1 kΩ + D2 do PTT) → szyna BIAS → RV1/RV2.
 
@@ -209,7 +222,8 @@ Wzmocnienie ok. 32 dB przy 40,68 MHz, pasmo specyfikowane 10–300 MHz.
   Na PCB są dwa sensowne ułożenia:
   1. **Obrót o 180° (symetria punktowa).** Tranzystory leżą „nogami do siebie” albo „plecami do siebie”.
      Kolejność wyprowadzeń jest wtedy G-S-D oraz D-S-G, więc ścieżki bramek i drenów obu połówek mają
-     tę samą długość. Transformatory T1 i T2/T3 umieść na osi symetrii.
+     tę samą długość. Transformatory T2/T3 i T4 leżą na osi symetrii; T1 10 mm pod osią (decyzja użytkownika rev P,
+     tor bramek elektrycznie równy).
   2. **Obok siebie w tej samej orientacji.** Jest prościej mechanicznie, ale ścieżki bramka/dren są
      asymetryczne. Wyrównaj ich długości, a połączenia krzyżowe prowadź po przeciwnej warstwie.
 * **VGS −5…+10 V (MRF300: −6…+10 V).** Przy biasie ok. 3 V amplituda RF na bramce może wynosić

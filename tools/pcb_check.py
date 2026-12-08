@@ -107,8 +107,10 @@ def main():
     out.append("## 1. Klasy sieci")
     exp = {n: "RF_HiPwr" for n in ("/D_A", "/D_B", "/TLT_OA", "/TLT_OB", "/TLT_MID", "/OUT_A", "/OUT_B", "/RF_OUT")}
     exp["+50V"] = "Power_50V"
-    bad = [f"{n}: {netclass.get(n)} (oczekiwano {c})" for n, c in exp.items() if netclass.get(n) != c]
-    rep("BLAD" if bad else "OK", "sieci mocy/RF w swoich klasach", *(bad or [", ".join(f"{n}={netclass.get(n)}" for n in exp)]))
+    off = [n for n in exp if n not in netclass]  # rev P: siec bez miedzi na plytce (RF_OUT: kabel T4 -> J2 na panelu)
+    bad = [f"{n}: {netclass.get(n)} (oczekiwano {c})" for n, c in exp.items() if n in netclass and netclass.get(n) != c]
+    rep("BLAD" if bad else "OK", "sieci mocy/RF w swoich klasach", *(bad or [", ".join(f"{n}={netclass.get(n)}" for n in exp if n in netclass)]),
+        *([f"poza płytką (bez miedzi): {', '.join(off)}"] if off else []))
 
     # 2. szerokosci vs klasa i prad
     out.append("\n## 2. Szerokosci sciezek")

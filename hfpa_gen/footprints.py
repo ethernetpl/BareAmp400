@@ -134,18 +134,20 @@ def write_all(d):
         # rev O (szkic decyduje, decyzja uzytkownika 2026-12-08): balun T4 jak na szkicu - dwa rdzenie 2643102002 jeden nad
         # drugim, srodek footprintu na osi plytki, osie rdzeni wzdluz X (dlugi bok 51,8 mm wzdluz krotszego boku plytki).
         # 3 zw. RG142; oba konce kabla z lewego czola: poczatek (gorny otwor) -> pady 1/3 po lewej (OUT_A/OUT_B, symetrycznie
-        # wokol osi), koniec (dolny otwor) -> kabel owija dolny rdzen do padow 2/4 po prawej (RF_OUT/GND), jak na szkicu.
+        # wokol osi), koniec (dolny otwor) -> kabel owija dolny rdzen i idzie wprost do gniazda J2 (rev P, jak na szkicu).
         'Coax_Balun_2x2643102002_Osiowy': _fp(
             'Coax_Balun_2x2643102002_Osiowy', 'Balun 1:1 wg szkicu main_scheme.jpg: 3 zw. kabla PTFE 50 ohm (RG142/RG303) przez '
             '2 rdzenie Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm) jeden nad drugim, osie wzdłuż X, środek na osi '
-            'płytki. Oba końce kabla z lewego czoła: początek z górnego otworu -> pady 1 (żyła) / 3 (ekran) po lewej, koniec '
-            'z dolnego otworu -> kabel owija dolny rdzeń (rezerwacja do y +32) -> pady 2 (żyła) / 4 (ekran) po prawej. '
-            'Rdzenie przymocować (klej/opaska)',
+            'płytki. Oba końce kabla z lewego czoła: początek z górnego otworu -> pady 1 (żyła) / 3 (ekran) po lewej; koniec '
+            'z dolnego otworu (piny 2/4) -> kabel owija dolny rdzeń (rezerwacja do y +32) i biegnie do prawej krawędzi płytki, '
+            'wprost do gniazda J2 na panelu (rev P, jak na szkicu; brak pól 2/4 na płytce). Rdzenie i kabel przymocować',
             'coax balun ferrite cores pads 2643102002 axial',
-            [('1', -19, -5, 8, 7), ('3', -19, 5, 8, 7), ('2', 19, -5, 8, 7), ('4', 19, 5, 8, 7)],
+            [('1', -19, -5, 8, 7), ('3', -19, 5, 8, 7)],
             (-14.6, -26.2, 14.6, 26.2), (-24, -26.1, 24, 32.5), -28, 0,
-            notes=[('1', -19, -9.6), ('3', -19, 9.6), ('2', 19, -9.6), ('4', 19, 9.6)],
+            notes=[('1', -19, -9.6), ('3', -19, 9.6), ('WY -> J2 (panel)', 24, 34.5)],
             fab=[(-14.3, -25.9, 14.3, 0), (-14.3, 0, 14.3, 25.9)],
+            raw=['(fp_line (start %s %s) (end %s %s) (stroke (width 0.1) (type dash)) (layer "F.Fab") (uuid %%s))' % seg
+                 for seg in ((-14.3, 12.95, -21.3, 29.5), (-21.3, 29.5, 38, 29.5))],
             models=['Balun_2x2643102002_Osiowy']),
         'Wound_4Pad_Large_UNUSED': _fp(
             'Wound_4Pad_Large', 'Pola lutownicze (6x6 mm) pod TLT/balun/dławik bifilarny wysokiej mocy. '

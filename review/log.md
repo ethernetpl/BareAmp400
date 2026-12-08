@@ -283,3 +283,13 @@ footprint Q1/Q2). Zbudowane i sprawdzone najpierw na kopii projektu, potem w pro
 - znane: szyna +50V do L2 pod T4; BIAS_A/B pod T1; ciasne odstępy mechaniczne z brył 3D: zwoje L1/L2 – pętle T2/T3
   ok. 1,8 mm, C48 – rdzeń T4 ok. 1,6 mm. Szkic: kabel balunu idzie wprost do gniazda wyjściowego (u nas pady T4.2/4 +
   14 mm ścieżki RF_OUT + J2) - opcja.
+
+2026-12-08: rev P (decyzje użytkownika po przeglądzie rev O: 1 popraw dokumenty, 2 T1 zostaw, 3 wyjście jak na szkicu).
+- Wyjście: kabel balunu T4 wprost do gniazda J2 na panelu. J2 poza płytką (on_board = no; nowy parametr `board` w
+  hfpa_gen/kicad.py), footprint T4 tylko z padami 1/3, usunięte: J2 (pola), ścieżka RF_OUT, ścieżki GND T4.4–J2.
+  Netlista identyczna, ERC 0. DRC 0 błędów, 0 nieprowadzonych; 2 zamierzone ostrzeżenia parity „No pad found for pin 2/4”
+  w T4 (bramka paczki liczy tylko błędy). pcb_check: OK 19 UWAGA 5 BLAD 0 (sekcja 1: RF_OUT „poza płytką”).
+- T1 10 mm pod osią: zostaje (decyzja), zapisane w README, CLAUDE.md, BRIEF, PLACEMENT_RULES.
+- Dokumenty: HANDOFF.md przepisany na stan rev P; PLACEMENT_RULES/ROUTING_RULES poprawione (C49/C50 zamiast C5–C12,
+  J1/J2, T1, odstępy HV, C48 470 µF, footprint TO-247); BRIEF: T4/J2 i T1 na liście decyzji.
+- Po drodze: pozostałe ścieżki GND do dawnych padów T4.4/J2 (6 odcinków) wykryte przez pcb_check (obce ścieżki pod T4).

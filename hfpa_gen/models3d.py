@@ -206,7 +206,7 @@ def tlt_pair_gorny(swap=False):
 def balun_osiowy():
     """T4: dwa rdzenie jeden nad drugim (y -/+12,95), osie wzdluz x (-14,3..14,3), 3 zw. RG142.
     Oba konce z lewego czola: start gorny otwor -> pady 1/3 (lewo), koniec dolny otwor -> kabel owija dolny rdzen
-    i dochodzi do padow 2/4 (prawo), jak wygiety kabel wyjsciowy na szkicu."""
+    i biegnie wprost do gniazda J2 na panelu (rev P), jak wygiety kabel wyjsciowy na szkicu."""
     m = Mesh()
     zc, xl, xr = TUBE_OD / 2, -TUBE_L / 2, TUBE_L / 2
     for yc in (-12.95, 12.95):
@@ -223,10 +223,9 @@ def balun_osiowy():
             ndy, ndz = offs[k + 1]
             path += [(xl - 3.5, 12.95 + dy, zc + dz), (xl - 3.5, -12.95 + ndy, zc + ndz)]
     path += [(xl - 6.5, 12.95 + offs[2][0], zc + offs[2][1]), (xl - 7.0, 29.5, 6.0),             # owiniecie
-             (xr + 7.0, 29.5, 6.0), (19.0, 9.0, 4.5)]
+             (xr + 7.0, 29.5, 6.0), (40.0, 29.5, 6.0)]        # rev P: wprost do gniazda J2 (krawedz plytki x 38)
     m.sweep(PTFE_BROWN, path, rc)
-    for (sx, sy), p_in, p_sh in (((-19.0, -2.0), (-19.0, -5.0), (-19.0, 5.0)),
-                                 ((19.0, 9.0), (19.0, -5.0), (19.0, 5.0))):
+    for (sx, sy), p_in, p_sh in (((-19.0, -2.0), (-19.0, -5.0), (-19.0, 5.0)),):
         m.sweep(SILVER, [(sx, sy, 4.5), (p_in[0], p_in[1], 1.5), (p_in[0], p_in[1], 0.3)], 0.6)
         m.sweep(COPPER, [(sx, sy, 4.5), (p_sh[0], p_sh[1], 1.5), (p_sh[0], p_sh[1], 0.3)], 1.0)
     return m

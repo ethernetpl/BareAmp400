@@ -1,4 +1,7 @@
-# Wytyczne routingu: HF_PA_2xHT20340S rev F
+# Wytyczne routingu: HF_PA_2xHT20340S (od rev F, stan rev P)
+
+> **Stan rev P (2026-12-08):** szkic `main_scheme/main_scheme.jpg` zawsze decyduje; zatwierdzone odstępstwa w
+> `review/BRIEF.md` („Decyzje podjęte”), opis aktualnej płytki w `review/HANDOFF.md`. Poniższe wytyczne poprawiono do rev P.
 
 Dokument dla Claude'a (trasuje) i dla recenzenta Gemini (ocenia). Wynikają z README, BOM, klas sieci w
 `.kicad_pro` i ogólnej praktyki dla wzmacniaczy mocy KF. To wytyczne wyjściowe, nie norma. Punkty `[POTWIERDŹ]`
@@ -11,14 +14,16 @@ wymagają decyzji użytkownika. Recenzent może zakwestionować punkt, jeśli po
 - **Możliwości producenta** (min. ścieżka/odstęp, min. wiertło, via): z BRIEF.md [POTWIERDŹ].
 - **Klasy sieci z `.kicad_pro`:** `RF_HiPwr` (ścieżka 5 mm, odstęp 1,0 mm, via 1,0/0,5 mm): sieci `/D_A`, `/D_B`, `/TLT_*`,
   `/OUT_*`, `/RF_OUT` (nazwy w PCB mają prefiks arkusza `/`); `Power_50V` (6 mm, odstęp 0,8 mm): `+50V`. Reszta w klasie domyślnej.
+  Od rev N reguły w `.kicad_dru`: wyjście RF (RF_OUT, OUT_A/B, TLT_OA/OB, TLT_MID) ≥ 2,0 mm od GND, dreny ≥ 1,5 mm od GND.
+  Od rev P sieć RF_OUT nie ma miedzi na płytce (kabel balunu T4 wprost do gniazda J2).
 
 ## 2. Reguły twarde (naruszenie = blocker)
 1. **Zero nieprowadzonych połączeń, zero błędów DRC** (po wypełnieniu stref), zgodność ze schematem.
 2. **Symetria połówek A i B:** ścieżki bramek (G_A/G_B) i drenów (D_A/D_B) mają tę samą długość i geometrię
    (tolerancja do uzgodnienia, domyślnie ≤ 5%). Claude podaje zmierzone długości w logu.
 3. **Źródła Q1/Q2** (tył obudowy i pin 2) do masy RF najkrótszą drogą: szeroka miedź/poligon, gęste przelotki
-   zszywające pod i wokół rozpraszacza. Kondensatory drenowe C5–C12: krótkie połączenia masy do tej samej strefy.
-4. **Pętla drenu** (D → C5–C12 → T2/T3 → powrót): najmniejsza możliwa powierzchnia; brak zwężeń poniżej
+   zszywające pod i wokół rozpraszacza. Kondensatory drenowe C49/C50: krótkie połączenia masy do tej samej strefy.
+4. **Pętla drenu** (D → C49/C50 → T2/T3 → powrót): najmniejsza możliwa powierzchnia; brak zwężeń poniżej
    szerokości klasy `RF_HiPwr` bez uzasadnienia (krótki odcinek przy padzie wolno zwęzić do szerokości pada).
 5. **Prąd 10 A DC** na gałąź zasilania (L1/L2 → +50V): szerokość/poligon z zapasem prądowym (obliczenie w logu);
    wejście zasilania J4/J5 z C48 przy J4; powroty masy szeroko.

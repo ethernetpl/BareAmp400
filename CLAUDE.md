@@ -11,11 +11,11 @@ w JSON. Ty decydujesz, co przyjąć. Odpowiadasz po polsku.
 - `review/`: BRIEF, prompt recenzenta, datasheety, paczka `pack/`, uwagi `findings_roundN.json`, `log.md`.
 
 ## Projekt w skrócie (szczegóły: HF_PA_2xHT20340S/README.md i review/BRIEF.md)
-Wzmacniacz mocy KF push-pull, 2× HT20340S, ok. 600 W wyjścia, zasilanie +50 V. Schemat rev O
+Wzmacniacz mocy KF push-pull, 2× HT20340S, ok. 600 W wyjścia, zasilanie +50 V. Schemat rev P
 (1 arkusz A3, 79 elementów, 32 sieci; od rev L wszystko SMD, spód PCB = GND na płycie Cu 3 mm; od rev M końce kabli
 TLT T2/T3 w pasie między rdzeniami jak na szkicu `main_scheme/main_scheme.jpg`, zmiany PCB: `tools/tlt_rev_m.py`,
 `tools/rev_n.py`,
-`tools/rev_o.py`; bryły 3D: `hfpa_gen/models3d.py` → `HF_PA.3dshapes/`). PCB: rozmieszczenie z generatora `hfpa_pcb/` (etap place).
+`tools/rev_o.py`, `tools/rev_p.py`; bryły 3D: `hfpa_gen/models3d.py` → `HF_PA.3dshapes/`). PCB: rozmieszczenie z generatora `hfpa_pcb/` (etap place).
 ERC schematu: pass (runda 2). PCB generujesz: `"C:/Program Files/KiCad/10.0/bin/python.exe" hfpa_pcb/build.py HF_PA_2xHT20340S`
 (ma kończyć się `ERRORS: 0`); opis w `hfpa_pcb/README.md`.
 
@@ -47,7 +47,9 @@ zostaną nadpisane przy kolejnym uruchomieniu `gen.py`. Dlatego:
 - **Szkic `main_scheme/main_scheme.jpg` jest schematem głównym i zawsze decyduje** (2026-12-08). Szkic narysowano dla MRF300;
   projekt używa HT20340S, więc Q1/Q2 mają jeden footprint, a wynikła mała asymetria miedzi drenów jest zaakceptowana.
   Z tego (rev N/O): środek C3–R6–R7–C4 do masy; T2/T3 = 3 zw. przez parę tulei 2643102002 na linię; balun T4 3 zw.,
-  rdzenie jeden nad drugim wyśrodkowane na osi płytki (rev O);
+  rdzenie jeden nad drugim wyśrodkowane na osi płytki (rev O); kabel balunu wprost do gniazda J2 na panelu, J2 poza
+  płytką, bez ścieżki RF_OUT (rev P; 2 zamierzone ostrzeżenia parity „No pad for pin 2/4” w T4);
+  T1 zostaje 10 mm pod osią (decyzja 2026-12-08, tor bramek elektrycznie równy);
   odstępy RF od GND: wyjście ≥ 2,0 mm, dreny ≥ 1,5 mm (reguły w `.kicad_dru`).
 - Schemat ma pozostać zgodny z odręcznym szkicem. Zatwierdzone odstępstwa (R10–R13, elementy z rev. C–F, C49/C50 390 pF,
   SMD z rev L) są wymienione w `review/BRIEF.md`, sekcja „Decyzje podjęte”; recenzent dostaje szkic w paczce (`main_scheme.jpg`).

@@ -7,7 +7,7 @@
 	(title_block
 		(title "Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)")
 		(date "2026-12-08")
-		(rev "O")
+		(rev "P")
 		(company "")
 		(comment 1 "Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm")
 		(comment 2 "Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)")
@@ -12354,7 +12354,7 @@
 				)
 			)
 		)
-		(property "Spec" "3 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) obok siebie; liczba zwojów wg szkicu main_scheme.jpg (rev N; Forte: 2 zw.)"
+		(property "Spec" "3 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) jeden nad drugim; wg szkicu main_scheme.jpg (rev N-P; Forte: 2 zw.); wyjście (piny 2/4) kablem wprost do gniazda J2 na panelu"
 			(at 355.6 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -12404,7 +12404,7 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
+		(on_board no)
 		(dnp no)
 		(uuid "5a923c64-cddf-5999-b36e-6d9fc1725ea2")
 		(property "Reference" "J2"
@@ -12427,7 +12427,7 @@
 				)
 			)
 		)
-		(property "Footprint" "HF_PA:Coax_Pigtail_Pads"
+		(property "Footprint" ""
 			(at 383.54 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -12460,7 +12460,7 @@
 				)
 			)
 		)
-		(property "Spec" "pola pod przewód do gniazda UHF (SO-239) w obudowie; 1 = żyła, 2 = ekran (kabel PTFE RG142/RG400)"
+		(property "Spec" "rev P: gniazdo UHF (SO-239) na panelu obudowy, POZA PŁYTKĄ; koniec kabla balunu T4 (RG142) lutowany wprost: żyła -> środek gniazda, ekran -> korpus gniazda (masa obudowy), jak na szkicu"
 			(at 383.54 93.98 0)
 			(hide yes)
 			(show_name no)

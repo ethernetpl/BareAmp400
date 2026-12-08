@@ -116,8 +116,10 @@ def xf(px, py, X, Y, rot, mirror=False):
 
 
 class Part:
-    def __init__(self, sch, lib, ref, value, x, y, rot=0, fp='', fields=None, dnp=False, label_side='r', mirror=False):
+    def __init__(self, sch, lib, ref, value, x, y, rot=0, fp='', fields=None, dnp=False, label_side='r', mirror=False,
+                 board=None):
         self.sch, self.lib, self.ref, self.value = sch, lib, ref, value
+        self.board = board  # None = jak w symbolu; False = element poza plytka (np. gniazdo na panelu)
         self.X, self.Y, self.rot = round(x, 4), round(y, 4), rot
         self.fp, self.fields, self.dnp = fp, fields or {}, dnp
         self.mirror = mirror
@@ -148,13 +150,13 @@ class Sch:
         self.title_block = {}
 
     # ---- placement helpers (positions in layout units of 2.54 mm)
-    def part(self, lib, ref, value, ux, uy, rot=0, fp='', dnp=False, mirror=False, **fields):
+    def part(self, lib, ref, value, ux, uy, rot=0, fp='', dnp=False, mirror=False, board=None, **fields):
         if ref.endswith('?'):
             self._refn = getattr(self, '_refn', {})
             pre = ref[:-1]
             self._refn[pre] = self._refn.get(pre, 0) + 1
             ref = '%s%d' % (pre, self._refn[pre])
-        p = Part(self, lib, ref, value, ux * U, uy * U, rot, fp, fields, dnp, mirror=mirror)
+        p = Part(self, lib, ref, value, ux * U, uy * U, rot, fp, fields, dnp, mirror=mirror, board=board)
         self.parts.append(p)
         return p
 
@@ -406,7 +408,7 @@ class Sch:
         (rx, ry, ra, rj), (vx, vy, va, vj) = self.field_positions(p)
         o = ['(symbol (lib_id %s) (at %s %s %d)%s (unit 1) (body_style 1) (exclude_from_sim no) (in_bom %s) (on_board %s) (dnp %s) (uuid %s)' % (
             q(libname + ':' + p.lib), f(p.X), f(p.Y), p.rot, ' (mirror x)' if p.mirror else '', 'yes' if s['in_bom'] else 'no',
-            'yes' if s['on_board'] else 'no', 'yes' if p.dnp else 'no', q(p.uuid))]
+            'yes' if (s['on_board'] if p.board is None else p.board) else 'no', 'yes' if p.dnp else 'no', q(p.uuid))]
 
         def prop(k, v, x, y, ang, hide, just=None):
             return '(property %s %s (at %s %s %d)%s (show_name no) (do_not_autoplace no) %s)' % (
