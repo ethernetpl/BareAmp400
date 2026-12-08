@@ -41,8 +41,11 @@ się w generatorze, a nie ręcznie w pliku `.kicad_sch`.
 - **Płytka:** 252 × 120 mm (rev K; było 200 × 120), FR-4 1,6 mm, 2 warstwy, miedź 70 µm (2 oz). B.Cu = masa.
 - **Q1/Q2:** montaż w OKNACH wyciętych w PCB; tab (źródło) bezpośrednio na miedzianym rozpraszaczu pod płytką.
   (Wariant „tab na płytce + przelotki” odrzucony: Rth(j-c) 0,5 °C/W, ok. 160–200 W strat na tranzystor,
-  przez FR-4 z przelotkami ok. 1,5–2 K/W → +250–350 K.) Wymiary rozpraszacza: DO POTWIERDZENIA
-  (na rysunku Dwgs.User: 78 × 71 mm, x 24–102, y 6–77 we współrzędnych płytki; grubość, materiał, gwinty M3).
+  przez FR-4 z przelotkami ok. 1,5–2 K/W → +250–350 K.) Rozpraszacz (decyzja użytkownika 2026-12-08): płyta
+  miedziana 3 mm pod CAŁĄ płytką PCB (252 × 120 mm), przykręcona przez termopastę do dużego radiatora na całej
+  długości. Konsekwencja: spód PCB musi być płaski i w całości GND, więc wszystkie elementy THT innych sieci
+  (J4/J5 M5, C48, J3, U1, Q3, RV1/RV2) przechodzą na SMD (decyzja użytkownika, jak w Forte 600); maska B.Mask
+  otwarta na całym spodzie; dodatkowe otwory M3 PCB → płyta → radiator dla równego docisku (część prawa).
 - **R1–R3:** w oknie nad tym samym rozpraszaczem. Tab PWR220T-20 izolowany (karta: 2 kV AC, Rthj 6,5 °C/W); przy R2 5,7 W ok. +37 K złącze–tab.
 - **U1 (L7805):** poza rozpraszaczem, bez radiatora masy (tab = pin GND podniesiony diodą D1).
 - **Złącza:** J1 i J2 to pola pod przewód PTFE do gniazd UHF w obudowie (rev J2); J1 lewa krawędź, J2 prawa krawędź;

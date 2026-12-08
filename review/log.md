@@ -165,3 +165,10 @@ Rev K, PCB (2026-12-08, generator otwarty ponownie za zgodą użytkownika; płyt
   (zwężenia RF, BIAS pod T1, +50 V pod T4 55 mm) / 0 błędów. Ponowne przekazanie (tag handoff-to-user przesunięty).
 
 2026-12-08: tłumik wejściowy −4 dB (sterowanie 12–15 W) - decyzja zamknięta (potwierdzenie użytkownika); CLAUDE.md i BRIEF.md poprawione.
+
+2026-12-08 (decyzja użytkownika): rozpraszacz = płyta Cu 3 mm pod całym PCB + termopasta + radiator na całej długości.
+Pady/nóżki THT innych sieci niż GND na spodzie zwierałyby się z płytą: J4 (+50V, M5), C48 (+50V), J3 (+12V, PTT),
+U1, Q3, RV1, RV2. Decyzja: wszystko SMD (jak Forte 600). Wymaga zmiany footprintów (schemat rev L) i ponownego
+otwarcia generatora PCB (do potwierdzenia przy wdrożeniu). Brakujące karty: Bourns 3269, IRF9520NS (D2PAK), zacisk
+M5 SMD (wybór użytkownika), elektrolit SMD 470 uF/100 V (wybór). L7805CD2T: karta ST (l7805cv.pdf) obejmuje D2PAK.
+Runda 4 (Gemini) wstrzymana do czasu wdrożenia (recenzja płytki, która się zmieni, zużyje limit).
