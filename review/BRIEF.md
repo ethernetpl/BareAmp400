@@ -5,7 +5,7 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
 - **Co robi:** wzmacniacz mocy KF push-pull, 2× HT20340S (Holto, LDMOS, TO-247-3L), ok. 600 W wyjścia przy ok. 20 W wejścia
   po tłumiku Pi −4 dB / 50 Ω. Tor: BNC → tłumik → TLT 4:1 (T1) → bramki → Q1/Q2 → TLT 1:4 Guanella (T2, T3) →
   blokada DC → balun 1:1 (T4) → wyjście 50 Ω.
-- **Zakres częstotliwości:** DO UZUPEŁNIENIA (README wspomina pasma 160 m i 80 m do sprawdzenia pomiarem; układ szerokopasmowy).
+- **Zakres częstotliwości:** 1,8–30 MHz (160–10 m), układ szerokopasmowy (decyzja użytkownika 2026-12-08).
 - **Zasilanie:** +50 V DC na J4/J5 (zaciski M5, przewód ≥2,5 mm²), ok. 10 A DC na każdą gałąź dławika przy pełnej mocy; C48 100 µF/100 V przy wejściu.
   Osobno +12 V i PTT na J3. Bias: L7805 (z diodą w nóżce GND, ok. 5,6 V) → IRF9520N (przełącznik PTT) → trymery RV1/RV2 z R16/R17 (zakres do ok. 4,1 V).
   Iq całkowite ok. 1,2 A (ok. 0,6 A na tranzystor). Dopuszczalne: Vdd 50 V (max 55 V), VGS −5…+10 V.
@@ -15,7 +15,7 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
 - **Środowisko pracy / EMC / wymagania prawne:** DO UZUPEŁNIENIA.
 - **Płytka (warstwy, wymiary, grubość miedzi, materiał):** 252 × 120 mm (rev K; było 200 × 120), FR-4 1,6 mm, 2 warstwy, 70 µm (2 oz); B.Cu = masa.
 - **Producent płytek i jego możliwości (min. ścieżka/odstęp, miedź):** PCBWay, 2 warstwy, 2 oz (decyzja użytkownika 2026-12-06). Reguły DRC przyjęte zachowawczo, do potwierdzenia w ofercie: ścieżka/odstęp 0,2/0,2 mm, wiertło ≥ 0,3 mm, via ≥ 0,6 mm, pierścień ≥ 0,15 mm.
-- **Montaż:** SMD (0805/1206/1210/2512/2816) plus THT (Q1–Q3, U1, R1–R3, trymery, C48). Ręczny czy zlecony: DO UZUPEŁNIENIA.
+- **Montaż:** SMD (0805/1206/1210/2512/2816) plus THT (Q1–Q3, U1, R1–R3, trymery, C48). Montaż ręczny (własny), decyzja użytkownika 2026-12-08.
 
 ## Decyzje podjęte (recenzent nie ponawia ich bez NOWEGO dowodu)
 - Schemat zgodny z odręcznym szkicem użytkownika; dodano tylko R10–R13 oraz poprawki z rev. C–F.
@@ -36,15 +36,18 @@ Schemat jest generowany przez `hfpa_gen/gen.py` (odtwarza pliki KiCada bajt w ba
 się w generatorze, a nie ręcznie w pliku `.kicad_sch`.
 
 ## Dane mechaniczne do rozmieszczenia (decyzje użytkownika 2026-12-06)
-- **Płytka:** 200 × 120 mm, FR-4 1,6 mm, 2 warstwy, miedź 70 µm (2 oz). B.Cu = masa.
+- **Płytka:** 252 × 120 mm (rev K; było 200 × 120), FR-4 1,6 mm, 2 warstwy, miedź 70 µm (2 oz). B.Cu = masa.
 - **Q1/Q2:** montaż w OKNACH wyciętych w PCB; tab (źródło) bezpośrednio na miedzianym rozpraszaczu pod płytką.
   (Wariant „tab na płytce + przelotki” odrzucony: Rth(j-c) 0,5 °C/W, ok. 160–200 W strat na tranzystor,
   przez FR-4 z przelotkami ok. 1,5–2 K/W → +250–350 K.) Wymiary rozpraszacza: DO POTWIERDZENIA
   (na rysunku Dwgs.User: 78 × 71 mm, x 24–102, y 6–77 we współrzędnych płytki; grubość, materiał, gwinty M3).
 - **R1–R3:** w oknie nad tym samym rozpraszaczem. Tab PWR220T-20 izolowany (karta: 2 kV AC, Rthj 6,5 °C/W); przy R2 5,7 W ok. +37 K złącze–tab.
 - **U1 (L7805):** poza rozpraszaczem, bez radiatora masy (tab = pin GND podniesiony diodą D1).
-- **Złącza:** J1 BNC na lewej krawędzi; J2 (pigtail) przy prawej krawędzi (rev I; szyna +50 V do L2 biegnie pod korpusem tulei T4);
+- **Złącza:** J1 i J2 to pola pod przewód PTFE do gniazd UHF w obudowie (rev J2); J1 lewa krawędź, J2 prawa krawędź;
   J4/J5 (M5) i C48 w prawym górnym rogu; J3 przy dolnej krawędzi po lewej.
+- **Rdzenie (rev K, wg Forte 600 / SP6GK):** T2/T3 po 1× Fair-Rite 2643102002 (rezerwacja 55 × 40 mm każdy), T4 2× 2643102002
+  (55 × 55 mm, obrót 90°), T1 2843000302 (26 × 15 mm). L1/L2 (T106-26, pion) poziomo przy górnej/dolnej krawędzi.
+  Szyna +50 V do L2 biegnie pionowo przez środek T4 (między padami, pod rdzeniami), x = 207 mm.
 - **Otwory:** 4 × M3 w narożnikach + 6 × M3 rozpraszacza (H5–H10), pad = GND.
 - **Strona THT:** wszystkie elementy (THT i nawijane) na wierzchu.
 
@@ -54,4 +57,4 @@ się w generatorze, a nie ręcznie w pliku `.kicad_sch`.
 - **Możliwości producenta:** PCBWay 2 oz, jak wyżej (do potwierdzenia w ofercie).
 - **Dopuszczalny przyrost temperatury ścieżek przy 10 A (np. 20 K):** propozycja Claude'a ≤ 10 K (wynik: 4 K przy 10 A, 9 K przy 20 A); do potwierdzenia.
 - **Rozstaw przelotek zszywających (jeśli masz preferencję):** propozycja Claude'a: siatka 5 mm (λ/20 przy 30 MHz to ok. 250 mm, więc z dużym zapasem).
-- **Montaż:** ręczny lutowanie padów mocy (thermal relief) czy automat/reflow:
+- **Montaż:** ręczny (decyzja użytkownika 2026-12-08); pady mocy SMD pełne połączenie, THT GND z thermal relief na F.Cu:
