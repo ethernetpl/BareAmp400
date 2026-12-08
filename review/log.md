@@ -176,3 +176,6 @@ Runda 4 (Gemini) wstrzymana do czasu wdrożenia (recenzja płytki, która się z
 pod PCB; ryzyko: za długa śruba dosięga płyty Cu 0,6 mm pod końcem gwintu -> limit wkręcenia 5,5 mm i otwór Ø12 w płycie
 pod J4). C48 = Panasonic EEVFK1K471M 470 µF / 80 V K16 (decyzja użytkownika: Panasonic; 55 V max / 80 V = 69 %).
 RV1/RV2 = Bourns 3269W, Q3 = IRF9520NS (D2PAK), U1 = L7805CD2T (D2PAK), J3 = pola SMD pod przewody.
+2026-12-08: rev L wdrożona (zgoda użytkownika na regenerację schematu i otwarcie generatora PCB). Wszystko SMD, spód = GND
+na płycie Cu 3 mm; wyprowadzenia D²PAK (ST s. 3, IRF s. 8) i 3269W (Bourns s. 1) sprawdzone z kart. Nowa reguła DRC
+`HF_PA_2xHT20340S.kicad_dru` (NPTH w polu J4/J5). DRC 0 / unconnected 0 / parity 0; pcb_check: 14 OK, 3 uwagi, 0 błędów.

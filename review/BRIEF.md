@@ -9,13 +9,13 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
 - **Zasilanie:** +50 V DC na J4/J5 (zaciski M5, przewód ≥2,5 mm²), ok. 10 A DC na każdą gałąź dławika przy pełnej mocy; C48 100 µF/100 V przy wejściu.
   Osobno +12 V i PTT na J3. Bias: L7805 (z diodą w nóżce GND, ok. 5,6 V) → IRF9520N (przełącznik PTT) → trymery RV1/RV2 z R16/R17 (zakres do ok. 4,1 V).
   Iq całkowite ok. 1,2 A (ok. 0,6 A na tranzystor). Dopuszczalne: Vdd 50 V (max 55 V), VGS −5…+10 V.
-- **Główne układy i datasheety (muszą być w `review/datasheets/`):** HT20340S, L7805CV (ST), IRF9520NPBF, PWR220T-20, T106-26, 3296, 1N4148W (Diotec), Fair-Rite 2843000302 (T1) i 2643102002 (T2–T4) (rev K, rdzenie wg Forte 600).
+- **Główne układy i datasheety (muszą być w `review/datasheets/`):** HT20340S, L7805CD2T (ST, D²PAK; karta l7805cv.pdf), IRF9520NSPBF (D²PAK), PWR220T-20, T106-26, Bourns 3269, 1N4148W (Diotec), Würth 7466005R (J4/J5), Panasonic FK EEVFK1K471M (C48), Fair-Rite 2843000302 (T1) i 2643102002 (T2–T4) (rev K, rdzenie wg Forte 600).
 - **Interfejsy:** J1 BNC 50 Ω wejście; J2 pigtail 50 Ω wyjście (kabel PTFE do gniazda N/UHF na panelu); J3 zacisk 3-pin (+12V, PTT zwierany do masy przy TX, GND).
 - **Chłodzenie:** Q1/Q2 (źródło = tył obudowy) na miedzianym rozpraszaczu z dobrą masą RF; R1–R3 (TO-220, 20 W) na radiatorze; L7805 izolowany od radiatora.
 - **Środowisko pracy / EMC / wymagania prawne:** DO UZUPEŁNIENIA.
 - **Płytka (warstwy, wymiary, grubość miedzi, materiał):** 252 × 120 mm (rev K; było 200 × 120), FR-4 1,6 mm, 2 warstwy, 70 µm (2 oz); B.Cu = masa.
 - **Producent płytek i jego możliwości (min. ścieżka/odstęp, miedź):** PCBWay, 2 warstwy, 2 oz (decyzja użytkownika 2026-12-06). Reguły DRC przyjęte zachowawczo, do potwierdzenia w ofercie: ścieżka/odstęp 0,2/0,2 mm, wiertło ≥ 0,3 mm, via ≥ 0,6 mm, pierścień ≥ 0,15 mm.
-- **Montaż:** SMD (0805/1206/1210/2512/2816) plus THT (Q1–Q3, U1, R1–R3, trymery, C48). Montaż ręczny (własny), decyzja użytkownika 2026-12-08.
+- **Montaż:** od rev L wyłącznie SMD (0805/1206/1210/2512/2816, D²PAK, 3269W, REDCUBE, elektrolit K16) plus Q1/Q2 i R1–R3 w oknach (nóżki lutowane płasko). Montaż ręczny (własny), decyzja użytkownika 2026-12-08.
 
 ## Decyzje podjęte (recenzent nie ponawia ich bez NOWEGO dowodu)
 - Schemat zgodny z odręcznym szkicem użytkownika; dodano tylko R10–R13 oraz poprawki z rev. C–F.
@@ -46,15 +46,16 @@ się w generatorze, a nie ręcznie w pliku `.kicad_sch`.
   długości. Konsekwencja: spód PCB musi być płaski i w całości GND, więc wszystkie elementy THT innych sieci
   (J4/J5 M5, C48, J3, U1, Q3, RV1/RV2) przechodzą na SMD (decyzja użytkownika, jak w Forte 600); maska B.Mask
   otwarta na całym spodzie; dodatkowe otwory M3 PCB → płyta → radiator dla równego docisku (część prawa).
+  Wdrożone w rev L (H11–H14 w prawej części; pod J4 otwór ok. Ø12 w płycie Cu).
 - **R1–R3:** w oknie nad tym samym rozpraszaczem. Tab PWR220T-20 izolowany (karta: 2 kV AC, Rthj 6,5 °C/W); przy R2 5,7 W ok. +37 K złącze–tab.
-- **U1 (L7805):** poza rozpraszaczem, bez radiatora masy (tab = pin GND podniesiony diodą D1).
+- **U1 (L7805CD2T, D²PAK):** pole tabu na F.Cu = pin GND regulatora podniesiony diodą D1 (nie masa płytki); straty ok. 0,1 W.
 - **Złącza:** J1 i J2 to pola pod przewód PTFE do gniazd UHF w obudowie (rev J2); J1 lewa krawędź, J2 prawa krawędź;
   J4/J5 (M5) i C48 w prawym górnym rogu; J3 przy dolnej krawędzi po lewej.
 - **Rdzenie (rev K, wg Forte 600 / SP6GK):** T2/T3 po 1× Fair-Rite 2643102002 (rezerwacja 55 × 40 mm każdy), T4 2× 2643102002
   (55 × 55 mm, obrót 90°), T1 2843000302 (26 × 15 mm). L1/L2 (T106-26, pion) poziomo przy górnej/dolnej krawędzi.
   Szyna +50 V do L2 biegnie pionowo przez środek T4 (między padami, pod rdzeniami), x = 207 mm.
-- **Otwory:** 4 × M3 w narożnikach + 6 × M3 rozpraszacza (H5–H10), pad = GND.
-- **Strona THT:** wszystkie elementy (THT i nawijane) na wierzchu.
+- **Otwory:** 4 × M3 w narożnikach + 10 × M3 docisku płyty (H5–H14; H11–H14 od rev L), pad = GND.
+- **Strona elementów:** wszystkie elementy (SMD i nawijane) na wierzchu; spód = tylko GND (rev L).
 
 ## Dane do routingu (DO UZUPEŁNIENIA przed etapem `route`)
 - **Liczba warstw i stackup (propozycja: 2 warstwy, B.Cu = masa):** 2 warstwy, B.Cu = masa (decyzja użytkownika).

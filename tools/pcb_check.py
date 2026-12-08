@@ -285,8 +285,9 @@ def main():
 
     # 9. U1 tab i polaczenia stref
     out.append("\n## 9. Inne")
-    rep("OK", "U1 (L7805) TO-220 pionowy: tab nie ma padu na PCB; pin 2 = Net-(D1-A), nie GND",
-        f"U1.2 net = {padmap[('U1', '2')][0]}")
+    u1tab = padmap[('U1', '2')][0]
+    rep("BLAD" if u1tab == "GND" else "OK", "U1 (L7805CD2T, D2PAK, rev L): pad tabu = pin 2 (GND regulatora podniesiony dioda), nie GND plytki",
+        f"U1.2 net = {u1tab}")
     rows = []
     for z in b.Zones():
         rows.append(f"strefa {z.GetNetname()} ({'B' if z.GetLayerSet().Contains(pcbnew.B_Cu) else 'F'}.Cu): "

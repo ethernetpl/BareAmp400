@@ -85,7 +85,7 @@ def outline(board):
         add_rect(board, x0, y0, x1, y1, e)
     x0, y0, x1, y1 = PL.SPREADER
     add_rect(board, x0, y0, x1, y1, pcbnew.Dwgs_User, 0.2)
-    add_text(board, "ROZPRASZACZ Cu pod plytka (wymiary do potwierdzenia)",
+    add_text(board, "rev L: PLYTA Cu 3 mm pod CALA plytka (B.Cu = GND, maska B otwarta)",
              x0 + 22.0, y1 - 1.5, pcbnew.Dwgs_User, 1.0)
 
 

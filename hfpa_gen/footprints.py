@@ -5,7 +5,7 @@ from kicad import uid, q, pretty
 FP_VERSION = '20241229'
 
 
-def _fp(name, descr, tags, pads, body, crt, ref_y, val_y, notes=(), fab=()):
+def _fp(name, descr, tags, pads, body, crt, ref_y, val_y, notes=(), fab=(), silk=True, raw=(), attr='smd'):
     o = ['(footprint %s (version %s) (generator "hfpa_gen") (generator_version "1.0") (layer "F.Cu")' % (q(name), FP_VERSION),
          '(descr %s) (tags %s)' % (q(descr), q(tags))]
     ef = '(effects (font (size 1 1) (thickness 0.15)))'
@@ -13,10 +13,14 @@ def _fp(name, descr, tags, pads, body, crt, ref_y, val_y, notes=(), fab=()):
     o.append('(property "Value" %s (at 0 %s 0) (layer "F.Fab") (uuid %s) %s)' % (q(name), val_y, q(uid('fp')), ef))
     for k in ('Datasheet', 'Description'):
         o.append('(property %s "" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid %s) %s)' % (q(k), q(uid('fp')), ef))
-    o.append('(attr smd)')
+    o.append('(attr %s)' % attr)
     x1, y1, x2, y2 = body
-    o.append('(fp_rect (start %s %s) (end %s %s) (stroke (width 0.12) (type solid)) (fill no) (layer "F.SilkS") (uuid %s))' % (
-        x1, y1, x2, y2, q(uid('fp'))))
+    if silk is True:
+        o.append('(fp_rect (start %s %s) (end %s %s) (stroke (width 0.12) (type solid)) (fill no) (layer "F.SilkS") (uuid %s))' % (
+            x1, y1, x2, y2, q(uid('fp'))))
+    for (lx1, ly1, lx2, ly2) in (silk if isinstance(silk, (list, tuple)) else ()):
+        o.append('(fp_line (start %s %s) (end %s %s) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid %s))' % (
+            lx1, ly1, lx2, ly2, q(uid('fp'))))
     o.append('(fp_rect (start %s %s) (end %s %s) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid %s))' % (
         x1, y1, x2, y2, q(uid('fp'))))
     for (fx1, fy1, fx2, fy2) in fab:
@@ -32,6 +36,8 @@ def _fp(name, descr, tags, pads, body, crt, ref_y, val_y, notes=(), fab=()):
     for num, x, y, w, h in pads:
         o.append('(pad %s smd roundrect (at %s %s) (size %s %s) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.2) (uuid %s))' % (
             q(num), x, y, w, h, q(uid('pad'))))
+    for r in raw:
+        o.append(r % q(uid('pad')))
     o.append('(embedded_fonts no))')
     return pretty('\n'.join(o))
 
@@ -128,6 +134,37 @@ def write_all(d):
             [('1', 0, 0, 2.0, 4.0), ('2', 5.08, 0, 2.0, 4.0)],
             (-1.5, -2.5, 6.58, 2.5), (-2.9, -19.9, 8.0, 2.8), 3.8, -12,
             fab=[(-2.51, -18.39, 7.59, -3.76), (-0.36, -3.76, 0.36, 2.0), (4.72, -3.76, 5.44, 2.0)]),
+        # rev L (spod PCB na plycie Cu 3 mm: zero miedzi innej niz GND na B.Cu, wszystko SMD).
+        # J4/J5: Wurth 7466005R (WP-SMBU REDCUBE SMT, gwint M5 przelotowy, 70 A), karta rev 001.004 s. 1:
+        # korpus O9 x 5 mm + kolnierz O6 x 1 mm w otworze NPTH O6,2; pole Cu O10 (pierscien 6,2..10).
+        'WE_REDCUBE_7466005R': _fp(
+            'WE_REDCUBE_7466005R', 'Zacisk SMD Wurth 7466005R (REDCUBE SMT, gwint M5 przelotowy, 70 A, 2,2 N*m). Pole Cu O10 '
+            'z otworem niemetalizowanym O6,2 na kolnierz (1 mm, nie wystaje pod PCB 1,6 mm). Sruba: wkrecenie max 5,5 mm '
+            'od gory zacisku (plyta Cu pod PCB). Wymiary: karta Wurth 7466005R rev 001.004 s. 1',
+            'wurth redcube smt m5 terminal power',
+            [], (-5.6, -5.6, 5.6, 5.6), (-5.75, -5.75, 5.75, 5.75), -6.8, 6.8,
+            fab=[(-4.5, -4.5, 4.5, 4.5)], attr='smd allow_soldermask_bridges',
+            raw=['(pad "1" smd circle (at 0 0) (size 10 10) (layers "F.Cu" "F.Mask") (uuid %s))',
+                 '(pad "" np_thru_hole circle (at 0 0) (size 6.2 6.2) (drill 6.2) (layers "*.Cu") (uuid %s))']),
+        # C48: Panasonic EEVFK1K471M (FK, K16: O18 x 16,5, A = B = 19,0), pola wg karty FK (10-Feb-26) s. 2,
+        # "Standard products", K16: a = 6,0 (przerwa), b = 7,9 (dlugosc), c = 2,5 (szerokosc). Pin 1 = (+).
+        'CP_Elec_18x16.5_Panasonic_K16': _fp(
+            'CP_Elec_18x16.5_Panasonic_K16', 'Elektrolit SMD Panasonic FK, rozmiar K16 (O18 x 16,5 mm, podstawa 19 x 19). '
+            'Pola wg karty FK s. 2: a = 6,0, b = 7,9, c = 2,5 mm. Pin 1 = (+)',
+            'capacitor electrolytic smd panasonic fk K16',
+            [('1', -6.95, 0, 7.9, 2.5), ('2', 6.95, 0, 7.9, 2.5)],
+            (-9.5, -9.5, 9.5, 9.5), (-11.4, -10.0, 11.4, 10.0), -10.8, 10.8,
+            notes=[('+', -10.6, -2.6)],
+            fab=[(-9.0, -9.0, 9.0, 9.0)],
+            silk=[(-9.6, -9.6, 9.6, -9.6), (-9.6, 9.6, 9.6, 9.6), (-9.6, -9.6, -9.6, -1.9), (-9.6, 1.9, -9.6, 9.6),
+                  (9.6, -9.6, 9.6, -1.9), (9.6, 1.9, 9.6, 9.6), (-9.6, -6.0, -6.0, -9.6)]),
+        # J3: pola pod przewody (+12V, PTT, GND) zamiast zacisku THT; przewod odciazony (opaska/klej).
+        'Wire_Pads_3x_SMD': _fp(
+            'Wire_Pads_3x_SMD', 'Pola SMD pod przylutowanie 3 przewodow (1 = +12V, 2 = PTT, 3 = GND), raster 5,08 mm; '
+            'przewody odciazyc (opaska/klej)', 'wire pads smd',
+            [('1', -5.08, 0, 3.0, 5.0), ('2', 0, 0, 3.0, 5.0), ('3', 5.08, 0, 3.0, 5.0)],
+            (-7.0, -3.0, 7.0, 3.0), (-7.5, -5.2, 7.5, 3.5), 4.6, 4.6,
+            notes=[('+12', -5.08, -4.0), ('PTT', 0, -4.0), ('GND', 5.08, -4.0)]),
         'Coax_Pigtail_Pads': _fp(
             'Coax_Pigtail_Pads', 'Pola pod przylutowanie kabla koncentrycznego: 1 = żyła, 2 = ekran (dwa pola)',
             'coax pigtail',

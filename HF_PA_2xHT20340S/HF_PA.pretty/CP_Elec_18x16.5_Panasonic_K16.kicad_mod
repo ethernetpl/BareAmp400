@@ -1,0 +1,195 @@
+(footprint "CP_Elec_18x16.5_Panasonic_K16"
+	(version 20241229)
+	(generator "hfpa_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Elektrolit SMD Panasonic FK, rozmiar K16 (O18 x 16,5 mm, podstawa 19 x 19). Pola wg karty FK s. 2: a = 6,0, b = 7,9, c = 2,5 mm. Pin 1 = (+)")
+	(tags "capacitor electrolytic smd panasonic fk K16")
+	(property "Reference" "REF**"
+		(at 0 -10.8 0)
+		(layer "F.SilkS")
+		(uuid "9563e61a-8e3f-5d2e-a6d7-c196d76be0a0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "CP_Elec_18x16.5_Panasonic_K16"
+		(at 0 10.8 0)
+		(layer "F.Fab")
+		(uuid "13d54636-9a99-51be-b852-bc1b74e9bd3c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "972319be-f6a1-5472-9a6b-c36cb260cf03")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "30237b06-b948-5449-afff-1ef02763c3bd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -9.6 -9.6)
+		(end 9.6 -9.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "df859515-706d-5ff7-9d8b-952418215037")
+	)
+	(fp_line
+		(start -9.6 9.6)
+		(end 9.6 9.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f27ad3b9-da96-5e0e-a4d7-1949b4204787")
+	)
+	(fp_line
+		(start -9.6 -9.6)
+		(end -9.6 -1.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "16738b82-4aaa-58ba-a8b2-df4b77362d02")
+	)
+	(fp_line
+		(start -9.6 1.9)
+		(end -9.6 9.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6e6666c8-4f8c-577a-9fcc-a4726ed6c971")
+	)
+	(fp_line
+		(start 9.6 -9.6)
+		(end 9.6 -1.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2f8451ef-5795-51c0-a71b-e0222d38ee39")
+	)
+	(fp_line
+		(start 9.6 1.9)
+		(end 9.6 9.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e63f6aa7-c9c8-5291-ab97-8b64b199f506")
+	)
+	(fp_line
+		(start -9.6 -6.0)
+		(end -6.0 -9.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a00bb069-3420-59e1-97e8-f44e1a9f4ec9")
+	)
+	(fp_rect
+		(start -9.5 -9.5)
+		(end 9.5 9.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "a01ac454-c229-5977-bbd6-114593fc0017")
+	)
+	(fp_rect
+		(start -9.0 -9.0)
+		(end 9.0 9.0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "1546fe94-bffc-54a1-858b-80fb59d54e6b")
+	)
+	(fp_rect
+		(start -11.4 -10.0)
+		(end 11.4 10.0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "40cc3bdd-79e9-5b3a-965e-3da1a7555b2d")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "a2e93160-75ad-5cdf-aff7-bf60ba3aa70b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "+"
+		(at -10.6 -2.6 0)
+		(layer "F.SilkS")
+		(uuid "d17d07b9-99af-50b4-856c-86be704a8dc0")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -6.95 0)
+		(size 7.9 2.5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "2b7eba20-736c-5e15-b25c-a2b2f6ef6f3e")
+	)
+	(pad "2" smd roundrect
+		(at 6.95 0)
+		(size 7.9 2.5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "864c7fcd-d474-5e52-9799-e9edc2cabb9f")
+	)
+	(embedded_fonts no)
+)

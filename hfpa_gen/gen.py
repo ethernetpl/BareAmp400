@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='K',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='L',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -31,8 +31,8 @@ FP_CP10 = 'Capacitor_SMD:CP_Elec_10x10.5'
 FP_TO247 = 'HF_PA:TO-247-3_Cutout'  # rev H: montaz w oknie PCB, pady SMD na nozki
 FP_SOD123 = 'Diode_SMD:D_SOD-123F'  # rev K: karta Diotec 1N4148W = SOD-123F
 FP_SMB = 'Diode_SMD:D_SMB'
-FP_POT = 'Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical'
-FP_M5 = 'MountingHole:MountingHole_5.3mm_M5_Pad'
+FP_POT = 'Potentiometer_SMD:Potentiometer_Bourns_3269W_Vertical'  # rev L: spod PCB na plycie Cu -> wszystko SMD
+FP_M5 = LIB + ':WE_REDCUBE_7466005R'  # rev L: zacisk SMD M5 (karta Wurth 7466005R)
 FP_HDR2 = 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical'
 FP_W4S = LIB + ':Wound_4Pad_Small'
 FP_W4L = LIB + ':Wound_4Pad_Large'
@@ -188,7 +188,8 @@ s.text('ZASILANIE DRENÓW: wspólne +50 V\n(osobne dławiki „A” / „B”)',
 
 # power entry
 for j_ref, net, y in (('J4', '+50V', 59), ('J5', 'GND', 62)):
-    j = s.part('Conn_Bolt', j_ref, net, 92, y, fp=FP_M5, Spec='zacisk M5 (Keystone / oczko), przewód ≥2,5 mm2')
+    j = s.part('Conn_Bolt', j_ref, net, 92, y, fp=FP_M5, MPN='Würth 7466005R',
+                Spec='rev L: zacisk SMD M5 REDCUBE, 70 A; oczko, przewód ≥2,5 mm2; śruba wkręcona max 5,5 mm (płyta Cu pod PCB)')
     fpos(j, (89.5, y - 0.5, 0, None), (89.5, y + 0.6, 0, None))
     s.wire(j.p('1'), (101 * U, y * U))
     if net == 'GND':
@@ -252,8 +253,8 @@ s.text('BALUN 1:1 (3 zw.) → 50 Ω', 134, 24, 1.5, True)
 
 # ======================================================================= BIAS + PTT
 J3 = s.part('Conn_01x03_R', 'J3', '+12V/PTT/GND', 5, 74,
-            fp='TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal',
-            Spec='1=+12V 2=PTT (zwierany do masy przy TX) 3=GND')
+            fp=LIB + ':Wire_Pads_3x_SMD',
+            Spec='rev L: pola SMD pod przewody; 1=+12V 2=PTT (zwierany do masy przy TX) 3=GND')
 fpos(J3, (4.5, 70.2, 0, None), (4.5, 71.4, 0, None))
 s.wire(J3.p('1'), (10 * U, 73 * U), (10 * U, 70 * U), (11 * U, 70 * U))  # rev G: D3 (polaryzacja) 11..14, dodana na końcu
 s.wire((14 * U, 70 * U), (24 * U, 70 * U))
@@ -263,8 +264,8 @@ s.wire(J3.p('3'), (9 * U, 75 * U), (9 * U, 77 * U))
 s.gnd((9 * U, 77 * U))
 C9 = s.part('C', 'C?', '330n', 19, 71.5, fp=FP_C0805, Spec='X7R 50 V; wejście L7805, CI = 0,33 uF wg karty (rev G)')
 s.gnd(C9.p('2'))
-U1 = s.part('L7805_TO220', 'U?', 'L7805CV', 27, 70, fp='Package_TO_SOT_THT:TO-220-3_Vertical', MPN='ST L7805CV',
-            Spec='TO-220; tab = GND (pin 2) podniesiony diodą w nóżce GND - NIE łączyć z masą/radiatorem bez izolacji')
+U1 = s.part('L7805_TO220', 'U?', 'L7805CD2T', 27, 70, fp='Package_TO_SOT_SMD:TO-263-2', MPN='ST L7805CD2T-TR',
+            Spec='rev L: D2PAK (karta ST s. 3: 1=IN, tab=GND, 3=OUT); tab = pin GND podniesiony diodą - pole tabu bez połączenia z masą')
 fpos(U1, (27, 66.6, 0, None), (27, 67.8, 0, None))
 D2 = s.part('D', 'D?', '1N4148W', 27, 74.5, rot=270, fp=FP_SOD123, MPN='Diotec 1N4148W (SOD-123F)',
             Spec='dioda w nóżce GND stabilizatora (Vout ok. 5,6 V)')
@@ -276,8 +277,8 @@ s.gnd(D2.p('1')); s.gnd(C10.p('2'))
 C11 = s.part('C', 'C?', '10n', 34, 71.5, fp=FP_C0805, Spec='X7R 50 V')
 C12 = s.part('C', 'C?', '10u', 37, 71.5, fp=FP_C1206, Spec='X7R 25 V 1206')
 s.gnd(C11.p('2')); s.gnd(C12.p('2'))
-Q3 = s.part('Q_PMOS_GDS', 'Q?', 'IRF9520N', 48, 71, rot=90, fp='Package_TO_SOT_THT:TO-220-3_Vertical', MPN='Infineon IRF9520NPBF',
-            Spec='P-MOSFET TO-220AB: 1=G 2=D 3=S; prąd obciążenia ok. 12 mA')
+Q3 = s.part('Q_PMOS_GDS', 'Q?', 'IRF9520NS', 48, 71, rot=90, fp='Package_TO_SOT_SMD:TO-263-2', MPN='Infineon IRF9520NSPBF',
+            Spec='rev L: P-MOSFET D2PAK (karta s. 8: 1=G, 2/tab=D, 3=S); prąd obciążenia ok. 12 mA')
 fpos(Q3, (48, 66.9, 0, None), (48, 68.0, 0, None))
 s.wire(U1.p('3'), Q3.p('3'))
 R14 = s.part('R', 'R?', '47k', 41, 71.5, fp=FP_R0805, Spec='0,125 W 0805; S-G, domyślnie wyłączony')
@@ -296,8 +297,8 @@ s.label('BIAS_RAIL', (51 * U, 70 * U))
 for side, x0 in (('A', XRV[0]), ('B', XRV[1])):
     RL = s.part('R', 'R?', '390', x0, 71.5, fp=FP_R0805,
                 Spec='0,125 W 0805; ogranicza max napięcie na suwaku do ok. 4,1 V (zabezpieczenie przy uruchomieniu)')
-    RV = s.part('R_Pot_Trim', 'RV?', '1k', x0, 74.5, fp=FP_POT, MPN='Bourns 3296W-1-102LF',
-                Spec='0,5 W cermet wieloobrotowy; ustawienie Iq ok. 0,6 A / tranzystor; zakres 0...4,1 V')
+    RV = s.part('R_Pot_Trim', 'RV?', '1k', x0, 74.5, fp=FP_POT, MPN='Bourns 3269W-1-102GLF',
+                Spec='rev L: SMD 0,25 W (85 °C) cermet 12 obr.; straty ok. 16 mW; ustawienie Iq ok. 0,6 A / tranzystor; zakres 0...4,1 V')
     fpos(RV, (x0 - 0.8, 74, 0, 'right'), (x0 - 0.8, 75.2, 0, 'right'))
     s.gnd(RV.p('3'))
     w = RV.p('2')
@@ -311,9 +312,9 @@ s.text('PTT zwarte do masy → %s załącza ok. 5,6 V na trymery RV1/RV2 → bra
        'Iq bez sterowania: oba trymery na minimum, potem RV1 (Q1) i RV2 (Q2); suma ok. 1,2 A.\n'
        '390 Ω nad trymerami ogranicza napięcie bramek do ok. 4,1 V (zabezpieczenie przy pierwszym uruchomieniu).' % (Q3.ref, R16.ref, R17.ref), 3, 84, 1.1)
 
-CB = s.part('C_Polarized', 'C?', '470u', 99, 60.5, fp='Capacitor_THT:CP_Radial_D18.0mm_P7.50mm',
-            Spec='elektrolit 470 uF 100 V, 105 °C, Ø18 mm, raster 7,5 mm (rev G, jak C15 470 uF w EVB HT20340S); ESR tłumi rezonans z przewodami',
-            MPN='do dobrania (etap fp)')
+CB = s.part('C_Polarized', 'C?', '470u', 99, 60.5, fp=LIB + ':CP_Elec_18x16.5_Panasonic_K16',
+            Spec='rev L: elektrolit SMD 470 uF 80 V (FK, K16 Ø18 x 16,5), 105 °C 2000 h, 917 mA; 55 V max = 69 % (jak C15 470 uF w EVB HT20340S); ESR tłumi rezonans z przewodami',
+            MPN='Panasonic EEVFK1K471M')
 # rev G: dioda zabezpieczająca przed odwrotną polaryzacją +12V (J3.1 -> anoda, katoda -> +12V)
 DP = s.part('D', 'D3', '1N4148W', 12.5, 70, rot=0, fp=FP_SOD123, MPN='Diotec 1N4148W (SOD-123F)',
             Spec='rev G: ochrona przed odwrotną polaryzacją +12V (prąd ok. 15 mA); karta Diotec: IFAV 150 mA, VRRM 100 V')
@@ -327,7 +328,7 @@ s.text('1. HT20340S nie ma wersji lustrzanej: Q1 i Q2 mają identyczne wyprowadz
        '    przy 40 MHz (karta katalogowa). Charakteryzowany od 10 MHz - sprawdzić pasma 160/80 m.\n'
        '3. TLT 1:4 przy 50 V: ok. 12,5 Ω d-d, moc nasycenia rzędu 340-370 W.\n'
        '4. Dreny Q1/Q2 są zwarte DC przez linie TLT (T3 → TLT_MID → T2) - oba dławiki zasilane ze wspólnej sieci +50V.\n'
-       '5. Tab L7805 (TO-220) = pin GND, podniesiony diodą %s - montować bez połączenia z masą.\n'
+       '5. Tab L7805 (D2PAK) = pin GND, podniesiony diodą %s - pole tabu bez połączenia z masą. Spód PCB: tylko GND (płyta Cu).\n'
        '6. Tłumik -4 dB (decyzja użytkownika): sterowanie max 12-15 W. Przy 20 W szczyt na bramce ok. +9,9 V (limit +10 V).' % D2.ref, 86, 73, 1.1)
 
 # ======================================================================= finalize & write

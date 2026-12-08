@@ -7,7 +7,7 @@
 	(title_block
 		(title "Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)")
 		(date "2026-12-08")
-		(rev "K")
+		(rev "L")
 		(company "")
 		(comment 1 "Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm")
 		(comment 2 "Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)")
@@ -5309,7 +5309,7 @@
 		)
 		(uuid "a696b560-c3e2-5195-a888-d237a377c3db")
 	)
-	(text "1. HT20340S nie ma wersji lustrzanej: Q1 i Q2 mają identyczne wyprowadzenia (1=G 2=S 3=D). Na PCB ułożyć je\n    obrócone o 180° względem siebie (symetria punktowa) albo obok siebie z równymi ścieżkami bramek i drenów.\n2. HT20340S: VGS -5...+10 V (ostrzej niż MRF300 po stronie ujemnej), Vdd 50 V (max 55 V), wzmocnienie ok. 32 dB\n    przy 40 MHz (karta katalogowa). Charakteryzowany od 10 MHz - sprawdzić pasma 160/80 m.\n3. TLT 1:4 przy 50 V: ok. 12,5 Ω d-d, moc nasycenia rzędu 340-370 W.\n4. Dreny Q1/Q2 są zwarte DC przez linie TLT (T3 → TLT_MID → T2) - oba dławiki zasilane ze wspólnej sieci +50V.\n5. Tab L7805 (TO-220) = pin GND, podniesiony diodą D1 - montować bez połączenia z masą.\n6. Tłumik -4 dB (decyzja użytkownika): sterowanie max 12-15 W. Przy 20 W szczyt na bramce ok. +9,9 V (limit +10 V)."
+	(text "1. HT20340S nie ma wersji lustrzanej: Q1 i Q2 mają identyczne wyprowadzenia (1=G 2=S 3=D). Na PCB ułożyć je\n    obrócone o 180° względem siebie (symetria punktowa) albo obok siebie z równymi ścieżkami bramek i drenów.\n2. HT20340S: VGS -5...+10 V (ostrzej niż MRF300 po stronie ujemnej), Vdd 50 V (max 55 V), wzmocnienie ok. 32 dB\n    przy 40 MHz (karta katalogowa). Charakteryzowany od 10 MHz - sprawdzić pasma 160/80 m.\n3. TLT 1:4 przy 50 V: ok. 12,5 Ω d-d, moc nasycenia rzędu 340-370 W.\n4. Dreny Q1/Q2 są zwarte DC przez linie TLT (T3 → TLT_MID → T2) - oba dławiki zasilane ze wspólnej sieci +50V.\n5. Tab L7805 (D2PAK) = pin GND, podniesiony diodą D1 - pole tabu bez połączenia z masą. Spód PCB: tylko GND (płyta Cu).\n6. Tłumik -4 dB (decyzja użytkownika): sterowanie max 12-15 W. Przy 20 W szczyt na bramce ok. +9,9 V (limit +10 V)."
 		(exclude_from_sim no)
 		(at 226.06 185.42 0)
 		(effects
@@ -9087,7 +9087,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_5.3mm_M5_Pad"
+		(property "Footprint" "HF_PA:WE_REDCUBE_7466005R"
 			(at 241.3 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -9120,7 +9120,18 @@
 				)
 			)
 		)
-		(property "Spec" "zacisk M5 (Keystone / oczko), przewód ≥2,5 mm2"
+		(property "MPN" "Würth 7466005R"
+			(at 241.3 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "rev L: zacisk SMD M5 REDCUBE, 70 A; oczko, przewód ≥2,5 mm2; śruba wkręcona max 5,5 mm (płyta Cu pod PCB)"
 			(at 241.3 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -9325,7 +9336,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_5.3mm_M5_Pad"
+		(property "Footprint" "HF_PA:WE_REDCUBE_7466005R"
 			(at 241.3 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -9358,7 +9369,18 @@
 				)
 			)
 		)
-		(property "Spec" "zacisk M5 (Keystone / oczko), przewód ≥2,5 mm2"
+		(property "MPN" "Würth 7466005R"
+			(at 241.3 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "rev L: zacisk SMD M5 REDCUBE, 70 A; oczko, przewód ≥2,5 mm2; śruba wkręcona max 5,5 mm (płyta Cu pod PCB)"
 			(at 241.3 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -12549,7 +12571,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal"
+		(property "Footprint" "HF_PA:Wire_Pads_3x_SMD"
 			(at 20.32 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -12582,7 +12604,7 @@
 				)
 			)
 		)
-		(property "Spec" "1=+12V 2=PTT (zwierany do masy przy TX) 3=GND"
+		(property "Spec" "rev L: pola SMD pod przewody; 1=+12V 2=PTT (zwierany do masy przy TX) 3=GND"
 			(at 20.32 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -13028,7 +13050,7 @@
 				)
 			)
 		)
-		(property "Value" "L7805CV"
+		(property "Value" "L7805CD2T"
 			(at 76.2 172.212 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13038,7 +13060,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
+		(property "Footprint" "Package_TO_SOT_SMD:TO-263-2"
 			(at 76.2 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -13071,7 +13093,7 @@
 				)
 			)
 		)
-		(property "MPN" "ST L7805CV"
+		(property "MPN" "ST L7805CD2T-TR"
 			(at 76.2 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -13082,7 +13104,7 @@
 				)
 			)
 		)
-		(property "Spec" "TO-220; tab = GND (pin 2) podniesiony diodą w nóżce GND - NIE łączyć z masą/radiatorem bez izolacji"
+		(property "Spec" "rev L: D2PAK (karta ST s. 3: 1=IN, tab=GND, 3=OUT); tab = pin GND podniesiony diodą - pole tabu bez połączenia z masą"
 			(at 76.2 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -13814,7 +13836,7 @@
 				)
 			)
 		)
-		(property "Value" "IRF9520N"
+		(property "Value" "IRF9520NS"
 			(at 129.54 172.72 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13824,7 +13846,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
+		(property "Footprint" "Package_TO_SOT_SMD:TO-263-2"
 			(at 129.54 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -13857,7 +13879,7 @@
 				)
 			)
 		)
-		(property "MPN" "Infineon IRF9520NPBF"
+		(property "MPN" "Infineon IRF9520NSPBF"
 			(at 129.54 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -13868,7 +13890,7 @@
 				)
 			)
 		)
-		(property "Spec" "P-MOSFET TO-220AB: 1=G 2=D 3=S; prąd obciążenia ok. 12 mA"
+		(property "Spec" "rev L: P-MOSFET D2PAK (karta s. 8: 1=G, 2/tab=D, 3=S); prąd obciążenia ok. 12 mA"
 			(at 129.54 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -14395,7 +14417,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical"
+		(property "Footprint" "Potentiometer_SMD:Potentiometer_Bourns_3269W_Vertical"
 			(at 152.4 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -14428,7 +14450,7 @@
 				)
 			)
 		)
-		(property "MPN" "Bourns 3296W-1-102LF"
+		(property "MPN" "Bourns 3269W-1-102GLF"
 			(at 152.4 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -14439,7 +14461,7 @@
 				)
 			)
 		)
-		(property "Spec" "0,5 W cermet wieloobrotowy; ustawienie Iq ok. 0,6 A / tranzystor; zakres 0...4,1 V"
+		(property "Spec" "rev L: SMD 0,25 W (85 °C) cermet 12 obr.; straty ok. 16 mW; ustawienie Iq ok. 0,6 A / tranzystor; zakres 0...4,1 V"
 			(at 152.4 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -14836,7 +14858,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical"
+		(property "Footprint" "Potentiometer_SMD:Potentiometer_Bourns_3269W_Vertical"
 			(at 185.42 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -14869,7 +14891,7 @@
 				)
 			)
 		)
-		(property "MPN" "Bourns 3296W-1-102LF"
+		(property "MPN" "Bourns 3269W-1-102GLF"
 			(at 185.42 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -14880,7 +14902,7 @@
 				)
 			)
 		)
-		(property "Spec" "0,5 W cermet wieloobrotowy; ustawienie Iq ok. 0,6 A / tranzystor; zakres 0...4,1 V"
+		(property "Spec" "rev L: SMD 0,25 W (85 °C) cermet 12 obr.; straty ok. 16 mW; ustawienie Iq ok. 0,6 A / tranzystor; zakres 0...4,1 V"
 			(at 185.42 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -15186,7 +15208,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D18.0mm_P7.50mm"
+		(property "Footprint" "HF_PA:CP_Elec_18x16.5_Panasonic_K16"
 			(at 259.08 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -15219,7 +15241,7 @@
 				)
 			)
 		)
-		(property "Spec" "elektrolit 470 uF 100 V, 105 °C, Ø18 mm, raster 7,5 mm (rev G, jak C15 470 uF w EVB HT20340S); ESR tłumi rezonans z przewodami"
+		(property "Spec" "rev L: elektrolit SMD 470 uF 80 V (FK, K16 Ø18 x 16,5), 105 °C 2000 h, 917 mA; 55 V max = 69 % (jak C15 470 uF w EVB HT20340S); ESR tłumi rezonans z przewodami"
 			(at 259.08 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -15230,7 +15252,7 @@
 				)
 			)
 		)
-		(property "MPN" "do dobrania (etap fp)"
+		(property "MPN" "Panasonic EEVFK1K471M"
 			(at 259.08 153.67 0)
 			(hide yes)
 			(show_name no)

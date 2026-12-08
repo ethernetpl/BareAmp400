@@ -118,7 +118,7 @@ T("GND", 3.0, (233.0, 63.0), (247.0, 63.0), (247.0, 59.0))        # T4.4 (ekran)
 YT = 9.0
 XS = 207.0
 YB = 107.0
-T("+50V", 10.0, (XS, YT), (236.0, YT))
+T("+50V", 10.0, (XS, YT), (227.5, YT))           # rev L: konczy sie 0,4 mm przed otworem NPTH J4 (O6,2)
 T("+50V", 6.0, (128.0, YT), (XS, YT))
 T("+50V", 6.0, (XS, YT), (XS, YB), (128.0, YB))
 for x in (135.525, 141.525):                        # C13.1 / C14.1 (+50V) i C15.2 / C16.2 (lustro)
@@ -141,7 +141,8 @@ def mirror_rect(r):
 # D_B: Q2.3 i C50 sa PRZESUNIECIEM polowki A (C50 pod Q2, jak C49 pod Q1), a dojscie do T3.3
 # jest LUSTREM (L2 i T3.3 lustrzane wzgledem y = 58). Odleglosci Q.D-C, Q.D-L, Q.D-T rowne.
 ZONE_DB = [(87.7, 35.0 + PL.DY, 102.6, 45.3 + PL.DY)] + [mirror_rect(r) for r in ZONE_DA[1:]]
-ZONES = [("/D_A", ZONE_DA, 2), ("/D_B", ZONE_DB, 2)]
+ZONES = [("/D_A", ZONE_DA, 2), ("/D_B", ZONE_DB, 2),
+         ("+50V", [(226.0, YT - 5.0, 236.0, YT + 5.0)], 2)]   # rev L: szyna 10 mm -> pole O10 J4 (pelna szerokosc)
 
 # Sieci malej mocy do routera (kolejnosc ma znaczenie: najdluzsze najpierw)
 SMALL_NETS = ["Net-(D3-A)", "+12V", "Net-(D1-A)", "/PTT", "Net-(D2-A)", "Net-(Q3-G)", "/V_BIAS_IN",
@@ -527,7 +528,8 @@ def gnd_via_clusters(ctx, log=print):
 
 
 def mask_opening_spreader(board, P):
-    """Runda 5 (S-2): otwarcie maski B.Mask nad rozpraszaczem (wykonczenie ENIG, decyzja uzytkownika)."""
+    """Runda 5 (S-2): otwarcie maski B.Mask nad rozpraszaczem (wykonczenie ENIG, decyzja uzytkownika).
+    rev L: PL.SPREADER = cala plytka (plyta Cu 3 mm pod calym PCB), wiec B.Cu = tylko GND."""
     x0, y0, x1, y1 = PL.SPREADER
     s = pcbnew.PCB_SHAPE(board)
     s.SetShape(pcbnew.SHAPE_T_RECT)
@@ -537,6 +539,19 @@ def mask_opening_spreader(board, P):
     s.SetWidth(0)
     s.SetLayer(pcbnew.B_Mask)
     board.Add(s)
+
+
+def gnd_vias_power_return(ctx, ref="J5", radii=(6.3, 7.6), n=12):
+    """rev L: J5 (GND, 20 A) to zacisk SMD na F.Cu: dwa pierscienie przelotek do B.Cu / plyty Cu wokol pola O10."""
+    fp = PL.P[ref]
+    cx, cy = fp[0], fp[1]
+    k = 0
+    for i, rad in enumerate(radii):
+        for a in range(n):
+            ang = 2 * math.pi * (a + 0.5 * i) / n
+            ctx.via("GND", cx + rad * math.cos(ang), cy + rad * math.sin(ang))
+            k += 1
+    return k
 
 
 def gnd_vias_at_pads(ctx, log=print):
@@ -653,6 +668,7 @@ def route(board, P, log=print):
         errs.append(f"router: nie poprowadzono {net}")
     # masa: przelotki przy padach, zszywanie, strefy GND
     n_cl = gnd_via_clusters(ctx, log=log)
+    n_cl += gnd_vias_power_return(ctx)
     n_pad = gnd_vias_at_pads(ctx, log=log)
     n_st = stitching(ctx)
     log(f"routing: przelotki GND w skupiskach {n_cl}, przy padach {n_pad}, zszywajace {n_st}")

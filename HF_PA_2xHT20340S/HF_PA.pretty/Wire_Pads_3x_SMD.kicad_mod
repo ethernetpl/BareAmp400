@@ -1,0 +1,154 @@
+(footprint "Wire_Pads_3x_SMD"
+	(version 20241229)
+	(generator "hfpa_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Pola SMD pod przylutowanie 3 przewodow (1 = +12V, 2 = PTT, 3 = GND), raster 5,08 mm; przewody odciazyc (opaska/klej)")
+	(tags "wire pads smd")
+	(property "Reference" "REF**"
+		(at 0 4.6 0)
+		(layer "F.SilkS")
+		(uuid "78fb253e-774e-5b69-bc86-620aad506897")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Wire_Pads_3x_SMD"
+		(at 0 4.6 0)
+		(layer "F.Fab")
+		(uuid "d3cbcfef-97cf-5efa-8cfe-f2d896c63535")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "449984ac-6b15-511c-acc3-287217ebfc5d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d516fb9b-b004-5ac9-a950-437ab97ee5c1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -7.0 -3.0)
+		(end 7.0 3.0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "e39d9e2e-53e0-5014-940f-940ddfaaa10d")
+	)
+	(fp_rect
+		(start -7.0 -3.0)
+		(end 7.0 3.0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "f429dee8-d262-50fd-8296-83a3a6e924e0")
+	)
+	(fp_rect
+		(start -7.5 -5.2)
+		(end 7.5 3.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "7d62d9da-22e6-5c86-9208-dfac57307e6d")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "9c348c77-6382-5bd1-bcdb-96c5321011db")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "+12"
+		(at -5.08 -4.0 0)
+		(layer "F.SilkS")
+		(uuid "c077a60f-73b3-5744-bbe3-f4db2c4bfca0")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "PTT"
+		(at 0 -4.0 0)
+		(layer "F.SilkS")
+		(uuid "13d9b440-86d3-5a15-97e6-9b779090d0af")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GND"
+		(at 5.08 -4.0 0)
+		(layer "F.SilkS")
+		(uuid "0829fec6-f333-5481-95d1-9a7750d5e426")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -5.08 0)
+		(size 3.0 5.0)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "6fd1b129-7f1d-52fb-9330-33c0a157e3a3")
+	)
+	(pad "2" smd roundrect
+		(at 0 0)
+		(size 3.0 5.0)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "91df4739-1530-57e1-ac4e-ed1745da1914")
+	)
+	(pad "3" smd roundrect
+		(at 5.08 0)
+		(size 3.0 5.0)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "4f245905-71ba-557c-997d-b27a26b9972a")
+	)
+	(embedded_fonts no)
+)

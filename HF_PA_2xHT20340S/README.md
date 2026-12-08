@@ -59,10 +59,28 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
 | `HF_PA_2xHT20340S.kicad_pro` | projekt: otwórz w KiCad 10 |
 | `HF_PA_2xHT20340S.kicad_sch` | schemat, 1 arkusz A3 |
 | `HF_PA.kicad_sym`, `sym-lib-table` | symbole projektu (HT20340S, TLT, L7805, IRF9520N …) |
-| `HF_PA.pretty/`, `fp-lib-table` | footprinty: T1 (`Binocular_4Pad_26x15`), linie TLT T2–T3 (`Coax_Core_2643102002`), balun T4 (`Coax_Balun_2x2643102002`), dławiki L1/L2 (`Wound_2Pad_Large`), pigtail wejścia/wyjścia (`Coax_Pigtail_Pads`); od rev K nieużywane: `Wound_4Pad_Small`, `Coax_Line_4Pad`, `Coax_Sleeve_39x22` |
+| `HF_PA.pretty/`, `fp-lib-table` | footprinty: T1 (`Binocular_4Pad_26x15`), linie TLT T2–T3 (`Coax_Core_2643102002`), balun T4 (`Coax_Balun_2x2643102002`), dławiki L1/L2 (`Wound_2Pad_Large`), pigtail wejścia/wyjścia (`Coax_Pigtail_Pads`); rev L: J4/J5 (`WE_REDCUBE_7466005R`), C48 (`CP_Elec_18x16.5_Panasonic_K16`), J3 (`Wire_Pads_3x_SMD`); od rev K nieużywane: `Wound_4Pad_Small`, `Coax_Line_4Pad`, `Coax_Sleeve_39x22` |
 | `HF_PA_2xHT20340S_BOM.csv` | BOM (separator `;`): wartość, footprint, specyfikacja, przykładowy MPN |
 | `podglad_schematu.png` | podgląd poglądowy (własny render, nie eksport z KiCad) |
 
+
+## Rev. L (2026-12-08, spód PCB na płycie Cu: wszystko SMD)
+Decyzja użytkownika: płyta miedziana 3 mm pod CAŁĄ płytką (252 × 120 mm), przez termopastę na dużym radiatorze. Spód
+PCB jest więc płaski i w całości GND (B.Cu tylko masa, maska B otwarta na całym spodzie, ENIG). Wszystkie elementy
+THT innych sieci przeszły na SMD (karty w `review/datasheets/`, wyprowadzenia sprawdzone z rysunków kart):
+* J4/J5: Würth 7466005R (REDCUBE SMT, gwint M5 przelotowy, 70 A, 2,2 N·m), footprint `WE_REDCUBE_7466005R`: pole Cu Ø10
+  z otworem NPTH Ø6,2 na kołnierz (1 mm, nie wystaje pod PCB 1,6 mm). **Śruba wkręcona max 5,5 mm od góry zacisku**;
+  pod J4 (+50 V) w płycie Cu otwór ok. Ø12 mm. Reguła DRC w `HF_PA_2xHT20340S.kicad_dru`: otwór NPTH leży w polu
+  (odstęp 0 zamierzony). J5 (powrót 20 A) ma 24 przelotki GND w dwóch pierścieniach.
+* C48: Panasonic EEVFK1K471M (FK, 470 µF / 80 V, Ø18 × 16,5, 917 mA), footprint `CP_Elec_18x16.5_Panasonic_K16`
+  (pola wg karty FK s. 2: 7,9 × 2,5 mm, przerwa 6,0). 55 V max / 80 V = 69 %. Alternatywa 100 V: EEVFK2A331M (330 µF).
+* U1: ST L7805CD2T-TR (D²PAK, `TO-263-2`): 1 = IN, tab = GND regulatora (podniesiony diodą D1, nie masa płytki), 3 = OUT.
+* Q3: Infineon IRF9520NSPBF (D²PAK, `TO-263-2`): 1 = G, tab = D, 3 = S (karta s. 8).
+* RV1/RV2: Bourns 3269W-1-102GLF (SMD, 0,25 W przy 85 °C; straty ok. 16 mW), `Potentiometer_Bourns_3269W_Vertical`.
+* J3: pola SMD pod 3 przewody (`Wire_Pads_3x_SMD`, 1 = +12V, 2 = PTT, 3 = GND); przewody odciążyć.
+* Netlista bez zmian (33 sieci, identical), ERC 0. PCB (generator otwarty za zgodą użytkownika): +4 otwory M3 docisku
+  w prawej części (H11–H14), szyna +50 V kończy się 0,4 mm przed otworem J4 i łączy z polem strefą 10 mm.
+  DRC 0 błędów / 0 nieprowadzonych / parity 0, 5 ostrzeżeń sitodruku (jak w rev K); `review/pcb_check_revL.md`: 14 OK, 3 uwagi, 0 błędów.
 
 ## Rev. K (2026-12-08, rdzenie wg Forte 600)
 Rdzenie i rezerwacje miejsca przyjęte z projektu Forte 600 (SP6GK, `knowledge_base/Forte-600-HF-RF-Amplifier`, praca

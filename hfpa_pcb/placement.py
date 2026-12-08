@@ -6,7 +6,8 @@ Strona: "F" (wszystko na wierzchu; B.Cu = masa dociskana do rozpraszacza).
 
 Decyzje uzytkownika (2026-12-06): plytka 200x120 mm (rev K, 2026-12-08: 252x120 mm, rdzenie wg Forte 600), 2 warstwy, 70 um; Q1/Q2 i R1-R3 w oknach
 wycietych w PCB, taby na miedzianym rozpraszaczu pod plytka; J1 lewa krawedz, J2 prawa strona,
-J3 i zasilanie na krawedziach; 4x M3 w narozach + otwory rozpraszacza; THT na wierzchu.
+J3 i zasilanie na krawedziach; 4x M3 w narozach + otwory rozpraszacza.
+rev L (2026-12-08): plyta Cu 3 mm pod CALA plytka + radiator -> wszystko SMD, na B.Cu tylko GND, maska B otwarta wszedzie.
 
 Przeplyw sygnalu od lewej do prawej:
 J1 -> R1..R3 (okno) -> T1 -> siec bramek -> Q1/Q2 (okna) -> T2/T3 -> banki C17..C40 -> T4 -> J2.
@@ -90,7 +91,7 @@ P = {
     # --- zasilanie +50 V (prawy gorny rog) ---
     "J4": (236.0, 9.0, 0, "F"),
     "J5": (236.0, 26.0, 0, "F"),
-    "C48": (207.0, 24.0, 0, "F"),        # pin 1 (+) na pionowej szynie +50V x = 207, pin 2 (GND) x = 214,5
+    "C48": (213.95, 24.0, 0, "F"),       # rev L: SMD K16, pin 1 (+) x = 207 na pionowej szynie +50V, pin 2 (GND) x = 220,9
 
     # --- bias i PTT (lewy dolny rog, poza rozpraszaczem) ---
     "J3": (16.0, 113.0, 0, "F"),
@@ -130,7 +131,7 @@ _bank(35, BANK_X, 2 * AXIS - BANK_Y - 5.0)
 _bank(29, BANK_X, 2 * AXIS - BANK_Y)
 
 # Oznaczenia przeniesione z sitodruku na F.Fab (gesty bank, opis bloku na sitodruku).
-HIDE_REF = {f"C{i}" for i in range(17, 41)} | {f"H{i}" for i in range(1, 11)}
+HIDE_REF = {f"C{i}" for i in range(17, 41)} | {f"H{i}" for i in range(1, 21)}
 BANK_LABELS = [("C17-C22 / C23-C28", BANK_X + 9.0, BANK_Y - 4.5),
                ("C35-C40 / C29-C34", BANK_X + 9.0, 2 * AXIS - BANK_Y + 4.5)]
 
@@ -144,13 +145,15 @@ WINDOWS = [
 ]
 
 # Rozpraszacz miedziany pod plytka (tylko rysunek na Dwgs.User; B.Cu = masa dociskana).
-SPREADER = (22.0, 4.0, 106.0, 92.0)  # R3-002: obejmuje Q2, C50; sruby >= 4 mm od krawedzi
+SPREADER = (0.0, 0.0, BOARD_W, BOARD_H)  # rev L: plyta Cu 3 mm pod cala plytka (decyzja uzytkownika 2026-12-08)
 
 # Otwory montazowe (footprint tylko na plytce, pad = GND): naroza + sruby rozpraszacza.
 HOLES = {
     "H1": (4.0, 4.0), "H2": (BOARD_W - 4.0, 4.0), "H3": (4.0, 116.0), "H4": (BOARD_W - 4.0, 116.0),
     "H5": (28.0, 12.0), "H6": (68.0, 12.0), "H7": (98.0, 12.0),
     "H8": (70.0, 32.0), "H9": (28.0, 72.0), "H10": (65.0, 79.0),  # H10 poza korytarzem D_B (R3-005)
+    # rev L: docisk plyty Cu takze w prawej czesci plytki (miedzy T2/T3 a T4, pod bankami, przy krawedziach)
+    "H11": (175.0, AXIS), "H12": (200.0, 41.0), "H13": (225.0, 111.0), "H14": (150.0, 114.5),
 }
 HOLE_FP = "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
 

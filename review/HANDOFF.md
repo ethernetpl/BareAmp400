@@ -13,8 +13,14 @@ Generator otwarty ponownie za zgodą użytkownika (płytka bez jego zmian). Rdze
 L1/L2 leżą teraz poziomo przy górnej i dolnej krawędzi (nad T2, pod T3), banki C17–C40 na x 166–184, T4 obrócony o 90°
 (wejścia z lewej na y 53/63, wyjścia z prawej), J4/J5/C48 w prawym górnym rogu, J2 przy prawej krawędzi.
 
+## Rev L (2026-12-08): spód na płycie Cu, wszystko SMD
+Generator otwarty ponownie za zgodą użytkownika. Płyta Cu 3 mm pod całą płytką: J4/J5 → Würth 7466005R (SMD M5),
+C48 → Panasonic EEVFK1K471M (SMD), U1 → L7805CD2T i Q3 → IRF9520NS (D²PAK), RV1/RV2 → Bourns 3269W, J3 → pola SMD.
+Maska B.Mask otwarta na CAŁYM spodzie (było: tylko nad rozpraszaczem), 4 nowe otwory M3 (H11–H14). Szczegóły: README projektu, „Rev. L”.
+**Mechanika do zrobienia:** w płycie Cu otwór ok. Ø12 mm pod J4 (+50 V); śruby J4/J5 wkręcone max 5,5 mm od góry zacisku.
+
 ## Stan
-- Schemat rev K: 79 elementów, 33 sieci, ERC 0.
+- Schemat rev L: 79 elementów, 33 sieci, ERC 0.
 - PCB 252 × 120 mm, 2 warstwy, miedź 70 µm (2 oz), FR-4 1,6 mm, PCBWay.
 - DRC: 0 błędów, 0 nieprowadzonych połączeń, zgodność ze schematem. 5 ostrzeżeń sitodruku (oznaczenia H1/H2/L1 przy
   krawędzi, C42/D1, R9/H10), bez wpływu na działanie.
@@ -24,7 +30,7 @@ L1/L2 leżą teraz poziomo przy górnej i dolnej krawędzi (nad T2, pod T3), ban
 - **Masa:** B.Cu = jedna strefa GND (96,7 % płytki bez okien, 1 wyspa), bez żadnej innej miedzi. F.Cu: strefa GND
   o najniższym priorytecie. Przelotki GND 0,8/0,4 mm: siatka zszywająca 5 mm (459, poza courtyardami rdzeni), przy każdym padzie SMD GND (19),
   skupiska przy źródłach Q1/Q2 (po 8: 4 w padzie S, 4 obok) i przy padach GND C49/C50 (po 4).
-- **Maska B.Mask otwarta nad całym rozpraszaczem** (x 22–106, y 4–92 mm, współrzędne płytki): goła miedź GND dociskana
+- **Maska B.Mask otwarta na całym spodzie** (rev L; wcześniej x 22–106, y 4–92 mm): goła miedź GND dociskana
   do rozpraszacza. **Wykończenie: ENIG** (płaskie; HASL daje nierówną powierzchnię styku). Zaznacz ENIG w zamówieniu.
 - **Dreny (rev K):** strefy D_A/D_B (Q.D, C49/C50, dojście do T2.1/T3.3), korytarze do drugiej linii Guanelli po 53,4 mm
   (5 mm; D_A z lewej strony padów x = 106,3, D_B pod rdzeniami x = 119,7), ścieżki 3,5 mm do L1.1/L2.1 (25,5 mm).

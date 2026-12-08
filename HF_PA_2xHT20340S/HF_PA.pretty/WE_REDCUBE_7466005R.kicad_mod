@@ -1,0 +1,124 @@
+(footprint "WE_REDCUBE_7466005R"
+	(version 20241229)
+	(generator "hfpa_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Zacisk SMD Wurth 7466005R (REDCUBE SMT, gwint M5 przelotowy, 70 A, 2,2 N*m). Pole Cu O10 z otworem niemetalizowanym O6,2 na kolnierz (1 mm, nie wystaje pod PCB 1,6 mm). Sruba: wkrecenie max 5,5 mm od gory zacisku (plyta Cu pod PCB). Wymiary: karta Wurth 7466005R rev 001.004 s. 1")
+	(tags "wurth redcube smt m5 terminal power")
+	(property "Reference" "REF**"
+		(at 0 -6.8 0)
+		(layer "F.SilkS")
+		(uuid "b7ed0e83-6065-5809-951c-5b6bde146d13")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "WE_REDCUBE_7466005R"
+		(at 0 6.8 0)
+		(layer "F.Fab")
+		(uuid "1f36769d-8691-53c8-be5e-12307f76c892")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0860426f-546e-55eb-86f2-c80efdd55f2f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b8a59881-2080-593b-9d0a-c587d4b663bd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd allow_soldermask_bridges)
+	(fp_rect
+		(start -5.6 -5.6)
+		(end 5.6 5.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "c9fd75f9-abeb-5b64-9d22-aa34252094d3")
+	)
+	(fp_rect
+		(start -5.6 -5.6)
+		(end 5.6 5.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "3093af98-81d9-51f7-bb9d-29e6bc8a70bb")
+	)
+	(fp_rect
+		(start -4.5 -4.5)
+		(end 4.5 4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "488f4d85-fb30-5e0e-bd98-7acf7d44b8d0")
+	)
+	(fp_rect
+		(start -5.75 -5.75)
+		(end 5.75 5.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "f5e8e751-d8cb-5463-acbf-aee2a25133e9")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "b174afb9-ae7f-5781-acb8-91ed31d2425d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd circle
+		(at 0 0)
+		(size 10 10)
+		(layers "F.Cu" "F.Mask")
+		(uuid "bb8ce776-d5e8-50a9-b986-07ad6f2c487d")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 6.2 6.2)
+		(drill 6.2)
+		(layers "*.Cu")
+		(uuid "81000058-34d2-55d1-a4f9-5c78cd257944")
+	)
+	(embedded_fonts no)
+)
