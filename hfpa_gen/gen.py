@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='J2',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='K',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -29,7 +29,7 @@ FP_C1206 = 'Capacitor_SMD:C_1206_3216Metric'
 FP_C1210 = 'Capacitor_SMD:C_1210_3225Metric'
 FP_CP10 = 'Capacitor_SMD:CP_Elec_10x10.5'
 FP_TO247 = 'HF_PA:TO-247-3_Cutout'  # rev H: montaz w oknie PCB, pady SMD na nozki
-FP_SOD123 = 'Diode_SMD:D_SOD-123'
+FP_SOD123 = 'Diode_SMD:D_SOD-123F'  # rev K: karta Diotec 1N4148W = SOD-123F
 FP_SMB = 'Diode_SMD:D_SMB'
 FP_POT = 'Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical'
 FP_M5 = 'MountingHole:MountingHole_5.3mm_M5_Pad'
@@ -39,7 +39,11 @@ FP_W4L = LIB + ':Wound_4Pad_Large'
 FP_W2 = LIB + ':Wound_2Pad_Large'
 FP_COAXL = LIB + ':Coax_Line_4Pad'
 FP_COAX = LIB + ':Coax_Pigtail_Pads'
-FP_SLEEVE = LIB + ':Coax_Sleeve_39x22'  # rev I: T4 na jednej tulei OD 39 x 22 mm
+FP_SLEEVE = LIB + ':Coax_Sleeve_39x22'  # rev I (nieuzywany od rev K)
+# rev K: rdzenie i rezerwacje miejsca wg Forte 600 (SP6GK); karty Fair-Rite w review/datasheets/
+FP_BINO = LIB + ':Binocular_4Pad_26x15'
+FP_CORE = LIB + ':Coax_Core_2643102002'
+FP_BALUN = LIB + ':Coax_Balun_2x2643102002'
 
 # ======================================================================= RF INPUT + ATTENUATOR
 YA, YB, YM = 30, 46, 38
@@ -77,8 +81,8 @@ for p in (R1, R3):
     s.gnd(p.p('2'))
 s.wire(J1.p('1'), R2.p('1'))
 s.label('RF_IN', (8 * U, 36 * U))
-T1 = s.part('Transformer_1P_1S', 'T?', 'TLT 4:1', 26, 38, fp=FP_W4S,
-            Spec='TLT 4:1 (50 -> 12,5 ohm) na rdzeniu dwuotworowym mat. 43 (np. Fair-Rite 2843002402 / BN-43-202)',
+T1 = s.part('Transformer_1P_1S', 'T?', 'TLT 4:1', 26, 38, fp=FP_BINO,
+            Spec='TLT 4:1 (50 -> 12,5 ohm) na rdzeniu dwuotworowym Fair-Rite 2843000302 (BN43-302, mat. 43, 13,3 x 10,3 x 7,5 mm; rdzeń wejściowy Forte 600) (rev K)',
             MPN='nawijany')
 fpos(T1, (26, 34.2, 0, None), (26, 42.3, 0, None))
 s.wire(R2.p('2'), T1.p('1'))
@@ -197,10 +201,10 @@ s.text('UWAGA: tylko JEDEN zasilacz 50 V.\nDreny Q1/Q2 są zwarte DC przez T2/T3
 
 # ======================================================================= OUTPUT TLT 1:4 (Guanella, 2 lines)
 XT = 110
-T2 = s.part('TLT_Line', 'T?', 'TLT 1:4 linia 1', XT, 26, fp=FP_COAXL,
-            Spec='3 zw. linii Z0=25 ohm (kabel 25 ohm lub 2x50 ohm równolegle) na rdzeniu dwuotworowym mat. 61/43; Guanella 1:4: wejścia równolegle, wyjścia szeregowo',
+T2 = s.part('TLT_Line', 'T?', 'TLT 1:4 linia 1', XT, 26, fp=FP_CORE,
+            Spec='5 zw. kabla 25 ohm PTFE (RG316-25) na 1 rdzeniu Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm), jak TLT 1:4 w Forte 600 (rev K); Guanella 1:4: wejścia równolegle, wyjścia szeregowo',
             MPN='nawijany')
-T3 = s.part('TLT_Line', 'T?', 'TLT 1:4 linia 2', XT, 50, fp=FP_COAXL, Spec='jak T2', MPN='nawijany')
+T3 = s.part('TLT_Line', 'T?', 'TLT 1:4 linia 2', XT, 50, fp=FP_CORE, Spec='jak T2', MPN='nawijany')
 fpos(T3, (XT, 47.4, 0, None), (XT, 53.4, 0, None))
 for T in (T2, T3):
     stub_label(T.p('1'), 'D_A', dx=-2, ang=180)
@@ -208,7 +212,7 @@ for T in (T2, T3):
 s.wire(T2.p('4'), T3.p('2'))
 s.label('TLT_MID', (113 * U, 38 * U))
 s.text('UWAGA: zwarcie DC drenów\nD_A → T3 → TLT_MID → T2 → D_B\n→ wspólne +50V (nie rozdzielać)', 100.5, 34.5, 1.0, True)
-s.text('TLT WYJŚCIOWY 1:4 (Guanella, 2 linie, 3 zw.)\n12,5 Ω d-d → 50 Ω sym.', 101, 10, 1.5, True)
+s.text('TLT WYJŚCIOWY 1:4 (Guanella, 2 linie, 5 zw.)\n12,5 Ω d-d → 50 Ω sym.', 101, 10, 1.5, True)
 
 # DC blocking banks 12 x 10n each, 2 rows of 6
 XB0 = 117
@@ -232,8 +236,8 @@ s.label('OUT_A', (XC * U, 32 * U))
 s.label('OUT_B', (XC * U, 44 * U))
 s.text('BLOKADA DC\n%s-%s, %s-%s:\n10 nF C0G 630 V' % (bank[0], bank[11], bank[12], bank[23]), 117, 19, 1.1, True)
 
-T4 = s.part('TLT_Line', 'T?', 'Balun 1:1', 137, 38, fp=FP_SLEEVE,
-            Spec='3 zw. kabla koncentrycznego PTFE (RG316/RG142) przez 1 tuleję mat. 43 OD 39 x 22 mm, otwór 16,5 mm (rev I), leżąca', MPN='nawijany')
+T4 = s.part('TLT_Line', 'T?', 'Balun 1:1', 137, 38, fp=FP_BALUN,
+            Spec='2 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) obok siebie, jak balun Forte 600 (rev K)', MPN='nawijany')
 fpos(T4, (137, 34.6, 0, None), (137, 41.6, 0, None))
 s.wire((XC * U, 37 * U), T4.p('1'))
 s.wire((XC * U, 39 * U), T4.p('3'))
@@ -262,7 +266,7 @@ s.gnd(C9.p('2'))
 U1 = s.part('L7805_TO220', 'U?', 'L7805CV', 27, 70, fp='Package_TO_SOT_THT:TO-220-3_Vertical', MPN='ST L7805CV',
             Spec='TO-220; tab = GND (pin 2) podniesiony diodą w nóżce GND - NIE łączyć z masą/radiatorem bez izolacji')
 fpos(U1, (27, 66.6, 0, None), (27, 67.8, 0, None))
-D2 = s.part('D', 'D?', '1N4148W', 27, 74.5, rot=270, fp=FP_SOD123, MPN='1N4148W',
+D2 = s.part('D', 'D?', '1N4148W', 27, 74.5, rot=270, fp=FP_SOD123, MPN='Diotec 1N4148W (SOD-123F)',
             Spec='dioda w nóżce GND stabilizatora (Vout ok. 5,6 V)')
 fpos(D2, (25.8, 74, 0, 'right'), (25.8, 75.2, 0, 'right'))
 C10 = s.part('C', 'C?', '10n', 30, 74.5, fp=FP_C0805, Spec='X7R 50 V')
@@ -281,7 +285,7 @@ C13 = s.part('C', 'C?', '10n', 45, 74.5, fp=FP_C0805, Spec='X7R 50 V, bramka-źr
 s.wire(R14.p('2'), Q3.p('1'))
 s.wire(C13.p('2'), (45 * U, 77.5 * U)); s.label('V_BIAS_IN', (45 * U, 77.5 * U))  # rev J1: C45 G-S (jak rev G), decyzja użytkownika 2026-12-08
 R15 = s.part('R', 'R?', '1k', 48, 74.5, fp=FP_R0805, Spec='0,125 W 0805; rev G: 1k (VGS Q3 ok. -4,9 V przy PTT, VGS(th) max -4 V)')
-D3 = s.part('D', 'D?', '1N4148W', 48, 78.5, rot=270, fp=FP_SOD123, MPN='1N4148W', Spec='blokuje napięcie z linii PTT')
+D3 = s.part('D', 'D?', '1N4148W', 48, 78.5, rot=270, fp=FP_SOD123, MPN='Diotec 1N4148W (SOD-123F)', Spec='blokuje napięcie z linii PTT')
 fpos(D3, (49.2, 78, 0, 'left'), (49.2, 79.2, 0, 'left'))
 s.wire(R15.p('2'), D3.p('2'))
 s.wire(D3.p('1'), (48 * U, 81 * U), (49.5 * U, 81 * U)); s.label('PTT', (49.5 * U, 81 * U))
@@ -311,8 +315,8 @@ CB = s.part('C_Polarized', 'C?', '470u', 99, 60.5, fp='Capacitor_THT:CP_Radial_D
             Spec='elektrolit 470 uF 100 V, 105 °C, Ø18 mm, raster 7,5 mm (rev G, jak C15 470 uF w EVB HT20340S); ESR tłumi rezonans z przewodami',
             MPN='do dobrania (etap fp)')
 # rev G: dioda zabezpieczająca przed odwrotną polaryzacją +12V (J3.1 -> anoda, katoda -> +12V)
-DP = s.part('D', 'D3', '1N4148W', 12.5, 70, rot=0, fp=FP_SOD123, MPN='1N4148W',
-            Spec='rev G: ochrona przed odwrotną polaryzacją +12V (prąd ok. 15 mA); potwierdzić IF/IFSM w karcie')
+DP = s.part('D', 'D3', '1N4148W', 12.5, 70, rot=0, fp=FP_SOD123, MPN='Diotec 1N4148W (SOD-123F)',
+            Spec='rev G: ochrona przed odwrotną polaryzacją +12V (prąd ok. 15 mA); karta Diotec: IFAV 150 mA, VRRM 100 V')
 fpos(DP, (12.5, 68.4, 0, None), (12.5, 71.8, 0, None))
 fpos(CB, (98.2, 60.1, 0, 'right'), (98.2, 61.3, 0, 'right'))
 # ======================================================================= NOTES

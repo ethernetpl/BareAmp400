@@ -23,3 +23,14 @@ STAN (2026-12-06, przed runda 4):
   OK  3296.pdf                               (Bourns 3296; 0,5 W @ 70 C, 1/3 = konce, 2 = suwak)
   ??  rdzen-ferrytowy-mat43-2643251002.pdf   (strona sklepu, nie karta Fair-Rite; dla ktorego elementu?)
   BRAK  1N4148W, BN-43-202 / 2843002402 (T1), rdzenie T2/T3 (mat. 61/43)
+
+STAN (2026-12-08, rev K, rdzenie wg Forte 600 / SP6GK):
+  OK  1n4148w.pdf                (Diotec 1N4148W, SOD-123F; IFAV 150 mA, VRRM 100 V) -> D1-D3, footprint D_SOD-123F
+  OK  FairRite_2843000302.pdf    (rysunek: 13,3 x 10,3 x 7,5 mm, otwory 2x 3,8 mm) -> T1 (BN43-302)
+                                 strona produktu: mat. 43, 2,6 g, Z typ. 110 ohm @25 MHz, 161 ohm @100 MHz
+  OK  FairRite_2643102002.pdf    (rysunek: OD 25,9 x ID 12,8 x dl. 28,6 mm) -> T2, T3 (po 1 rdzeniu), T4 (2 rdzenie)
+                                 strona produktu: mat. 43, 55 g, Z typ. 87 ohm @10 MHz, 135 @25 MHz, 204 @100 MHz
+  --  rdzen-ferrytowy-mat43-2643251002.pdf  nieuzywany od rev K (T4 juz nie na tulei 39 x 22)
+  Uwaga: karty "part-models" Fair-Rite to tylko rysunek wymiarowy; AL/Ae/le nie sa w nich podane
+  (dane materialu 43: https://fair-rite.com, "43 Material Data Sheet").
+  BRAK (opcjonalnie): C48 (elektrolit 470u/100V), C49/C50 (390p C0G >=500V 1210), R4-R7 (2512/2816), TDK C3225C0G2J103J.

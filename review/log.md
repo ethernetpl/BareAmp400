@@ -137,3 +137,17 @@ Rev J2 (2026-12-08, generator otwarty ponownie za zgodą użytkownika; płytka b
 (Coax_Pigtail_Pads, x = 6), gniazda UHF w obudowie plastikowej. HT20340S zostają z rzędem nóżek G-S-D wzdłuż przepływu
 sygnału (obrót o 90° postawiłby G i D po stronie wyjścia: sprzężenie, utrata symetrii przesunięcia). DRC 0 błędów,
 0 nieprowadzonych, parity 0, 12 ostrzeżeń sitodruku. Ponowne przekazanie (tag handoff-to-user przesunięty).
+
+Rev K (2026-12-08, polecenie użytkownika: dobrać brakujące rdzenie/elementy z knowledge_base/Forte-600; gdy rezerwacja
+miejsca w Forte jest większa, przyjąć ją; nie zmieniać przekładni 1:4 na 1:9):
+- T1: Fair-Rite 2843000302 (BN43-302, Forte); poprawiony błędny numer 2843002402 (karta: 7 × 6,2 × 4 mm, nie BN-43-202).
+  Rezerwacja 26 × 15 mm (Forte) zamiast 18 × 15.
+- T2/T3: 5 zw. RG316-25 na 1× 2643102002 na linię (wariant 1:4 zmierzony w pracy SP6GK, rozdz. 4.4.3); 55 × 40 mm na linię.
+- T4: 2 zw. RG142/RG303 na 2× 2643102002 (balun Forte, praca rozdz. 2.4); 55 × 55 mm. Zmienia decyzję z rev I (tuleja
+  39 × 22 mm): ta nie miała karty producenta, a polecenie użytkownika każe przyjąć rdzenie i miejsce z Forte.
+- D1–D3: Diotec 1N4148W SOD-123F (karta od użytkownika) -> footprint D_SOD-123F.
+- Nie zmieniono: L1/L2. Forte ma 5 zw. na 2643102002 na dren, ale to ferryt bez szczeliny przy ok. 10 A DC bez kompensacji
+  (szac. H ≈ 5·10 A / 61 mm ≈ 820 A/m, le z geometrii, nie z karty): ryzyko nasycenia. Do decyzji użytkownika (R1-005).
+- Brak numerów części w Forte dla C48, C49/C50, R4–R7: zostają „do dobrania”.
+- PCB: generator zamknięty, płytka nie zmieniana. Sekcja wyjściowa wymaga nowego rozmieszczenia (T2+T3 55 × 80, T4 55 × 55;
+  kolizja z L1/L2, obrys 200 mm za mały). ERC 0, filecheck identical.

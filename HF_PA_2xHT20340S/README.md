@@ -59,10 +59,30 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
 | `HF_PA_2xHT20340S.kicad_pro` | projekt: otwórz w KiCad 10 |
 | `HF_PA_2xHT20340S.kicad_sch` | schemat, 1 arkusz A3 |
 | `HF_PA.kicad_sym`, `sym-lib-table` | symbole projektu (HT20340S, TLT, L7805, IRF9520N …) |
-| `HF_PA.pretty/`, `fp-lib-table` | footprinty: T1 (`Wound_4Pad_Small`), linie koncentryczne T2–T3 (`Coax_Line_4Pad`), balun T4 (`Coax_Sleeve_39x22`), dławiki L1/L2 (`Wound_2Pad_Large`), pigtail wyjścia (`Coax_Pigtail_Pads`) |
+| `HF_PA.pretty/`, `fp-lib-table` | footprinty: T1 (`Binocular_4Pad_26x15`), linie TLT T2–T3 (`Coax_Core_2643102002`), balun T4 (`Coax_Balun_2x2643102002`), dławiki L1/L2 (`Wound_2Pad_Large`), pigtail wejścia/wyjścia (`Coax_Pigtail_Pads`); od rev K nieużywane: `Wound_4Pad_Small`, `Coax_Line_4Pad`, `Coax_Sleeve_39x22` |
 | `HF_PA_2xHT20340S_BOM.csv` | BOM (separator `;`): wartość, footprint, specyfikacja, przykładowy MPN |
 | `podglad_schematu.png` | podgląd poglądowy (własny render, nie eksport z KiCad) |
 
+
+## Rev. K (2026-12-08, rdzenie wg Forte 600)
+Rdzenie i rezerwacje miejsca przyjęte z projektu Forte 600 (SP6GK, `knowledge_base/Forte-600-HF-RF-Amplifier`, praca
+„Optimization HF amplifier TLT”, rozdz. 2.3–2.4 i 4.4.3). Przekładnie bez zmian: wejście 4:1, wyjście 1:4 (nie 1:9 jak w Forte).
+Wymiary rdzeni z kart Fair-Rite (`review/datasheets/FairRite_*.pdf`).
+* T1: Fair-Rite 2843000302 (BN43-302, mat. 43, 13,3 × 10,3 × 7,5 mm), jak transformator wejściowy Forte. Poprawka błędu:
+  dawny opis „2843002402 / BN-43-202” był sprzeczny: 2843002402 to rdzeń 7 × 6,2 × 4 mm (karta Fair-Rite).
+  Footprint `Binocular_4Pad_26x15` (26 × 15 mm jak Forte `Binocular_trafo_small`, było 18 × 15).
+* T2, T3: każda linia 5 zw. kabla 25 Ω PTFE (RG316-25) na 1 rdzeniu Fair-Rite 2643102002 (mat. 43, Ø25,9 × Ø12,8 × 28,6 mm),
+  jak wariant 1:4 zmierzony w Forte (było: 3 zw. na rdzeniu dwuotworowym mat. 61/43, bez numeru). Footprint
+  `Coax_Core_2643102002` 55 × 40 mm na linię, T2 + T3 = 55 × 80 mm jak Forte `TLT_Trafo` (było 27 × 15 mm na linię).
+* T4: 2 zw. kabla PTFE 50 Ω (RG142/RG303) przez 2 rdzenie 2643102002 obok siebie, jak balun Forte (wersja użyta przy pełnej
+  mocy; 5 zw. RG316 daje lepsze tłumienie wspólne na 160/80 m, ale cieńszy kabel). Zastępuje tuleję 39 × 22 mm ze strony
+  sklepu (brak karty producenta). Footprint `Coax_Balun_2x2643102002` 55 × 55 mm jak Forte (było 32 × 40 mm).
+* D1–D3: karta Diotec 1N4148W (SOD-123F): footprint `D_SOD-123F` (było `D_SOD-123`); IFAV 150 mA, VRRM 100 V, D3 przy
+  ok. 15 mA ma duży zapas.
+* Bez zmian: L1/L2 (T106-26), C48, C49/C50, R4–R7 (Forte nie podaje dla nich numerów części).
+* **PCB wymaga przeprojektowania sekcji wyjściowej:** T2/T3/T4 zajmują łącznie ok. 55 × 80 + 55 × 55 mm zamiast
+  27 × 35 + 32 × 40 mm; przy obecnych pozycjach nachodzą na L1/L2 i wychodzą poza obrys 200 × 120 mm (Forte: 256 × 121 mm).
+  ERC 0, filecheck identical.
 
 ## Rev. J2 (2026-12-08)
 - J1 (wejście RF): BNC na płytce zastąpione polami `HF_PA:Coax_Pigtail_Pads` (żyła 3×5 mm, ekran 2× 6×4 mm po obu stronach),

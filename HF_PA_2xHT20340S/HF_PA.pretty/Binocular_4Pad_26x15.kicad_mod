@@ -1,0 +1,183 @@
+(footprint "Binocular_4Pad_26x15"
+	(version 20241229)
+	(generator "hfpa_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Transformator/TLT na rdzeniu dwuotworowym Fair-Rite 2843000302 (BN43-302, 13,3 x 10,3 x 7,5 mm), otwory wzdłuż X. Rezerwacja 26 x 15 mm jak Forte 600 (Binocular_trafo_small). Piny 1-2 = uzwojenie/przewodnik pierwszy, 3-4 = drugi")
+	(tags "transformer binocular tlt pads BN43-302 2843000302")
+	(property "Reference" "REF**"
+		(at 0 -8.8 0)
+		(layer "F.SilkS")
+		(uuid "922637ac-0c06-5015-b856-3e75e1379e03")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Binocular_4Pad_26x15"
+		(at 0 8.8 0)
+		(layer "F.Fab")
+		(uuid "858b1b4a-a539-5482-bd69-fc60f21978b0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "69f3dad5-5a08-5160-bac6-dc1d1ece15f0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6d4f70b7-2cd6-53b9-b353-fa949e9bc8d8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -12.8 -7.3)
+		(end 12.8 7.3)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "9bbdebf5-130d-5347-8c3b-915aa70ff831")
+	)
+	(fp_rect
+		(start -12.8 -7.3)
+		(end 12.8 7.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "2f5ab0ed-9bba-5b2f-be61-8a7aaa8dbb67")
+	)
+	(fp_rect
+		(start -5.15 -6.65)
+		(end 5.15 6.65)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "42c2a236-dd8e-5aa7-a9b4-05081588ae89")
+	)
+	(fp_rect
+		(start -13 -7.5)
+		(end 13 7.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "73bde1e9-9bb1-57b4-9bbe-d64b2d7da28a")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "9a3b2834-6fcc-5539-acdd-ef94dfb9e4fe")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "1"
+		(at -6.6 -4 0)
+		(layer "F.SilkS")
+		(uuid "ce1b25bf-306e-5839-8327-a70812ff1233")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "2"
+		(at -6.6 4 0)
+		(layer "F.SilkS")
+		(uuid "e9dd86ff-2b77-5844-a14f-98ffd0fe5977")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "3"
+		(at 6.6 -4 0)
+		(layer "F.SilkS")
+		(uuid "106d8cbe-7c04-52a4-b3e6-f55e1bd72e2b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "4"
+		(at 6.6 4 0)
+		(layer "F.SilkS")
+		(uuid "d4c2107b-f46b-57cc-b7a5-61f3d05a4739")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -10 -4)
+		(size 5 4.5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "1502f8a3-e0c6-51be-a44c-fd895196db0e")
+	)
+	(pad "2" smd roundrect
+		(at -10 4)
+		(size 5 4.5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "968664c7-146b-505e-8bf1-f831baa6d708")
+	)
+	(pad "3" smd roundrect
+		(at 10 -4)
+		(size 5 4.5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "c92b1b03-e805-54ff-bf77-2b429fbed6dd")
+	)
+	(pad "4" smd roundrect
+		(at 10 4)
+		(size 5 4.5)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "82cf2810-c85e-5dc3-bdab-22adca1cb2ee")
+	)
+	(embedded_fonts no)
+)

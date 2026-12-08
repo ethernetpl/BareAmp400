@@ -9,7 +9,7 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
 - **Zasilanie:** +50 V DC na J4/J5 (zaciski M5, przewód ≥2,5 mm²), ok. 10 A DC na każdą gałąź dławika przy pełnej mocy; C48 100 µF/100 V przy wejściu.
   Osobno +12 V i PTT na J3. Bias: L7805 (z diodą w nóżce GND, ok. 5,6 V) → IRF9520N (przełącznik PTT) → trymery RV1/RV2 z R16/R17 (zakres do ok. 4,1 V).
   Iq całkowite ok. 1,2 A (ok. 0,6 A na tranzystor). Dopuszczalne: Vdd 50 V (max 55 V), VGS −5…+10 V.
-- **Główne układy i datasheety (muszą być w `review/datasheets/`):** HT20340S, L7805CV (ST), IRF9520NPBF, PWR220T-20, T106-26, 3296; brak 1N4148W i kart rdzeni T1–T4.
+- **Główne układy i datasheety (muszą być w `review/datasheets/`):** HT20340S, L7805CV (ST), IRF9520NPBF, PWR220T-20, T106-26, 3296, 1N4148W (Diotec), Fair-Rite 2843000302 (T1) i 2643102002 (T2–T4) (rev K, rdzenie wg Forte 600).
 - **Interfejsy:** J1 BNC 50 Ω wejście; J2 pigtail 50 Ω wyjście (kabel PTFE do gniazda N/UHF na panelu); J3 zacisk 3-pin (+12V, PTT zwierany do masy przy TX, GND).
 - **Chłodzenie:** Q1/Q2 (źródło = tył obudowy) na miedzianym rozpraszaczu z dobrą masą RF; R1–R3 (TO-220, 20 W) na radiatorze; L7805 izolowany od radiatora.
 - **Środowisko pracy / EMC / wymagania prawne:** DO UZUPEŁNIENIA.

@@ -7,7 +7,7 @@
 	(title_block
 		(title "Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)")
 		(date "2026-12-08")
-		(rev "J2")
+		(rev "K")
 		(company "")
 		(comment 1 "Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm")
 		(comment 2 "Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)")
@@ -5238,7 +5238,7 @@
 		)
 		(uuid "dabebaf6-1ef5-51cf-aa23-91f25cade71d")
 	)
-	(text "TLT WYJŚCIOWY 1:4 (Guanella, 2 linie, 3 zw.)\n12,5 Ω d-d → 50 Ω sym."
+	(text "TLT WYJŚCIOWY 1:4 (Guanella, 2 linie, 5 zw.)\n12,5 Ω d-d → 50 Ω sym."
 		(exclude_from_sim no)
 		(at 264.16 25.4 0)
 		(effects
@@ -5974,7 +5974,7 @@
 				)
 			)
 		)
-		(property "Footprint" "HF_PA:Wound_4Pad_Small"
+		(property "Footprint" "HF_PA:Binocular_4Pad_26x15"
 			(at 73.66 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6007,7 +6007,7 @@
 				)
 			)
 		)
-		(property "Spec" "TLT 4:1 (50 -> 12,5 ohm) na rdzeniu dwuotworowym mat. 43 (np. Fair-Rite 2843002402 / BN-43-202)"
+		(property "Spec" "TLT 4:1 (50 -> 12,5 ohm) na rdzeniu dwuotworowym Fair-Rite 2843000302 (BN43-302, mat. 43, 13,3 x 10,3 x 7,5 mm; rdzeń wejściowy Forte 600) (rev K)"
 			(at 73.66 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -9564,7 +9564,7 @@
 				)
 			)
 		)
-		(property "Footprint" "HF_PA:Coax_Line_4Pad"
+		(property "Footprint" "HF_PA:Coax_Core_2643102002"
 			(at 287.02 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -9597,7 +9597,7 @@
 				)
 			)
 		)
-		(property "Spec" "3 zw. linii Z0=25 ohm (kabel 25 ohm lub 2x50 ohm równolegle) na rdzeniu dwuotworowym mat. 61/43; Guanella 1:4: wejścia równolegle, wyjścia szeregowo"
+		(property "Spec" "5 zw. kabla 25 ohm PTFE (RG316-25) na 1 rdzeniu Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm), jak TLT 1:4 w Forte 600 (rev K); Guanella 1:4: wejścia równolegle, wyjścia szeregowo"
 			(at 287.02 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -9670,7 +9670,7 @@
 				)
 			)
 		)
-		(property "Footprint" "HF_PA:Coax_Line_4Pad"
+		(property "Footprint" "HF_PA:Coax_Core_2643102002"
 			(at 287.02 127 0)
 			(hide yes)
 			(show_name no)
@@ -12200,7 +12200,7 @@
 				)
 			)
 		)
-		(property "Footprint" "HF_PA:Coax_Sleeve_39x22"
+		(property "Footprint" "HF_PA:Coax_Balun_2x2643102002"
 			(at 355.6 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -12233,7 +12233,7 @@
 				)
 			)
 		)
-		(property "Spec" "3 zw. kabla koncentrycznego PTFE (RG316/RG142) przez 1 tuleję mat. 43 OD 39 x 22 mm, otwór 16,5 mm (rev I), leżąca"
+		(property "Spec" "2 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) obok siebie, jak balun Forte 600 (rev K)"
 			(at 355.6 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -13143,7 +13143,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-123"
+		(property "Footprint" "Diode_SMD:D_SOD-123F"
 			(at 76.2 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -13176,7 +13176,7 @@
 				)
 			)
 		)
-		(property "MPN" "1N4148W"
+		(property "MPN" "Diotec 1N4148W (SOD-123F)"
 			(at 76.2 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -14202,7 +14202,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-123"
+		(property "Footprint" "Diode_SMD:D_SOD-123F"
 			(at 129.54 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -14235,7 +14235,7 @@
 				)
 			)
 		)
-		(property "MPN" "1N4148W"
+		(property "MPN" "Diotec 1N4148W (SOD-123F)"
 			(at 129.54 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -15286,7 +15286,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-123"
+		(property "Footprint" "Diode_SMD:D_SOD-123F"
 			(at 39.37 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -15319,7 +15319,7 @@
 				)
 			)
 		)
-		(property "MPN" "1N4148W"
+		(property "MPN" "Diotec 1N4148W (SOD-123F)"
 			(at 39.37 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -15330,7 +15330,7 @@
 				)
 			)
 		)
-		(property "Spec" "rev G: ochrona przed odwrotną polaryzacją +12V (prąd ok. 15 mA); potwierdzić IF/IFSM w karcie"
+		(property "Spec" "rev G: ochrona przed odwrotną polaryzacją +12V (prąd ok. 15 mA); karta Diotec: IFAV 150 mA, VRRM 100 V"
 			(at 39.37 177.8 0)
 			(hide yes)
 			(show_name no)

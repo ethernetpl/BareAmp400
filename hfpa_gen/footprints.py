@@ -62,6 +62,39 @@ def write_all(d):
             [('1', -13.5, -2.5, 4, 3.5), ('3', -13.5, 2.5, 4, 3.5), ('2', 13.5, -2.5, 4, 3.5), ('4', 13.5, 2.5, 4, 3.5)],
             (-11, -19.5, 11, 19.5), (-16, -20, 16, 20), -21, 21,
             notes=[('1', -13.5, -5.2), ('3', -13.5, 5.2), ('2', 13.5, -5.2), ('4', 13.5, 5.2)]),
+        # rev K: rezerwacje miejsca jak w Forte 600 (SP6GK, knowledge_base/Forte-600-HF-RF-Amplifier, Forte_PA_lib.pretty),
+        # numeracja padow nasza (bez zmian w schemacie). Wymiary rdzeni: karty Fair-Rite w review/datasheets/.
+        # T1: Fair-Rite 2843000302 (BN43-302) 13,3 x 10,3 (dl. otworow) x 7,5 mm; obrys jak Forte Binocular_trafo_small 26 x 15.
+        'Binocular_4Pad_26x15': _fp(
+            'Binocular_4Pad_26x15', 'Transformator/TLT na rdzeniu dwuotworowym Fair-Rite 2843000302 (BN43-302, 13,3 x 10,3 x 7,5 mm), '
+            'otwory wzdłuż X. Rezerwacja 26 x 15 mm jak Forte 600 (Binocular_trafo_small). '
+            'Piny 1-2 = uzwojenie/przewodnik pierwszy, 3-4 = drugi', 'transformer binocular tlt pads BN43-302 2843000302',
+            [('1', -10, -4, 5, 4.5), ('2', -10, 4, 5, 4.5), ('3', 10, -4, 5, 4.5), ('4', 10, 4, 5, 4.5)],
+            (-12.8, -7.3, 12.8, 7.3), (-13, -7.5, 13, 7.5), -8.8, 8.8,
+            notes=[('1', -6.6, -4), ('2', -6.6, 4), ('3', 6.6, -4), ('4', 6.6, 4)],
+            fab=[(-5.15, -6.65, 5.15, 6.65)]),
+        # T2/T3: jedna linia na 1 rdzeniu Fair-Rite 2643102002 (OD 25,9 x ID 12,8 x dl. 28,6 mm), rdzen lezy osia wzdluz X.
+        # Forte TLT_Trafo rezerwuje 55 x 80 mm na dwie linie -> 55 x 40 mm na linie (T2 + T3 obok siebie = 55 x 80).
+        'Coax_Core_2643102002': _fp(
+            'Coax_Core_2643102002', 'Linia koncentryczna TLT na jednym rdzeniu Fair-Rite 2643102002 (mat. 43, OD 25,9 x ID 12,8 x '
+            'dł. 28,6 mm), rdzeń leży osią wzdłuż X. Rezerwacja 55 x 40 mm (połowa Forte 600 TLT_Trafo 55 x 80). '
+            'Na każdym końcu kabla żyła i ekran na sąsiednich polach. 1/3 = początek (kropka), 2/4 = koniec; 1-2 = żyła, 3-4 = ekran',
+            'coax tlt ferrite core pads 2643102002',
+            [('1', -22, -3.5, 6, 5), ('3', -22, 3.5, 6, 5), ('2', 22, -3.5, 6, 5), ('4', 22, 3.5, 6, 5)],
+            (-17, -15.5, 17, 15.5), (-27.5, -20, 27.5, 20), -17.5, 17.5,
+            notes=[('1', -22, -7.2), ('3', -22, 7.2), ('2', 22, -7.2), ('4', 22, 7.2)],
+            fab=[(-14.3, -12.95, 14.3, 12.95)]),
+        # T4: balun na 2 rdzeniach Fair-Rite 2643102002 obok siebie (jak dwuotworowy), osie wzdluz X; oba konce kabla
+        # wychodza z prawego czola: poczatek z gornego rdzenia, koniec z dolnego. Pady i obrys jak Forte Trafo_623-2661102002.
+        'Coax_Balun_2x2643102002': _fp(
+            'Coax_Balun_2x2643102002', 'Balun 1:1: kabel koncentryczny przez 2 rdzenie Fair-Rite 2643102002 (mat. 43, OD 25,9 x '
+            'dł. 28,6 mm) leżące obok siebie, osie wzdłuż X. Rezerwacja 55 x 55 mm, pady jak Forte 600 (Trafo_623-2661102002). '
+            '1/3 = początek (kropka), 2/4 = koniec; 1-2 = żyła, 3-4 = ekran. Rdzenie przymocować (klej/opaska)',
+            'coax balun ferrite cores pads 2643102002',
+            [('1', 23, -19, 7, 10), ('3', 13, -19, 7, 10), ('2', 23, 19, 7, 10), ('4', 13, 19, 7, 10)],
+            (-22, -26.5, 8.6, 26.5), (-27.5, -27.5, 27.5, 27.5), -24, 24,
+            notes=[('1', 23, -25.5), ('3', 13, -25.5), ('2', 23, 25.5), ('4', 13, 25.5)],
+            fab=[(-21, -25.9, 7.6, 0), (-21, 0, 7.6, 25.9)]),
         'Wound_4Pad_Large_UNUSED': _fp(
             'Wound_4Pad_Large', 'Pola lutownicze (6x6 mm) pod TLT/balun/dławik bifilarny wysokiej mocy. '
             'Piny 1-2 = przewodnik 1 (kropka przy 1), 3-4 = przewodnik 2 (kropka przy 3)', 'tlt balun choke pads high power',
