@@ -51,12 +51,12 @@ def T(net, w, *pts):
 T("/RF_IN", 2.0, (6.0, 38.0), (31.0, 38.0))
 T("/RF_IN", 2.0, (31.0, 38.0), (31.0, 45.5), (43.0, 45.5), (43.0, 38.0))   # objazd pod padem R1.2 (GND)
 T("Net-(R2-~-Pad2)", 2.0, (48.08, 38.0), (55.0, 38.0))
-T("Net-(R2-~-Pad2)", 2.0, (48.08, 38.0), (48.08, 50.0), (39.0, 50.0), (39.0, 64.0))
+T("Net-(R2-~-Pad2)", 2.0, (48.08, 38.0), (48.08, 50.0), (35.0, 50.0), (35.0, 64.0))   # -> T1.1 (rev K: x 35)
 
 # --- uzwojenia wtorne T1 -> C1/C2 (lustro wzgledem osi T1, y = 68): rowne dlugosci
-T("/SEC_A", 1.5, (51.0, 65.04), (63.0, 65.04))
-T("/SEC_A", 1.5, (58.0, 65.04), (58.0, 48.0), (62.53, 48.0))
-T("/SEC_B", 1.5, (51.0, 70.96), (63.0, 70.96))
+T("/SEC_A", 1.5, (55.0, 65.04), (65.0, 65.04))                    # rev K: T1.3 (55, 64), R4/R5 x 60/65
+T("/SEC_A", 1.5, (58.0, 65.04), (58.0, 48.0), (62.53, 48.0))   # pion jak w rev J (C46/C47 obok)
+T("/SEC_B", 1.5, (55.0, 70.96), (65.0, 70.96))
 T("/SEC_B", 1.5, (58.0, 70.96), (58.0, 88.0), (62.53, 88.0))
 
 # --- siec bramek A; B = przesuniecie o DY (te same odcinki)
@@ -77,50 +77,59 @@ T("Net-(C3-~-Pad2)", 1.5, (72.0, 56.47), (72.0, 59.99))
 T("Net-(R6-~-Pad2)", 2.0, (72.0, 65.01), (72.0, 68.99))
 T("Net-(C4-~-Pad1)", 1.5, (72.0, 74.01), (72.0, 77.03))
 
-# --- dreny: korytarze do linii Guanella (A po lewej stronie padow, B pod korpusami T2/T3)
-# D_A: T2.1 -> (lewy korytarz) -> T3.1 ; D_B: T3.3 -> (prawy korytarz) -> T2.3.  Obie galezie 31,2 mm.
-XL, XR = 106.4, 117.6
-T("/D_A", 3.5, (112.0, 45.5), (XL, 45.5))
-T("/D_A", 5.0, (XL, 45.5), (XL, 65.5))
-T("/D_A", 3.5, (XL, 65.5), (112.0, 65.5))
-T("/D_B", 3.5, (112.0, 70.5), (XR, 70.5))
-T("/D_B", 5.0, (XR, 70.5), (XR, 50.5))
-T("/D_B", 3.5, (XR, 50.5), (112.0, 50.5))
+# --- dreny (rev K): korytarze do linii Guanella na rdzeniach 2643102002 (pady wejsciowe x = 113)
+# D_A: T2.1 (113; 34,5) -> lewy korytarz XL -> T3.1 (113; 74,5); D_B: T3.3 (113; 81,5) -> prawy korytarz XR
+# (pod rdzeniami T2/T3) -> T2.3 (113; 41,5). Obie galezie 53,4 mm. Pady 6 x 5 mm, odstep od korytarzy 1,2 mm.
+XL, XR = 106.3, 119.7
+TP = 113.0                                  # x padow wejsciowych T2/T3
+T("/D_A", 3.5, (TP, 34.5), (XL, 34.5))
+T("/D_A", 5.0, (XL, 34.5), (XL, 74.5))
+T("/D_A", 3.5, (XL, 74.5), (TP, 74.5))
+T("/D_B", 3.5, (TP, 81.5), (XR, 81.5))
+T("/D_B", 5.0, (XR, 81.5), (XR, 41.5))
+T("/D_B", 3.5, (XR, 41.5), (TP, 41.5))
+# dlawiki: L1.1 (108, 9) -> D_A (strefa przy T2.1), L2.1 (108, 107) -> D_B (strefa przy T3.3); lustro
+T("/D_A", 3.5, (108.0, 9.0), (108.0, 34.5))
+T("/D_B", 3.5, (108.0, 81.5), (108.0, 107.0))
 
-# --- wyjscie Guanella -> banki blokady DC -> T4 (polowka OB = lustro OA)
-BX0, BX1 = PL.BANK_X, PL.BANK_X + 5 * 3.6          # 138 .. 156
+# --- wyjscie Guanella -> banki blokady DC -> T4 (polowka OB = lustro OA wzgledem y = 58)
+BX0, BX1 = PL.BANK_X, PL.BANK_X + 5 * 3.6          # 166 .. 184
+BY = PL.BANK_Y                                      # 30: wiersz C17-C22; 35: wiersz C23-C28
+XJ = BX0 - 3.6                                      # spiecie rzedow TLT_OA (1,1 mm od padow banku)
+XO = BX1 + 5.0                                      # pionowy odcinek OUT_A do T4.1 (1,5 mm od padow banku)
 OUT_A = [
-    ("/TLT_OA", 1.8, [(134.4, 38.2), (BX1, 38.2)]),                 # gorny rzad C17-C22 (pin 1)
-    ("/TLT_OA", 1.8, [(134.4, 46.8), (BX1, 46.8)]),                 # dolny rzad C23-C28 (pin 2)
-    ("/TLT_OA", 2.3, [(134.4, 38.2), (134.4, 46.8)]),               # spiecie rzedow + T2.2
-    ("/OUT_A", 3.2, [(BX0 + 0.4, 42.5), (160.5, 42.5)]),            # srodek bloku (OUT_A)
-    ("/OUT_A", 4.3, [(160.5, 42.5), (160.5, 53.0)]),                # -> T4.1 (runda 5 S-3: 3,0 -> 4,3 mm, 1 mm od padow banku)
-    ("/OUT_A", 3.0, [(160.5, 53.0), (160.5, 55.5)]),                # przy T4: pady OUT_A/OUT_B 5 mm od siebie
+    ("/TLT_OA", 1.8, [(XJ, BY - 1.8), (BX1, BY - 1.8)]),          # gorny rzad C17-C22 (pin 1)
+    ("/TLT_OA", 1.8, [(XJ, BY + 6.8), (BX1, BY + 6.8)]),          # dolny rzad C23-C28 (pin 2)
+    ("/TLT_OA", 2.3, [(XJ, BY - 1.8), (XJ, BY + 6.8)]),           # spiecie rzedow
+    ("/TLT_OA", 3.5, [(157.0, 34.5), (XJ - 1.8, 34.5)]),          # T2.2 -> spiecie (3,5 mm konczy sie
+    ("/TLT_OA", 2.3, [(XJ - 1.8, 34.5), (XJ, 34.5)]),             #  2,4 mm od C23.1 OUT_A, dalej 2,3 mm)
+    ("/OUT_A", 3.2, [(BX0 + 0.4, BY + 2.5), (XO, BY + 2.5)]),     # srodek bloku (OUT_A)
+    ("/OUT_A", 4.3, [(XO, BY + 2.5), (XO, 53.0), (195.0, 53.0)]), # -> T4.1
 ]
 for net, w, pts in OUT_A:
     T(net, w, *pts)
     T(net.replace("OA", "OB").replace("OUT_A", "OUT_B"), w, *my(pts))
-T("/TLT_MID", 3.5, (132.0, 50.5), (132.0, 65.5))
-T("/RF_OUT", 3.5, (187.5, 55.5), (195.0, 55.5))
-T("GND", 3.0, (187.5, 61.0), (195.0, 61.0))                        # T4.4 (ekran) -> J2.2
+T("/TLT_MID", 3.5, (157.0, 41.5), (157.0, 74.5))                 # T2.4 -> T3.2
+T("/RF_OUT", 3.5, (233.0, 53.0), (247.0, 53.0))                   # T4.2 -> J2.1
+T("GND", 3.0, (233.0, 63.0), (247.0, 63.0), (247.0, 59.0))        # T4.4 (ekran) -> J2.2
 
-# --- zasilanie +50 V: J4 -> C48 -> szyna gorna (L1) i szyna pod T4 do L2 (10 A na galaz)
-YT = 6.8                                    # os szyny gornej (3,8..9,8 mm), 1,0 mm od C48.2 (GND)
-XS = 169.0                                  # pionowa szyna do L2 (pod korpusem tulei T4, miedzy jej padami)
-YB = 108.0
-T("+50V", 10.0, (XS, YT), (182.0, YT))       # J4 -> rozgalezienie: 20 A, 10 mm
-T("+50V", 6.0, (113.0, YT), (XS, YT))
-T("+50V", 6.0, (XS, YT), (XS, YB), (113.0, YB))
-for x in (127.0, 131.0):
-    T("+50V", 2.0, (x, YT + 2.0), (x, 14.52))
-    T("+50V", 2.0, (x, YB - 2.0), (x, 101.47))
+# --- zasilanie +50 V (rev K): J4 -> szyna gorna (L1) i pionowa x = 207 (C48.1, miedzy padami T4,
+# pod jego rdzeniami) -> szyna dolna do L2; 10 A na galaz, odcinek J4 - rozgalezienie 20 A
+YT = 9.0
+XS = 207.0
+YB = 107.0
+T("+50V", 10.0, (XS, YT), (236.0, YT))
+T("+50V", 6.0, (128.0, YT), (XS, YT))
+T("+50V", 6.0, (XS, YT), (XS, YB), (128.0, YB))
+for x in (135.525, 141.525):                        # C13.1 / C14.1 (+50V) i C15.2 / C16.2 (lustro)
+    T("+50V", 2.0, (x, YT + 2.0), (x, 15.5))
+    T("+50V", 2.0, (x, YB - 2.0), (x, 100.5))
 
 # ----------------------------------------------------------------------------- strefy
 # Strefy drenow (F.Cu), sumy prostokatow (x0, y0, x1, y1); D_B = lustro D_A.
 ZONE_DA = [
     (87.7, 35.0, 102.6, 45.3),     # Q1.3 + C49 (pin 1)
-    (102.6, 27.0, 116.5, 41.5),    # mostek do L1.1
-    (110.5, 41.5, 113.5, 46.0),    # zejscie na T2.1 (punkt rozdzialu A)
+    (102.6, 32.0, 116.0, 37.0),    # rev K: do T2.1 (pad 110..116 x 32..37), 2 mm od T2.3 (D_B)
 ]
 
 
@@ -129,8 +138,8 @@ def mirror_rect(r):
     return (x0, 2 * AX - y1, x1, 2 * AX - y0)
 
 
-# D_B: Q2.3 i C50 sa PRZESUNIECIEM polowki A (C50 pod Q2, jak C49 pod Q1), a mostek do L2.1
-# i zejscie na T3.3 sa LUSTREM (L2 i T3.3 lustrzane wzgledem y = 58). Odleglosci Q.D-C, Q.D-L, Q.D-T rowne.
+# D_B: Q2.3 i C50 sa PRZESUNIECIEM polowki A (C50 pod Q2, jak C49 pod Q1), a dojscie do T3.3
+# jest LUSTREM (L2 i T3.3 lustrzane wzgledem y = 58). Odleglosci Q.D-C, Q.D-L, Q.D-T rowne.
 ZONE_DB = [(87.7, 35.0 + PL.DY, 102.6, 45.3 + PL.DY)] + [mirror_rect(r) for r in ZONE_DA[1:]]
 ZONES = [("/D_A", ZONE_DA, 2), ("/D_B", ZONE_DB, 2)]
 

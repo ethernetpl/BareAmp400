@@ -80,9 +80,10 @@ Wymiary rdzeni z kart Fair-Rite (`review/datasheets/FairRite_*.pdf`).
 * D1–D3: karta Diotec 1N4148W (SOD-123F): footprint `D_SOD-123F` (było `D_SOD-123`); IFAV 150 mA, VRRM 100 V, D3 przy
   ok. 15 mA ma duży zapas.
 * Bez zmian: L1/L2 (T106-26), C48, C49/C50, R4–R7 (Forte nie podaje dla nich numerów części).
-* **PCB wymaga przeprojektowania sekcji wyjściowej:** T2/T3/T4 zajmują łącznie ok. 55 × 80 + 55 × 55 mm zamiast
-  27 × 35 + 32 × 40 mm; przy obecnych pozycjach nachodzą na L1/L2 i wychodzą poza obrys 200 × 120 mm (Forte: 256 × 121 mm).
-  ERC 0, filecheck identical.
+* PCB (generator otwarty ponownie za zgodą użytkownika): płytka 252 × 120 mm (było 200 × 120), sekcja wyjściowa od nowa:
+  T2/T3 na y = 38 / 78, L1/L2 poziomo przy krawędziach, banki C17–C40 na x 166–184, T4 obrócony o 90°, J4/J5/C48
+  w prawym górnym rogu; R4/R5 +2 mm (większy T1). ERC 0, filecheck identical, DRC 0 błędów / 0 nieprowadzonych /
+  parity 0, 5 ostrzeżeń sitodruku; symetria A/B dren, TLT, OUT 0,0 mm. Szczegóły: `review/HANDOFF.md`.
 
 ## Rev. J2 (2026-12-08)
 - J1 (wejście RF): BNC na płytce zastąpione polami `HF_PA:Coax_Pigtail_Pads` (żyła 3×5 mm, ekran 2× 6×4 mm po obu stronach),

@@ -13,7 +13,7 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
 - **Interfejsy:** J1 BNC 50 Ω wejście; J2 pigtail 50 Ω wyjście (kabel PTFE do gniazda N/UHF na panelu); J3 zacisk 3-pin (+12V, PTT zwierany do masy przy TX, GND).
 - **Chłodzenie:** Q1/Q2 (źródło = tył obudowy) na miedzianym rozpraszaczu z dobrą masą RF; R1–R3 (TO-220, 20 W) na radiatorze; L7805 izolowany od radiatora.
 - **Środowisko pracy / EMC / wymagania prawne:** DO UZUPEŁNIENIA.
-- **Płytka (warstwy, wymiary, grubość miedzi, materiał):** 200 × 120 mm, FR-4 1,6 mm, 2 warstwy, 70 µm (2 oz); B.Cu = masa.
+- **Płytka (warstwy, wymiary, grubość miedzi, materiał):** 252 × 120 mm (rev K; było 200 × 120), FR-4 1,6 mm, 2 warstwy, 70 µm (2 oz); B.Cu = masa.
 - **Producent płytek i jego możliwości (min. ścieżka/odstęp, miedź):** PCBWay, 2 warstwy, 2 oz (decyzja użytkownika 2026-12-06). Reguły DRC przyjęte zachowawczo, do potwierdzenia w ofercie: ścieżka/odstęp 0,2/0,2 mm, wiertło ≥ 0,3 mm, via ≥ 0,6 mm, pierścień ≥ 0,15 mm.
 - **Montaż:** SMD (0805/1206/1210/2512/2816) plus THT (Q1–Q3, U1, R1–R3, trymery, C48). Ręczny czy zlecony: DO UZUPEŁNIENIA.
 

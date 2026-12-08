@@ -151,3 +151,15 @@ miejsca w Forte jest większa, przyjąć ją; nie zmieniać przekładni 1:4 na 1
 - Brak numerów części w Forte dla C48, C49/C50, R4–R7: zostają „do dobrania”.
 - PCB: generator zamknięty, płytka nie zmieniana. Sekcja wyjściowa wymaga nowego rozmieszczenia (T2+T3 55 × 80, T4 55 × 55;
   kolizja z L1/L2, obrys 200 mm za mały). ERC 0, filecheck identical.
+
+Rev K, PCB (2026-12-08, generator otwarty ponownie za zgodą użytkownika; płytka bez jego zmian od przekazania J2):
+- Płytka 252 × 120 mm. T2 (135, 38), T3 (135, 78): pady wejściowe x = 113 (22,4 mm od Q.D), wyjściowe x = 157.
+  Korytarze drenów XL = 106,3 / XR = 119,7 (po 53,4 mm, 1,2 mm od padów). L1/L2 poziomo (118, 9) / (118, 107),
+  pin 1 -> D_A/D_B ścieżką 3,5 mm (25,5 mm), C13/C14 i C15/C16 obok L1.2/L2.2. Banki x 166–184 (wiersze 30/35 i 81/86).
+  T4 (214, 76) obrót 90°: OUT_A/OUT_B na y 53/63, RF_OUT/GND do J2 (247, 53). +50 V: J4 (236, 9) -> 10 mm do x = 207,
+  szyna górna 6 mm do L1.2, pion 6 mm x = 207 (C48.1, pod rdzeniami T4) i szyna dolna y = 107 do L2.2.
+- Wejście: T1 (26 × 15 mm) nachodził na R4 -> R4/R5 x 60/65 (+2 mm), pion SEC x = 58 (jak rev J), dojście do T1.1 x = 35.
+- Pierwsze przebiegi: router nie mieścił BIAS_B (R5 zbyt blisko łańcucha C3–C4, przy R5 x = 67); DRC: TLT_OA 0,58 mm
+  od C23.1 (OUT_A) i pion SEC_B na padzie GND C47 -> poprawione.
+- Wynik: build ERRORS 0, DRC 0 błędów / 0 nieprowadzonych / parity 0, 5 ostrzeżeń sitodruku; pcb_check 14 OK / 3 uwagi
+  (zwężenia RF, BIAS pod T1, +50 V pod T4 55 mm) / 0 błędów. Ponowne przekazanie (tag handoff-to-user przesunięty).

@@ -4,19 +4,20 @@ Uklad wspolrzednych lokalny plytki: (0,0) = lewy gorny rog, x w prawo, y w dol, 
 Obrot w stopniach jak w KiCadzie (dodatni = przeciwnie do wskazowek zegara na ekranie).
 Strona: "F" (wszystko na wierzchu; B.Cu = masa dociskana do rozpraszacza).
 
-Decyzje uzytkownika (2026-12-06): plytka 200x120 mm, 2 warstwy, 70 um; Q1/Q2 i R1-R3 w oknach
+Decyzje uzytkownika (2026-12-06): plytka 200x120 mm (rev K, 2026-12-08: 252x120 mm, rdzenie wg Forte 600), 2 warstwy, 70 um; Q1/Q2 i R1-R3 w oknach
 wycietych w PCB, taby na miedzianym rozpraszaczu pod plytka; J1 lewa krawedz, J2 prawa strona,
 J3 i zasilanie na krawedziach; 4x M3 w narozach + otwory rozpraszacza; THT na wierzchu.
 
 Przeplyw sygnalu od lewej do prawej:
 J1 -> R1..R3 (okno) -> T1 -> siec bramek -> Q1/Q2 (okna) -> T2/T3 -> banki C17..C40 -> T4 -> J2.
+rev K: T2/T3 na y = 38 / 78 (lustro wzgledem 58, nie 48 / 68 jak nizej w opisie wariantu z rev H).
 Q1 i Q2 maja ten sam footprint bez wersji lustrzanej, wiec polowka B jest PRZESUNIECIEM polowki A
 o DY = 40 mm w dol (wariant 2 z README). Wtedy sciezki bramek i drenow nie krzyzuja sie, a T1 i T2/T3
 leza na osiach: T2/T3 na y = 58 (srodek rzedow nozek 38 i 78), T1 na y = 68 (srodek sieci
 bramek G_A ok. 48 i G_B ok. 88), wiec odleglosci G_A/G_B i D_A/D_B sa rowne.
 """
 
-BOARD_W = 200.0
+BOARD_W = 252.0            # rev K: 200 -> 252 mm (rdzenie i rezerwacje wg Forte 600)
 BOARD_H = 120.0
 ORIGIN = (50.0, 40.0)      # polozenie lewego gornego rogu plytki na arkuszu KiCada
 CORNER_R = 3.0             # promien zaokraglenia naroznikow obrysu
@@ -34,9 +35,9 @@ P = {
     "R1": (31.0, Y1, 0, "F"),           # tlumik Pi, taby w gore (okno R)
     "R2": (43.0, Y1, 0, "F"),
     "R3": (55.0, Y1, 0, "F"),
-    "T1": (45.0, AXIS + 10.0, 0, "F"),  # 1=wej (lewy gorny), 2=GND, 3=SEC_A, 4=SEC_B
-    "R4": (58.0, AXIS + 10.0, 270, "F"), # SEC_A (gora) - SEC_B (dol)
-    "R5": (63.0, AXIS + 10.0, 270, "F"),
+    "T1": (45.0, AXIS + 10.0, 0, "F"),  # 1=wej (lewy gorny), 2=GND, 3=SEC_A, 4=SEC_B; rev K: pady x -+10
+    "R4": (60.0, AXIS + 10.0, 270, "F"), # SEC_A (gora) - SEC_B (dol); rev K: +2 mm (T1 26 x 15 mm)
+    "R5": (65.0, AXIS + 10.0, 270, "F"),
 
     # --- siec bramek A (przy Q1) i B (przesuniecie o DY) ---
     "C1": (64.0, Y1 + 10.0, 0, "F"),
@@ -64,29 +65,32 @@ P = {
     "C49": (91.0, Y1 + 8.0, 270, "F"),   # pin 1 = D_A (u gory), pin 2 = GND
     "C50": (91.0, Y2 + 8.0, 90, "F"),    # pin 2 = D_B (u gory), pin 1 = GND
 
-    # --- dlawiki: osie prostopadle do T2/T3/T4 ---
-    "L1": (113.0, 20.0, 90, "F"),       # 1=D_A (dol, y=30), 2=+50V (gora); >=3 mm od H7 (R3-003)
-    "L2": (113.0, 96.0, 270, "F"),      # 1=D_B (gora, y=86), 2=+50V (dol): lustro L1 wzgledem y = 58
-    #   (L1.1 8 mm nad rzedem D_A, L2.1 8 mm pod rzedem D_B -> Q1.D-L1.1 = Q2.D-L2.1)
-    "C13": (127.0, 16.0, 270, "F"),
-    "C14": (131.0, 16.0, 270, "F"),
-    "C15": (127.0, 100.0, 270, "F"),
-    "C16": (131.0, 100.0, 270, "F"),
+    # --- rev K: sekcja wyjsciowa od nowa (rdzenie Fair-Rite 2643102002, rezerwacje jak Forte 600) ---
+    # Dlawiki poziomo przy gornej / dolnej krawedzi (lustro wzgledem y = 58), pin 1 (dren) z lewej:
+    # L1.1 = (108, 9) -> sciezka w dol do D_A; L2.1 = (108, 107) -> w gore do D_B.
+    "L1": (118.0, 9.0, 0, "F"),          # courtyard 102..134 x 0,5..17,5 (H7 x <= 101,5; T2 od y = 18)
+    "L2": (118.0, 107.0, 0, "F"),        # courtyard y 98,5..115,5 (T3 do y = 98)
+    "C13": (137.0, 15.5, 0, "F"),        # 1 = +50V (lewy), 2 = GND
+    "C14": (143.0, 15.5, 0, "F"),
+    "C15": (137.0, 100.5, 180, "F"),     # 2 = +50V (lewy), 1 = GND (lustro C13/C14)
+    "C16": (143.0, 100.5, 180, "F"),
 
-    # --- Guanella 1:4: T2 nad T3, wejscia z lewej, wyjscia z prawej; raster 20 mm (R3-008),
-    # korytarz 7,8 mm miedzy C8 a T2.1/T3.1 na sciezke 5 mm (R3-005) ---
-    "T2": (122.0, AXIS - 10.0, 0, "F"),
-    "T3": (122.0, AXIS + 10.0, 0, "F"),
+    # --- Guanella 1:4: T2 nad T3 (Coax_Core_2643102002, courtyard 55 x 40), wejscia z lewej (x = 113),
+    # wyjscia z prawej (x = 157); T2/T3 lustrzane wzgledem y = 58 (pady 1/3 na y -+3,5 od srodka) ---
+    "T2": (135.0, AXIS - 20.0, 0, "F"),  # 38: courtyard 107,5..162,5 x 18..58
+    "T3": (135.0, AXIS + 20.0, 0, "F"),  # 78: courtyard y 58..98
 
     # --- balun i wyjscie ---
-    # rev I: T4 na jednej tulei OD 39 x 22 mm (HF_PA:Coax_Sleeve_39x22, courtyard 32 x 40 mm), J2 przy krawedzi
-    "T4": (174.0, AXIS, 0, "F"),
-    "J2": (195.0, AXIS - 2.5, 0, "F"),
+    # T4: Coax_Balun_2x2643102002 (55 x 55), obrot 90: wejscia 1 (OUT_A) i 3 (OUT_B) po lewej, x = 195,
+    # y = 53 / 63 (symetrycznie wzgledem 58); wyjscia 2 (RF_OUT) i 4 (GND) po prawej, x = 233.
+    # Rdzenie (ok. 52 x 29 mm) w dolnej czesci courtyardu: y 68..97.
+    "T4": (214.0, AXIS + 18.0, 90, "F"),
+    "J2": (247.0, AXIS - 5.0, 0, "F"),   # J2.1 (zyla) na y = 53, naprzeciw T4.2
 
-    # --- zasilanie +50 V (prawy gorny rog); J4 17 mm od H2 (R3-004), korytarz x > 188 wolny (R3-007) ---
-    "J4": (182.0, 14.0, 0, "F"),
-    "J5": (182.0, 30.0, 0, "F"),
-    "C48": (168.0, 12.0, 180, "F"),
+    # --- zasilanie +50 V (prawy gorny rog) ---
+    "J4": (236.0, 9.0, 0, "F"),
+    "J5": (236.0, 26.0, 0, "F"),
+    "C48": (207.0, 24.0, 0, "F"),        # pin 1 (+) na pionowej szynie +50V x = 207, pin 2 (GND) x = 214,5
 
     # --- bias i PTT (lewy dolny rog, poza rozpraszaczem) ---
     "J3": (16.0, 113.0, 0, "F"),
@@ -118,16 +122,17 @@ def _bank(first, x0, y, pitch=3.6, rot=270):
 # Banki blokady DC (12 x 10 nF na linie). Wspolna szyna OUT w srodku bloku, TLT na zewnatrz.
 # OA: wiersz C17-C22 (1=TLT_OA u gory), wiersz C23-C28 (1=OUT_A u gory).
 # OB: wiersz C35-C40 (1=TLT_OB u gory), wiersz C29-C34 (1=OUT_B u gory).
-BANK_X = 138.0  # rev I: 2 mm w lewo, miejsce na T4 (tuleja 39 x 22 mm)
-_bank(17, BANK_X, AXIS - 18.0)
-_bank(23, BANK_X, AXIS - 13.0)
-_bank(35, BANK_X, AXIS + 13.0)
-_bank(29, BANK_X, AXIS + 18.0)
+BANK_X = 166.0  # rev K: za T2/T3 (courtyard do x = 162,5), przed T4 (od x = 186,5)
+BANK_Y = 30.0   # gorny wiersz banku A; TLT_OA (T2.2, y = 34,5) miedzy wierszami
+_bank(17, BANK_X, BANK_Y)
+_bank(23, BANK_X, BANK_Y + 5.0)
+_bank(35, BANK_X, 2 * AXIS - BANK_Y - 5.0)
+_bank(29, BANK_X, 2 * AXIS - BANK_Y)
 
 # Oznaczenia przeniesione z sitodruku na F.Fab (gesty bank, opis bloku na sitodruku).
 HIDE_REF = {f"C{i}" for i in range(17, 41)} | {f"H{i}" for i in range(1, 11)}
-BANK_LABELS = [("C17-C22 / C23-C28", BANK_X + 9.0, AXIS - 22.5),
-               ("C35-C40 / C29-C34", BANK_X + 9.0, AXIS + 22.5)]
+BANK_LABELS = [("C17-C22 / C23-C28", BANK_X + 9.0, BANK_Y - 4.5),
+               ("C35-C40 / C29-C34", BANK_X + 9.0, 2 * AXIS - BANK_Y + 4.5)]
 
 # --- obrys: okna w PCB nad rozpraszaczem (x0, y0, x1, y1) ---
 # Q: korpus TO-247 (HF_PA:TO-247-3_Cutout, max wg karty) x -2.61..13.49, y -27.23..-5.03 (+0,5 mm luzu).
@@ -143,7 +148,7 @@ SPREADER = (22.0, 4.0, 106.0, 92.0)  # R3-002: obejmuje Q2, C50; sruby >= 4 mm o
 
 # Otwory montazowe (footprint tylko na plytce, pad = GND): naroza + sruby rozpraszacza.
 HOLES = {
-    "H1": (4.0, 4.0), "H2": (196.0, 4.0), "H3": (4.0, 116.0), "H4": (196.0, 116.0),
+    "H1": (4.0, 4.0), "H2": (BOARD_W - 4.0, 4.0), "H3": (4.0, 116.0), "H4": (BOARD_W - 4.0, 116.0),
     "H5": (28.0, 12.0), "H6": (68.0, 12.0), "H7": (98.0, 12.0),
     "H8": (70.0, 32.0), "H9": (28.0, 72.0), "H10": (65.0, 79.0),  # H10 poza korytarzem D_B (R3-005)
 }
@@ -176,6 +181,6 @@ SYM_PAIRS = [
 # o tej samej dlugosci co galaz na F.Cu.
 _t2 = P["T2"]
 _t3 = P["T3"]
-FEED_X = _t2[0] - 10.0 - 6.0
-FEED_A = (FEED_X, (_t2[1] - 2.5 + _t3[1] - 2.5) / 2)
-FEED_B = (FEED_X, (_t2[1] + 2.5 + _t3[1] + 2.5) / 2)
+FEED_X = _t2[0] - 22.0 - 6.0   # rev K: pady wejsciowe Coax_Core_2643102002 na x -22, y -+3,5
+FEED_A = (FEED_X, (_t2[1] - 3.5 + _t3[1] - 3.5) / 2)
+FEED_B = (FEED_X, (_t2[1] + 3.5 + _t3[1] + 3.5) / 2)
