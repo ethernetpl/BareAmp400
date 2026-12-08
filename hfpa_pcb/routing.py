@@ -94,7 +94,8 @@ OUT_A = [
     ("/TLT_OA", 1.8, [(134.4, 46.8), (BX1, 46.8)]),                 # dolny rzad C23-C28 (pin 2)
     ("/TLT_OA", 2.3, [(134.4, 38.2), (134.4, 46.8)]),               # spiecie rzedow + T2.2
     ("/OUT_A", 3.2, [(BX0 + 0.4, 42.5), (160.5, 42.5)]),            # srodek bloku (OUT_A)
-    ("/OUT_A", 3.0, [(160.5, 42.5), (160.5, 55.5)]),                # -> T4.1
+    ("/OUT_A", 4.3, [(160.5, 42.5), (160.5, 53.0)]),                # -> T4.1 (runda 5 S-3: 3,0 -> 4,3 mm, 1 mm od padow banku)
+    ("/OUT_A", 3.0, [(160.5, 53.0), (160.5, 55.5)]),                # przy T4: pady OUT_A/OUT_B 5 mm od siebie
 ]
 for net, w, pts in OUT_A:
     T(net, w, *pts)
@@ -477,15 +478,70 @@ def route_small_all(ctx, nets, log=print, attempts=8):
 
 
 # ----------------------------------------------------------------------------- przelotki GND
+# Runda 5 (S-1): skupiska przelotek GND przy zrodlach Q1/Q2 (w padzie S i pod nim) i przy padach GND C49/C50.
+# Obszary (x0, y0, x1, y1) dla polowki A; polowka B = przesuniecie o DY. Przelotka tylko tam, gdzie miejsce jest
+# wolne w OBU polowkach (symetria). Te pady pomija gnd_vias_at_pads().
+CLUSTERS = [
+    ("Q.S", (83.6, 35.8, 87.2, 46.0), 8),     # pad Q1.2 (85,44; 38 +-2,5) i pole pod nim do sieci G_A
+    ("C.GND", (88.0, 46.4, 94.0, 51.0), 5),   # pad GND C49.2 (91; 47,47), pod strefa D_A
+]
+CLUSTER_PADS = {"Q1.2", "Q2.2", "C49.2", "C50.1"}
+CLUSTER_PITCH = 1.6
+
+
+def gnd_via_clusters(ctx, log=print):
+    r = VIA_D / 2
+    blk = blocked(ctx, "GND", r, extra=0.1, holes_all=True)
+    paint_gnd_vias(ctx, blk)
+    total = 0
+    for name, (x0, y0, x1, y1), nmax in CLUSTERS:
+        placed = 0
+        y = y0
+        while y <= y1 + 1e-6 and placed < nmax:
+            x = x0
+            while x <= x1 + 1e-6 and placed < nmax:
+                ok = True
+                for dy in (0.0, PL.DY):
+                    i, j = int(round(x / RES)), int(round((y + dy) / RES))
+                    if not (0 <= i < NX and 0 <= j < NY) or blk[j, i]:
+                        ok = False
+                if ok:
+                    for dy in (0.0, PL.DY):
+                        ctx.via("GND", x, y + dy)
+                        paint(blk, "cap", ((x, y + dy), (x, y + dy), 0), 2 * r + 0.3)
+                    placed += 1
+                x += CLUSTER_PITCH
+            y += CLUSTER_PITCH
+        log(f"  GND: skupisko {name}: {placed} przelotek na polowke")
+        total += 2 * placed
+    return total
+
+
+def mask_opening_spreader(board, P):
+    """Runda 5 (S-2): otwarcie maski B.Mask nad rozpraszaczem (wykonczenie ENIG, decyzja uzytkownika)."""
+    x0, y0, x1, y1 = PL.SPREADER
+    s = pcbnew.PCB_SHAPE(board)
+    s.SetShape(pcbnew.SHAPE_T_RECT)
+    s.SetStart(P(x0, y0))
+    s.SetEnd(P(x1, y1))
+    s.SetFilled(True)
+    s.SetWidth(0)
+    s.SetLayer(pcbnew.B_Mask)
+    board.Add(s)
+
+
 def gnd_vias_at_pads(ctx, log=print):
     """Kazdy pad SMD GND na F.Cu dostaje przelotke (najblizsze wolne miejsce do 4 mm) i krotka sciezke."""
     r = VIA_D / 2
     blk_via = blocked(ctx, "GND", r, holes_all=True)
+    paint_gnd_vias(ctx, blk_via)
     blk_trk = blocked(ctx, "GND", 0.4)
     n_ok = 0
     for fp in ctx.b.GetFootprints():
         for pad in fp.Pads():
             if pad.GetNetname() != "GND" or pad.HasHole() or not pad.IsOnLayer(pcbnew.F_Cu):
+                continue
+            if f"{fp.GetReference()}.{pad.GetNumber()}" in CLUSTER_PADS:
                 continue
             c = pad.GetPosition()
             cx = pcbnew.ToMM(c.x) - PL.ORIGIN[0]
@@ -517,9 +573,17 @@ def gnd_vias_at_pads(ctx, log=print):
     return n_ok
 
 
+def paint_gnd_vias(ctx, blk):
+    """Istniejace przelotki GND jako przeszkoda dla nowych (odstep otwor-otwor)."""
+    for lays, n, kind, geom in ctx.items:
+        if n == "GND" and kind == "cap" and lays == {"F", "B"}:
+            paint(blk, "cap", geom[:2] + (0,), VIA_D + 0.3)
+
+
 def stitching(ctx, pitch=5.0):
     r = VIA_D / 2
     blk = blocked(ctx, "GND", r, extra=0.3, holes_all=True)
+    paint_gnd_vias(ctx, blk)
     # nie wiercic w padach SMD GND ani pod korpusami elementow (courtyard)
     for fp in ctx.b.GetFootprints():
         if fp.GetReference().startswith("H"):
@@ -579,9 +643,11 @@ def route(board, P, log=print):
     for net in route_small_all(ctx, SMALL_NETS, log=log):
         errs.append(f"router: nie poprowadzono {net}")
     # masa: przelotki przy padach, zszywanie, strefy GND
+    n_cl = gnd_via_clusters(ctx, log=log)
     n_pad = gnd_vias_at_pads(ctx, log=log)
     n_st = stitching(ctx)
-    log(f"routing: przelotki GND przy padach {n_pad}, zszywajace {n_st}")
+    log(f"routing: przelotki GND w skupiskach {n_cl}, przy padach {n_pad}, zszywajace {n_st}")
+    mask_opening_spreader(board, P)
     W, H = PL.BOARD_W, PL.BOARD_H
     ctx.zone("GND", [(0, 0, W, H)], pcbnew.B_Cu, 0, pcbnew.ZONE_CONNECTION_THT_THERMAL)
     ctx.zone("GND", [(0, 0, W, H)], pcbnew.F_Cu, 0, pcbnew.ZONE_CONNECTION_THT_THERMAL)

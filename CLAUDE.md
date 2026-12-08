@@ -106,8 +106,9 @@ Metoda:
 3c. `pcb`: recenzja płytki po poprawkach użytkownika (DRC, rendery, Gemini). Brama: DRC = 0 błędów i zgodność ze schematem.
 4. `fab`: eksport Gerberów dopiero po przeglądzie człowieka.
 
-Aktualny etap: **route** (sch zamknięty w rundzie 2; place zamknięty w rundzie 4 decyzją użytkownika bez recenzji Gemini;
-runda 5: routing z generatora `hfpa_pcb/routing.py`, DRC 0 błędów, czeka na recenzję `/pcb-loop route B`).
+Aktualny etap: **pcb** (sch zamknięty w rundzie 2; place w rundzie 4; route zamknięty w rundzie 5 przeglądem skryptem
+`tools/pcb_check.py` bez Gemini, decyzja użytkownika; przekazanie 2026-12-08, tag `handoff-to-user`, `review/HANDOFF.md`).
+GENERATOR PCB ZAMKNIĘTY: nie uruchamiaj `hfpa_pcb/build.py` bez wyraźnej zgody użytkownika.
 
 ## Pętla (komenda `/pcb-loop <etap> B`)
 Tryb B (płatne konto Gemini): tworzysz paczkę i `review/NEXT_PROMPT.txt`, użytkownik uruchamia

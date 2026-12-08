@@ -122,3 +122,12 @@ Runda 5 | S-3 | minor | przyjęte jako kompromis | Zwężenia klasy RF_HiPwr: TL
 Runda 5 | S-4 | OK | prąd | +50V gałęzie 6 mm: ΔT 4,3 K przy 10 A; wspólny odcinek J4 10 mm: 9,0 K przy 20 A; DC drenów płynie strefami D_A/D_B.
 Runda 5 | S-5 | znany kompromis | courtyard | +50V pod tuleją T4 (39,9 mm), BIAS_A/B pod T1 (14,4/11,8 mm): opisane w rundzie 5, do sprawdzenia pomiarem w TX.
 Pozostałe OK: klasy sieci, B.Cu tylko GND (1 wyspa, 96,7 %), brak padów THT innych sieci nad rozpraszaczem, symetria A/B ≤ 1,5 %, bias ≥ 35 mm od drenów, brak równoległych odcinków bramka/dren < 5 mm, U1.2 ≠ GND.
+Poprawki po przeglądzie skryptem (decyzja użytkownika 2026-12-08: wprowadzić wszystkie, nie czekać na Gemini):
+- S-1 przyjęta: skupiska przelotek GND (routing.py `CLUSTERS`): po 8 przy Q1.2/Q2.2 (4 w padzie, 4 obok), po 4 przy C49.2/C50.1;
+  symetria A/B wymuszona (przelotka tylko, gdy miejsce wolne w obu połówkach). Siatka zszywająca i przelotki przy padach
+  omijają teraz istniejące przelotki GND (wcześniej 2 ostrzeżenia hole_to_hole).
+- S-2 przyjęta: otwarcie B.Mask nad rozpraszaczem (22–106 × 4–92 mm), wykończenie ENIG (moja rekomendacja, płaska powierzchnia).
+- S-3 przyjęta częściowo: OUT_A/B do T4 3,0 → 4,3 mm (4,4 mm dawało 0,95 mm od padów banku); ostatnie 2,5 mm przy T4 3,0 mm
+  (pady T4.1/T4.3 5 mm od siebie; przy 4,3 mm odstęp OUT_A–OUT_B 0,7 mm).
+Wynik: DRC 0 błędów, 0 nieprowadzonych, parity 0, 15 ostrzeżeń sitodruku; pcb_check 14 OK / 3 uwagi (kompromisy) / 0 błędów.
+Zamknięcie etapu route bez recenzji Gemini (decyzja użytkownika). Przekazanie: review/HANDOFF.md, tag handoff-to-user.
