@@ -34,3 +34,10 @@ STAN (2026-12-08, rev K, rdzenie wg Forte 600 / SP6GK):
   Uwaga: karty "part-models" Fair-Rite to tylko rysunek wymiarowy; AL/Ae/le nie sa w nich podane
   (dane materialu 43: https://fair-rite.com, "43 Material Data Sheet").
   BRAK (opcjonalnie): C48 (elektrolit 470u/100V), C49/C50 (390p C0G >=500V 1210), R4-R7 (2512/2816), TDK C3225C0G2J103J.
+
+STAN (2026-12-08, przejscie spodu PCB na SMD - plyta Cu pod calym PCB):
+  OK  Bourns_3269.pdf     (3269 1/4" SMD trimmer; 0,25 W @ 85 C; wersja W pionowa) -> RV1/RV2 zamiast 3296W
+  OK  IRF9520NSPBF.pdf    (IRF9520NS/L PbF, D2Pak i TO-262; tabele elektryczne jako obrazy) -> Q3 zamiast TO-220
+  OK  l7805cv.pdf         obejmuje D2PAK (L7805CD2T-TR) -> U1
+  BRAK  Wurth 7466005R (REDCUBE SMT, M5, 70 A) -> J4/J5: serwer Wurth blokuje pobieranie automatyczne; pobrac recznie
+  BRAK  elektrolit SMD -> C48 (470 uF/100 V w SMD nie potwierdzony; propozycja do decyzji)
