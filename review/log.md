@@ -131,3 +131,5 @@ Poprawki po przeglądzie skryptem (decyzja użytkownika 2026-12-08: wprowadzić 
   (pady T4.1/T4.3 5 mm od siebie; przy 4,3 mm odstęp OUT_A–OUT_B 0,7 mm).
 Wynik: DRC 0 błędów, 0 nieprowadzonych, parity 0, 15 ostrzeżeń sitodruku; pcb_check 14 OK / 3 uwagi (kompromisy) / 0 błędów.
 Zamknięcie etapu route bez recenzji Gemini (decyzja użytkownika). Przekazanie: review/HANDOFF.md, tag handoff-to-user.
+
+2026-12-08: gniazdo jack 2,5 mm na PTT - rezygnacja (decyzja użytkownika). PTT przez J3 (pin 2 = PTT, pin 3 = GND), przewód/zworka; bez zmian w schemacie i PCB.
