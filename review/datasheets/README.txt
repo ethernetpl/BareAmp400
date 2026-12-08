@@ -39,5 +39,10 @@ STAN (2026-12-08, przejscie spodu PCB na SMD - plyta Cu pod calym PCB):
   OK  Bourns_3269.pdf     (3269 1/4" SMD trimmer; 0,25 W @ 85 C; wersja W pionowa) -> RV1/RV2 zamiast 3296W
   OK  IRF9520NSPBF.pdf    (IRF9520NS/L PbF, D2Pak i TO-262; tabele elektryczne jako obrazy) -> Q3 zamiast TO-220
   OK  l7805cv.pdf         obejmuje D2PAK (L7805CD2T-TR) -> U1
-  BRAK  Wurth 7466005R (REDCUBE SMT, M5, 70 A) -> J4/J5: serwer Wurth blokuje pobieranie automatyczne; pobrac recznie
-  BRAK  elektrolit SMD -> C48 (470 uF/100 V w SMD nie potwierdzony; propozycja do decyzji)
+  OK  Wurth_7466005R.pdf  (WP-SMBU REDCUBE SMT, rev 001.004, 2022-02-09) -> J4/J5: korpus O9 x 5 mm + kolnierz O6 x 1 mm
+                          w otworze NPTH O6,2; pole Cu O10; gwint M5 przelotowy (6 mm); 70 A; 2,2 N*m
+                          UWAGA: kolnierz 1 mm < PCB 1,6 mm (koniec gwintu 0,6 mm nad plyta Cu). Sruba: wkrecenie
+                          <= 5,5 mm od gory zacisku (dlugosc sruby <= grubosc oczka + podkladki + 5,5 mm).
+  OK  Panasonic_FK_EEVFK1K471M.pdf  (FK series catalog, 10-Feb-26) -> C48: EEVFK1K471M 470 uF / 80 V, O18 x 16,5 (K16),
+                          ripple 917 mA (100 kHz, 105 C), Z 0,153 ohm, 2000 h; pola wg karty s. 2: a = 6,0, b = 7,9, c = 2,5 mm
+                          (KiCad CP_Elec_18x17.5 to Vishay, inne pola -> wlasny footprint). Alternatywa 100 V: EEVFK2A331M 330 uF.

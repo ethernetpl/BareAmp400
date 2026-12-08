@@ -172,3 +172,7 @@ U1, Q3, RV1, RV2. Decyzja: wszystko SMD (jak Forte 600). Wymaga zmiany footprint
 otwarcia generatora PCB (do potwierdzenia przy wdrożeniu). Brakujące karty: Bourns 3269, IRF9520NS (D2PAK), zacisk
 M5 SMD (wybór użytkownika), elektrolit SMD 470 uF/100 V (wybór). L7805CD2T: karta ST (l7805cv.pdf) obejmuje D2PAK.
 Runda 4 (Gemini) wstrzymana do czasu wdrożenia (recenzja płytki, która się zmieni, zużyje limit).
+2026-12-08: karty do przejścia na SMD sprawdzone. J4/J5 = Würth 7466005R (M5, 70 A, kołnierz 1 mm w NPTH Ø6,2, nie wystaje
+pod PCB; ryzyko: za długa śruba dosięga płyty Cu 0,6 mm pod końcem gwintu -> limit wkręcenia 5,5 mm i otwór Ø12 w płycie
+pod J4). C48 = Panasonic EEVFK1K471M 470 µF / 80 V K16 (decyzja użytkownika: Panasonic; 55 V max / 80 V = 69 %).
+RV1/RV2 = Bourns 3269W, Q3 = IRF9520NS (D2PAK), U1 = L7805CD2T (D2PAK), J3 = pola SMD pod przewody.
