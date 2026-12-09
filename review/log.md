@@ -314,3 +314,10 @@ Na prośbę użytkownika poprawione (pcbnew API, bez generatora):
 - przesunięte oznaczenia H2, L1, H3 (sitodruk poza krawędzią / na J3).
 Wynik: DRC (z wypełnieniem stref) 0 naruszeń, 0 niepołączonych; parity: tylko 2 zamierzone ostrzeżenia T4 (rev P).
 tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
+
+## 2026-12-09: maska B.Mask otwarta na całym spodzie (decyzja z BRIEF 2026-12-08, dotąd niewdrożona)
+- B.Mask: wypełniony prostokąt na cały obrys = goła miedź GND pod płytą Cu 3 mm (kontakt termiczny i masa RF).
+- Sprawdzone: na B.Cu tylko GND (brak padów/przelotek innych sieci; J4/J5 mają otwory NPTH Ø6,2 bez miedzi).
+- Dodana strefa zakazu miedzi B.Cu Ø12 wokół otworu J4 (+50 V, śruba M5), zgodna z otworem Ø12 w płycie Cu;
+  wcześniej masa dochodziła do krawędzi otworu (0,6 mm od gwintu).
+- DRC: 0 naruszeń, 0 niepołączonych; parity: 2 zamierzone ostrzeżenia T4.
