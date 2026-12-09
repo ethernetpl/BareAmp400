@@ -1,0 +1,3 @@
+[submodule "knowledge_base/Forte-600-HF-RF-Amplifier"]
+	path = knowledge_base/Forte-600-HF-RF-Amplifier
+	url = https://github.com/SP6GK/Forte-600-HF-RF-Amplifier
