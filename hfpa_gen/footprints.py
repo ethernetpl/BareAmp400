@@ -222,6 +222,7 @@ def write_all(d):
         # obrys pol lutowniczych (ok. 5,7 x 3,5 mm) zmierzony ze skali rysunku (31,7 px/mm, sprawdzone na 5 wymiarach,
         # zgodnosc ok. 1 %); pady SMD z zapasem ok. 0,6 mm na strone. Zatrzaski: szczeliny NPTH (plyta 1,6 > 1,5 mm,
         # nie wychodza na spod). Orientacja 0 st.: czolo (wtyk) w strone +x; pad 1 (+, styk przy scietych naroznikach) u gory.
+        # Na PCB czolo wystaje 5 mm poza obrys (do obudowy); sitodruk konczy sie 5,75 mm przed czolem.
         'AMASS_XT60PT-M': _fp(
             'AMASS_XT60PT-M', 'Gniazdo XT60 meskie SMD AMASS XT60PT-M (45 A, 500 V DC). 1 = +, 2 = -. Czolo w strone +x. '
             'Pola lutownicze ze skali rysunku karty V1.2 (karta nie podaje land patternu): sprawdzic z probka przed zamowieniem',
@@ -230,7 +231,7 @@ def write_all(d):
             (-11.35, -7.75, 11.35, 7.75), (-11.6, -8.0, 11.6, 8.0), -9.0, 9.0,
             notes=[('+', -12.6, -3.6), ('-', -12.6, 3.6)],
             fab=[(-9.45, -5.35, -3.7, -1.9), (-9.45, 1.9, -3.7, 5.35)],
-            silk=[(-11.5, -7.9, -11.5, 7.9), (-11.5, -7.9, 10.5, -7.9), (-11.5, 7.9, 10.5, 7.9)],
+            silk=[(-11.5, -7.9, -11.5, 7.9), (-11.5, -7.9, 5.6, -7.9), (-11.5, 7.9, 5.6, 7.9)],  # do krawedzi PCB (czolo 5 mm za obrysem)
             raw=['(pad "" np_thru_hole oval (at 1.0 -6.7) (size 1.8 0.8) (drill oval 1.8 0.8) (layers "*.Cu" "*.Mask") (uuid %s))',
                  '(pad "" np_thru_hole oval (at 1.0 6.7) (size 1.8 0.8) (drill oval 1.8 0.8) (layers "*.Cu" "*.Mask") (uuid %s))'],
             models=['XT60PT-M_AMASS']),

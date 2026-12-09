@@ -53,4 +53,3 @@ STAN (2026-12-09, rev Q - zasilanie 50 V przez XT60):
                           styki co 7,2; zatrzaski 2 x 0,5 x 1,6 mm, wystaja 1,5 mm, rozstaw 13,4, 10,35 od czola.
                           UWAGA: karta NIE podaje land patternu - pola lutownicze zmierzone ze skali rysunku (sprawdzic z probka).
                           Polaryzacja (decyzja uzytkownika): + = styk przy scietych naroznikach (patrzac na czolo, plytka na dole: prawy).
-  --  Amass_XT60PT-F.pdf  (wersja zenska, tylko do porownania; nieuzywana)
