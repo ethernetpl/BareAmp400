@@ -232,7 +232,8 @@ def write_all(d):
             fab=[(-9.45, -5.35, -3.7, -1.9), (-9.45, 1.9, -3.7, 5.35)],
             silk=[(-11.5, -7.9, -11.5, 7.9), (-11.5, -7.9, 10.5, -7.9), (-11.5, 7.9, 10.5, 7.9)],
             raw=['(pad "" np_thru_hole oval (at 1.0 -6.7) (size 1.8 0.8) (drill oval 1.8 0.8) (layers "*.Cu" "*.Mask") (uuid %s))',
-                 '(pad "" np_thru_hole oval (at 1.0 6.7) (size 1.8 0.8) (drill oval 1.8 0.8) (layers "*.Cu" "*.Mask") (uuid %s))']),
+                 '(pad "" np_thru_hole oval (at 1.0 6.7) (size 1.8 0.8) (drill oval 1.8 0.8) (layers "*.Cu" "*.Mask") (uuid %s))'],
+            models=['XT60PT-M_AMASS']),
         'Coax_Pigtail_Pads': _fp(
             'Coax_Pigtail_Pads', 'Pola pod przylutowanie kabla koncentrycznego: 1 = żyła, 2 = ekran (dwa pola), odstęp 2,5 mm',
             'coax pigtail',

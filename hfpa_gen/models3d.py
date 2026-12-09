@@ -355,6 +355,28 @@ def elektrolit_k16():
     return m
 
 
+XT60_YELLOW = (0.95, 0.74, 0.10)
+GOLD = (0.90, 0.72, 0.30)
+
+
+def xt60pt_m():
+    """J4: AMASS XT60PT-M (karta V1.2): korpus 22,7 x 15,5, wysokosc 8,4; styki co 7,2 na osi korpusu (z = 4,2);
+    pola lutownicze ok. 5,7 x 3,5 od 20,8 od czola. Tyl (strona lutowania) nizszy i zaokraglony: stopnie odczytane ze
+    skali widoku bocznego (orientacyjnie). Footprint: srodek korpusu w (0, 0), czolo (wtyk) w strone +x."""
+    m = Mesh()
+    yb = 7.75
+    for x1, x2, h in ((-11.35, -8.5, 3.6), (-8.5, -5.8, 5.6), (-5.8, -3.15, 7.4), (-3.15, 11.35, 8.4)):
+        m.box(XT60_YELLOW, x1, -yb, 0.15, x2, yb, h)
+    for sy in (-1, 1):
+        y = sy * 3.6
+        m.box(HOLE, 11.35, y - 2.3, 4.2 - 2.3, 11.37, y + 2.3, 4.2 + 2.3)          # gniazdo w oslonie (czolo)
+        m.tube(GOLD, (11.0, y, 4.2), 'x', 1.75, 0.6, 1.0)                           # pin O3,5 (czolo)
+        m.box(GOLD, -9.45, y - 1.7, 0.0, -3.7, y + 1.7, 0.2)                        # pole lutownicze styku
+    m.box((0.2, 0.2, 0.2), -1.0, -yb - 0.02, 6.0, 1.0, -yb, 6.4)                     # znak "+" na boku (od pinu 1)
+    m.box((0.2, 0.2, 0.2), -0.2, -yb - 0.02, 5.2, 0.2, -yb, 7.2)
+    return m
+
+
 MODELS = {
     'TLT_Para_2643102002_Gorny': tlt_pair_gorny,
     'TLT_Para_2643102002_Dolny': lambda: tlt_pair_gorny(swap=True).mirror_y(),
@@ -365,6 +387,7 @@ MODELS = {
     'TO-247-3L_HT20340S': to247_ht20340s,
     'TO-220-2_PWR220T-20': to220_pwr220t,
     'Potentiometer_Bourns_3269W': pot_3269w,
+    'XT60PT-M_AMASS': xt60pt_m,
 }
 
 
