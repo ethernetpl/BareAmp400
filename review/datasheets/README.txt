@@ -46,3 +46,11 @@ STAN (2026-12-08, przejscie spodu PCB na SMD - plyta Cu pod calym PCB):
   OK  Panasonic_FK_EEVFK1K471M.pdf  (FK series catalog, 10-Feb-26) -> C48: EEVFK1K471M 470 uF / 80 V, O18 x 16,5 (K16),
                           ripple 917 mA (100 kHz, 105 C), Z 0,153 ohm, 2000 h; pola wg karty s. 2: a = 6,0, b = 7,9, c = 2,5 mm
                           (KiCad CP_Elec_18x17.5 to Vishay, inne pola -> wlasny footprint). Alternatywa 100 V: EEVFK2A331M 330 uF.
+
+STAN (2026-12-09, rev Q - zasilanie 50 V przez XT60):
+  OK  Amass_XT60PT-M.pdf  (AMASS XT60PT-M, karta V1.2, zrodlo: TME) -> J4 (zamiast J4/J5 Wurth 7466005R, nieuzywane od rev Q)
+                          gniazdo XT60 meskie SMD poziome; 45 A ciagle / 60 A chwilowo, 500 V DC, 0,5 mOhm; korpus 22,7 x 15,5 x 8,4;
+                          styki co 7,2; zatrzaski 2 x 0,5 x 1,6 mm, wystaja 1,5 mm, rozstaw 13,4, 10,35 od czola.
+                          UWAGA: karta NIE podaje land patternu - pola lutownicze zmierzone ze skali rysunku (sprawdzic z probka).
+                          Polaryzacja (decyzja uzytkownika): + = styk przy scietych naroznikach (patrzac na czolo, plytka na dole: prawy).
+  --  Amass_XT60PT-F.pdf  (wersja zenska, tylko do porownania; nieuzywana)
