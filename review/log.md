@@ -356,3 +356,9 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
   Maska B.Mask rozszerzona na występ. Usunięta reguła DRU REDCUBE (J4/J5 M5, nieaktualna od rev Q).
 - DRC (refill, wszystkie poziomy): 0 naruszeń, 0 niepołączonych; parity: tylko 2 zamierzone ostrzeżenia T4.
   pcb_check: OK 19, UWAGA 5, BLAD 0 (bez zmian). Symetria toru RF nietknięta (zmiany tylko w części DC z przodu).
+
+## 2026-12-09 decyzja użytkownika: dwa dławiki L1/L2 zostają
+- Pytanie o jeden dławik na +50 V. Jeden zwykły dławik odrzucony: cały prąd drugiego drenu płynąłby przez linie TLT
+  (D_A → T3 → TLT_MID → T2 → D_B), ok. 30 A·zw na tulejach 2643102002 (ferryt 43) → nasycenie, utrata symetrii, ok. 20 A
+  w jednym dławiku. Wariant z dławikiem bifilarnym (DC strumienie się znoszą) omówiony, nie wdrożony (odstępstwo od szkicu).
+- Decyzja: zostają osobne L1 i L2 wg szkicu. Uwagi recenzenta o zastąpieniu ich jednym dławikiem odrzucać bez nowego dowodu.
