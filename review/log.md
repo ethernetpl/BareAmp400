@@ -327,3 +327,9 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
 - Schemat: J4 = XT60PT-M (1 = +50V, 2 = GND), J5 usunięty; gen ERRORS 0, filecheck identical True, ERC 0.
 - Footprint ze skali rysunku karty AMASS V1.2 (brak land patternu w karcie) – do sprawdzenia z próbką.
 - PCB: DRC 0 / niepołączone 0; parity: 2 zamierzone ostrzeżenia T4; pcb_check BŁĄD 0.
+
+## 2026-12-09: J4 (XT60PT-M) przesunięty, czoło 5 mm poza obrysem (do obudowy)
+- Środek korpusu (261,65; 56), czoło x = 273 (krawędź 268); szczeliny zatrzasków x = 262,65 (na płytce).
+- Strefa +50V 242–259,5 × 44–55; 5 przelotek GND pod nowym położeniem padów usuniętych, 4 dodane przy padzie GND.
+- Sitodruk footprintu skrócony do krawędzi; oznaczenie J4 na lewo od gniazda. Karta XT60PT-F usunięta.
+- DRC 0 / niepołączone 0; parity: 2 zamierzone ostrzeżenia T4; pcb_check BŁĄD 0 (szyna +50V 10 mm, dT 9 K).
