@@ -362,3 +362,12 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
   (D_A → T3 → TLT_MID → T2 → D_B), ok. 30 A·zw na tulejach 2643102002 (ferryt 43) → nasycenie, utrata symetrii, ok. 20 A
   w jednym dławiku. Wariant z dławikiem bifilarnym (DC strumienie się znoszą) omówiony, nie wdrożony (odstępstwo od szkicu).
 - Decyzja: zostają osobne L1 i L2 wg szkicu. Uwagi recenzenta o zastąpieniu ich jednym dławikiem odrzucać bez nowego dowodu.
+
+## 2026-12-09 symetria: C46 i otwory dociskowe przy Q2 (prośba użytkownika)
+- C46 ustawiony jak C47 (obrót 180°, przesunięcie −40 mm w y jak Q1/Q2, R8/R9): (77; 84). BIAS_A poprowadzona od dołu
+  (y = 85,6, 0,8 mm) do pola C46; odstęp do pola GND 0,47 mm.
+- H8 → (83; 92,8): lewy górny róg okna Q2 jak H6 przy Q1 (84; 52), 1,7 mm od dokładnego przesunięcia (C3, ścieżka G_A).
+- H10 → (114; 98): prawa strona Q2 na osi między strefami D_A/D_B (pozycja jak H7, (114; 92), leżałaby w miedzi D_A).
+  Obie strefy drenów tracą po 21,4 mm² (698,5→677,1 | 736,4→715,0; różnica 5,2 → 5,3 %). Usunięta 1 przelotka GND pod H8.
+- DRC: 0 / 0, parity: 2 zamierzone ostrzeżenia T4; pcb_check OK 19, UWAGA 5, BLAD 0; B.Cu 98,0 %, 1 wyspa.
+- Mechanika: otwory H8 i H10 w płycie Cu w nowych miejscach.
