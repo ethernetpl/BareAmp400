@@ -303,3 +303,14 @@ tools/modele_3d.py (pozycje bez zmian). Schemat bez zmian; DRC jak w rev P (0 b�
 RV1/RV2 Bourns 3269W (karta: 6,35 × 6,35 × 4,32, wyprowadzenia 1,02, na padach footprintu KiCada). Model 3269W dopisany
 na płytce (tools/model_3269w.py), bo biblioteczny .step nie istnieje w KiCad 10; DRC bez nowych ostrzeżeń.
 Uwaga: Spec T1 w BOM nie podaje liczby zwojów (tylko rdzeń); Forte: 2:1, wtórne = ekran RG142. Do decyzji użytkownika.
+
+## 2026-12-09: poprawki DRC po ręcznej edycji płytki przez użytkownika (etap pcb)
+Użytkownik przesunął elementy o -34 mm i skrócił płytkę z lewej strony (lewa krawędź usunięta, obrys otwarty).
+Na prośbę użytkownika poprawione (pcbnew API, bez generatora):
+- obrys domknięty: lewa krawędź x = 39,66 mm, narożniki R3 jak po prawej (płytka 228,3 × 120 mm);
+- usunięte 12 przelotek siatki zszywającej, które po przesunięciu kolidowały: 3 w wycięciu przy R1–R3 (wiszące, brak połączenia GND),
+  5 w otworach H3/H5/H8, 1 GND za blisko /BIAS_RAIL (0,075 mm), 3 dawne GND wchłonięte przez pady (J1 → /RF_IN, tab Q3 → /BIAS_RAIL);
+- usunięty zdublowany wiszący odcinek Net-(Q3-G) przy C45;
+- przesunięte oznaczenia H2, L1, H3 (sitodruk poza krawędzią / na J3).
+Wynik: DRC (z wypełnieniem stref) 0 naruszeń, 0 niepołączonych; parity: tylko 2 zamierzone ostrzeżenia T4 (rev P).
+tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
