@@ -1510,6 +1510,17 @@
 			(uuid "1dc9e30b-d7de-49cd-a773-b01c0dda249c")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/HF_PA.3dshapes/XT60PT-M_AMASS.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
