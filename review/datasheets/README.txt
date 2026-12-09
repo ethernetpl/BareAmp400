@@ -53,3 +53,10 @@ STAN (2026-12-09, rev Q - zasilanie 50 V przez XT60):
                           styki co 7,2; zatrzaski 2 x 0,5 x 1,6 mm, wystaja 1,5 mm, rozstaw 13,4, 10,35 od czola.
                           UWAGA: karta NIE podaje land patternu - pola lutownicze zmierzone ze skali rysunku (sprawdzic z probka).
                           Polaryzacja (decyzja uzytkownika): + = styk przy scietych naroznikach (patrzac na czolo, plytka na dole: prawy).
+
+STAN (2026-12-09, rev R - +12 V przez XT60, PTT przez jack 3,5 mm):
+  OK  Amass_XT60PT-M.pdf  -> takze J3 (+12V), ta sama karta co J4.
+  OK  SameSky_SJ-352x-SMT.pdf  (Same Sky / CUI SJ-352X-SMT, 04/2025, zrodlo: sameskydevices.com, link z TME SJ3523SMTTR) -> J5 PTT
+                          jack 3,5 mm stereo SMD, 1 A / 12 V DC; korpus 6 x 14,5 x 5, nos O5 dl. 2,5; piny 1 = sleeve, 2 = tip,
+                          3 = ring (SJ-3523: bez pinu 4). Pola z biblioteki KiCad Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal,
+                          zgodne z "Recommended PCB Layout" karty (obrot 180 st.).

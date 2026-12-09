@@ -189,6 +189,11 @@ sym('Conn_Bolt', 'J', [P('1', '1', 5.08, 0, 180, 3.81)],
     ref_at=(0, 2.54), val_at=(0, -2.54))
 
 # rev Q: wejscie zasilania XT60PT-M (AMASS, SMD): 1 = +50V, 2 = GND; rozstaw pinow symbolu jak dawne J4/J5 (3 jedn.)
+sym('Conn_Jack_TRS', 'J', [P('T', 'T', 5.08, 0, 180, 3.81), P('R', 'R', 5.08, -2.54, 180, 3.81),
+                            P('S', 'S', 5.08, -5.08, 180, 3.81)],
+    [('rect', -2.54, 1.27, 1.27, -6.35, 'background')],
+    desc='Gniazdo jack 3,5 mm stereo (T = tip, R = ring, S = sleeve)', kw='connector audio jack 3.5mm trs',
+    fpf='Jack*3.5mm*', hide_pin_numbers=True, hide_pin_names=False, ref_at=(-0.635, 2.54), val_at=(-0.635, -7.62))
 sym('Conn_XT60', 'J', [P('1', '+', 5.08, 0, 180, 3.81), P('2', '-', 5.08, -7.62, 180, 3.81)],
     [('rect', -2.54, 1.27, 1.27, -8.89, 'background')],
     desc='Gniazdo zasilania XT60 (1 = +, 2 = -)', kw='connector power xt60', fpf='*XT60*', hide_pin_numbers=False,

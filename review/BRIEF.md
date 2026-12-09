@@ -62,6 +62,8 @@ się w generatorze, a nie ręcznie w pliku `.kicad_sch`.
   Wdrożone w rev L (H11–H14 w prawej części; pod J4 otwór ok. Ø12 w płycie Cu).
   Rev Q (2026-12-09): J4/J5 M5 zastąpione gniazdem SMD XT60PT-M (czoło 5 mm poza obrysem PCB) – otwór Ø12 w płycie Cu
   pod J4 NIE jest już potrzebny. Płytka skrócona przez użytkownika z lewej strony do 228,3 × 120 mm (H1 usunięty).
+  Rev R (2026-12-09): z przodu (lewa krawędź) +12 V przez XT60PT-M (J3) i PTT przez jack 3,5 mm SMD (J5); oba czołami
+  5 mm poza obrysem jak J4; pod J5 występ obrysu 1,75 × 13 mm (0,9 mm poza rysunkiem płyty Cu).
 - **R1–R3:** w oknie nad tym samym rozpraszaczem. Tab PWR220T-20 izolowany (karta: 2 kV AC, Rthj 6,5 °C/W); przy R2 5,7 W ok. +37 K złącze–tab.
 - **U1 (L7805CD2T, D²PAK):** pole tabu na F.Cu = pin GND regulatora podniesiony diodą D1 (nie masa płytki); straty ok. 0,1 W.
 - **Złącza:** J1 i J2 to pola pod przewód PTFE do gniazd UHF w obudowie (rev J2); J1 lewa krawędź, J2 prawa krawędź;

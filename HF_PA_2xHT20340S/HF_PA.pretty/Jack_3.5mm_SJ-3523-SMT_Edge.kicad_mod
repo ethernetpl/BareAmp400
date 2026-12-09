@@ -1,0 +1,191 @@
+(footprint "Jack_3.5mm_SJ-3523-SMT_Edge"
+	(version 20241229)
+	(generator "hfpa_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Gniazdo jack 3,5 mm stereo SMD Same Sky SJ-3523-SMT-TR (T = tip, R = ring, S = sleeve). Geometria pol z biblioteki KiCad Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal; nos w strone -y, krawedz PCB w y = -5,2")
+	(tags "3.5mm audio jack stereo smd same sky cui")
+	(property "Reference" "REF**"
+		(at 0 10.0 0)
+		(layer "F.SilkS")
+		(uuid "73107e25-9739-5f13-8e91-b283f6815d5b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Jack_3.5mm_SJ-3523-SMT_Edge"
+		(at 0 11.2 0)
+		(layer "F.Fab")
+		(uuid "46a3c579-f74a-5166-b5d0-12150a998abf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "818e80d3-fe3b-5486-b734-b01b024f1a97")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3db79e75-fde5-5fb4-bad8-ea567e8d8ac8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -3.1 -2.3)
+		(end -3.1 4.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3d36b9d4-a3b9-5545-9729-88a186fd55f0")
+	)
+	(fp_line
+		(start -3.1 7.4)
+		(end -3.1 8.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9f6048a7-e67d-5a1d-95a9-74de917df7b7")
+	)
+	(fp_line
+		(start -3.1 8.6)
+		(end 3.1 8.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a63c412b-b6c6-5a28-94be-5fb29c1bb620")
+	)
+	(fp_line
+		(start 3.1 -0.3)
+		(end 3.1 8.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1c100ea5-3754-56c6-9ce6-8b5a7a84de5a")
+	)
+	(fp_line
+		(start 3.1 -4.3)
+		(end 3.1 -2.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "60ab3ca1-3cda-544d-80f9-0b8041825f33")
+	)
+	(fp_rect
+		(start -3.0 -6.0)
+		(end 3.0 8.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "90ec54ca-dd4b-52ae-b06b-3cdb9a1f27f1")
+	)
+	(fp_rect
+		(start -2.5 -8.5)
+		(end 2.5 -6.0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "373bd1b8-e782-579a-a698-f8a0df6a7832")
+	)
+	(fp_rect
+		(start -5.6 -9.0)
+		(end 5.6 9.0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "67e68f7c-e74c-5fee-9ff8-6c7038642090")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "0406ac3d-db61-50d3-a34e-27354385f108")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at 0 -2.5)
+		(size 1.7 1.7)
+		(drill 1.7)
+		(layers "*.Cu" "*.Mask")
+		(uuid "fa2edfe5-c321-51e1-8426-f42c9af21948")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 4.5)
+		(size 1.7 1.7)
+		(drill 1.7)
+		(layers "*.Cu" "*.Mask")
+		(uuid "dd4e3fc9-90d9-5d7b-8473-237eb69d34a5")
+	)
+	(pad "R" smd rect
+		(at 3.7 -1.6)
+		(size 2.8 2.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "e06c47db-d2a4-5d1f-9585-b810b0dc5a69")
+	)
+	(pad "S" smd rect
+		(at -3.7 -3.6)
+		(size 2.8 2.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "2bb304b5-430d-5f56-b3da-e59062c1b14b")
+	)
+	(pad "T" smd rect
+		(at -3.7 5.8)
+		(size 2.8 2.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "74f49e75-8708-5d35-b468-dc33e4d3a563")
+	)
+	(model "${KIPRJMOD}/HF_PA.3dshapes/Jack_3.5mm_SJ-3523-SMT.wrl"
+		(offset (xyz 0 0 0))
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(embedded_fonts no)
+)

@@ -1,11 +1,5 @@
 (version 1)
 
-# rev L: zacisk SMD Wurth 7466005R (J4/J5). Wg karty (rev 001.004 s. 1) pole Cu O10 otacza otwor NPTH O6,2
-# na kolnierz zacisku: otwor lezy W polu, wiec odstep miedz-otwor = 0 jest zamierzony (otwor wiercony po metalizacji).
-(rule "REDCUBE_NPTH_w_polu_J4_J5"
-  (constraint hole_clearance (min 0mm))
-  (condition "A.Pad_Type == 'NPTH, mechanical' && (A.memberOfFootprint('J4') || A.memberOfFootprint('J5'))"))
-
 # rev N (decyzja użytkownika 2026-12-08): odstępy sieci RF wysokiego napięcia od masy. Wyjście: ok. 245 V szczytu przy
 # 600 W / 50 ohm (więcej przy SWR) na odkrytych padach -> 2,0 mm; dreny ok. 50 V DC + RF -> 1,5 mm.
 # Wartości przyjęte z zapasem względem IPC-2221B (tab. 6-1, do potwierdzenia w normie).

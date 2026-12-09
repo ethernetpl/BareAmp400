@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-09', rev='Q',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-09', rev='R',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -269,15 +269,14 @@ s.label('RF_OUT', (141 * U, 37 * U))
 s.text('BALUN 1:1 (3 zw.) → 50 Ω', 134, 24, 1.5, True)
 
 # ======================================================================= BIAS + PTT
-J3 = s.part('Conn_01x03_R', 'J3', '+12V/PTT/GND', 5, 74,
-            fp=LIB + ':Wire_Pads_3x_SMD',
-            Spec='rev L: pola SMD pod przewody; 1=+12V 2=PTT (zwierany do masy przy TX) 3=GND')
+# rev R: +12V z gniazda SMD XT60PT-M (jak J4), PTT z gniazda jack 3,5 mm J5 (dopisane na koncu); dawne pola 3x SMD usuniete
+J3 = s.part('Conn_XT60', 'J3', 'XT60PT-M', 5, 73, fp=LIB + ':AMASS_XT60PT-M', MPN='AMASS XT60PT-M',
+            Spec='rev R: gniazdo SMD XT60 meskie (karta V1.2); 1 = +12V (przez diode D3), 2 = GND')
 fpos(J3, (4.5, 70.2, 0, None), (4.5, 71.4, 0, None))
 s.wire(J3.p('1'), (10 * U, 73 * U), (10 * U, 70 * U), (11 * U, 70 * U))  # rev G: D3 (polaryzacja) 11..14, dodana na końcu
 s.wire((14 * U, 70 * U), (24 * U, 70 * U))
 s.power('+12V', (15 * U, 70 * U)); s.power('PWR_FLAG', (21.5 * U, 70 * U))
-s.wire(J3.p('2'), (9 * U, 74 * U)); s.label('PTT', (9 * U, 74 * U))
-s.wire(J3.p('3'), (9 * U, 75 * U), (9 * U, 77 * U))
+s.wire(J3.p('2'), (9 * U, 76 * U), (9 * U, 77 * U))
 s.gnd((9 * U, 77 * U))
 C9 = s.part('C', 'C?', '330n', 19, 71.5, fp=FP_C0805, Spec='X7R 50 V; wejście L7805, CI = 0,33 uF wg karty (rev G)')
 s.gnd(C9.p('2'))
@@ -337,6 +336,15 @@ DP = s.part('D', 'D3', '1N4148W', 12.5, 70, rot=0, fp=FP_SOD123, MPN='Diotec 1N4
             Spec='rev G: ochrona przed odwrotną polaryzacją +12V (prąd ok. 15 mA); karta Diotec: IFAV 150 mA, VRRM 100 V')
 fpos(DP, (12.5, 68.4, 0, None), (12.5, 71.8, 0, None))
 fpos(CB, (98.2, 60.1, 0, 'right'), (98.2, 61.3, 0, 'right'))
+# rev R: gniazdo PTT jack 3,5 mm SMD (Same Sky SJ-3523-SMT-TR, karta w review/datasheets/): T = PTT, S = GND, R wolny
+J5 = s.part('Conn_Jack_TRS', 'J5', 'PTT jack 3,5 mm', 5, 79,
+            fp=LIB + ':Jack_3.5mm_SJ-3523-SMT_Edge', MPN='Same Sky SJ-3523-SMT-TR (TME: SJ3523SMTTR)',
+            Spec='rev R: jack 3,5 mm SMD; tip = PTT (zwierany do masy przy TX), sleeve = GND, ring niepodlaczony (wtyk mono zwiera R z S)')
+fpos(J5, (3.5, 79.5, 0, 'right'), (3.5, 80.7, 0, 'right'))
+s.wire(J5.p('T'), (9 * U, 79 * U)); s.label('PTT', (9 * U, 79 * U))
+s.nc(J5.p('R'))
+s.wire(J5.p('S'), (9 * U, 81 * U), (9 * U, 82 * U))
+s.gnd((9 * U, 82 * U))
 # ======================================================================= NOTES
 s.text('UWAGI (szczegóły: README.md)', 86, 70, 1.5, True)
 s.text('1. HT20340S nie ma wersji lustrzanej: Q1 i Q2 mają identyczne wyprowadzenia (1=G 2=S 3=D). Na PCB ułożyć je\n'

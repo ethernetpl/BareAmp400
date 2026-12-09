@@ -377,6 +377,18 @@ def xt60pt_m():
     return m
 
 
+def jack_sj3523():
+    """J5: Same Sky SJ-3523-SMT (karta SJ-352X-SMT 04/2025): korpus 6 x 14,5, wys. 5; nos O5 dl. 2,5 z otworem O3,6.
+    Wspolrzedne footprintu Jack_3.5mm_SJ-3523-SMT_Edge: nos w strone -y, korpus y -6...8,5."""
+    m = Mesh()
+    m.box(PLASTIC, -3.0, -6.0, 0.0, 3.0, 8.5, 5.0)
+    m.tube(PLASTIC, (0.0, -7.25, 2.5), 'y', 2.5, 1.8, 2.5)
+    m.box(HOLE, -1.8, -6.02, 0.7, 1.8, -6.0, 4.3)
+    for x, y, w, h in ((3.7, -1.6, 2.8, 2.2), (-3.7, -3.6, 2.8, 2.2), (-3.7, 5.8, 2.8, 2.8)):
+        m.box(TIN, x - w / 2 + 0.3, y - 0.6, 0.0, x + w / 2 - 0.3, y + 0.6, 0.2)
+    return m
+
+
 MODELS = {
     'TLT_Para_2643102002_Gorny': tlt_pair_gorny,
     'TLT_Para_2643102002_Dolny': lambda: tlt_pair_gorny(swap=True).mirror_y(),
@@ -388,6 +400,7 @@ MODELS = {
     'TO-220-2_PWR220T-20': to220_pwr220t,
     'Potentiometer_Bourns_3269W': pot_3269w,
     'XT60PT-M_AMASS': xt60pt_m,
+    'Jack_3.5mm_SJ-3523-SMT': jack_sj3523,
 }
 
 

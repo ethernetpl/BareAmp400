@@ -65,6 +65,16 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
 | `podglad_schematu.png` | podgląd poglądowy (własny render, nie eksport z KiCad) |
 
 
+## Rev. R (2026-12-09, +12 V przez XT60 i PTT przez jack 3,5 mm na przodzie płytki)
+- **J3**: dawne pola SMD 3× (+12V/PTT/GND) zastąpione gniazdem SMD XT60PT-M (jak J4): 1 = +12V (dalej przez diodę D3),
+  2 = GND. Na PCB czoło 5 mm poza lewą (przednią) krawędzią, jak J4 z tyłu.
+- **J5** (nowy): gniazdo jack 3,5 mm SMD Same Sky (CUI) SJ-3523-SMT-TR (TME: SJ3523SMTTR, karta w `review/datasheets/`):
+  tip = PTT (zwierany do masy przy TX), sleeve = GND, ring niepodłączony (wtyk mono zwiera ring z sleeve – bez skutków).
+  Footprint `HF_PA:Jack_3.5mm_SJ-3523-SMT_Edge` = pola 1:1 z biblioteki KiCad (CUI SJ-3523-SMT), sitodruk przycięty do PCB.
+- PCB: czoło nosa J5 też 5 mm poza obrysem. Pole S (sleeve) leży 2,4 mm za czołem korpusu, więc obrys ma pod J5 występ
+  1,75 mm × 13 mm (krawędź 0,5 mm przed polem S); występ wychodzi 0,9 mm poza rysunek płyty Cu (bez wpływu na chłodzenie).
+- D3 i C41 przesunięte między J3 a U1; ścieżki +12V, D3-A i PTT poprowadzone od nowa; usunięta stara reguła DRU zacisków M5.
+
 ## Rev. Q (2026-12-09, zasilanie 50 V przez gniazdo SMD XT60)
 * J4 + J5 (zaciski M5 Würth 7466005R) zastąpione jednym gniazdem **AMASS XT60PT-M** (męskie, SMD, poziome; 45 A / 500 V DC,
   karta V1.2 w `review/datasheets/Amass_XT60PT-M.pdf`). J4.1 = +50V, J4.2 = GND; J5 usunięty.

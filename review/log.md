@@ -344,3 +344,15 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
   C46–R8 6,3 mm vs C47–R9 4,1 mm (odsprzęganie biasu, drobna asymetria).
 - Ciągłość masy B.Cu: 98,1 %, 1 wyspa (skrypt liczył pole ze stałych generatora 252 mm – poprawione w tools/pcb_check.py).
 - BRIEF: otwór Ø12 w płycie Cu pod J4 już niepotrzebny (XT60 SMD).
+
+## 2026-12-09 rev R: +12 V XT60 i PTT jack 3,5 mm z przodu (prośba użytkownika)
+- Schemat (generator): J3 = Conn_XT60 / AMASS_XT60PT-M (1 = +12V przez D3, 2 = GND); J5 = Conn_Jack_TRS /
+  Jack_3.5mm_SJ-3523-SMT_Edge (T = PTT, S = GND, R = no-connect). Rev R. gen.py ERRORS 0, filecheck identical, ERC 0.
+  UUID symboli bez zmian (J3 ten sam licznik; J5 dopisany na końcu).
+- Część: Same Sky SJ-3523-SMT-TR (TME SJ3523SMTTR, 426 szt.); Lumberg 1503 02 odrzucony: pola bliżej czoła, mniejszy wysięg.
+- PCB (pcbnew, KiCad zamknięty): J3 rot 180 w (46,01; 143), J5 rot 90 w (43,16; 125); czoła obu w x = 34,66 (5 mm przed
+  krawędzią 39,66, jak J4). Występ obrysu pod J5 do x = 37,96 (y 118,5–131,5). D3 → (59,16; 144,2), C41 → (61,4; 139,6) rot 90.
+  Nowe ścieżki: D3-A 1 mm, +12V 0,5 mm, PTT 0,5 mm (y = 133,4 do D2). Usunięte 4 przelotki GND pod J5.
+  Maska B.Mask rozszerzona na występ. Usunięta reguła DRU REDCUBE (J4/J5 M5, nieaktualna od rev Q).
+- DRC (refill, wszystkie poziomy): 0 naruszeń, 0 niepołączonych; parity: tylko 2 zamierzone ostrzeżenia T4.
+  pcb_check: OK 19, UWAGA 5, BLAD 0 (bez zmian). Symetria toru RF nietknięta (zmiany tylko w części DC z przodu).

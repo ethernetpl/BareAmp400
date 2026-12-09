@@ -235,6 +235,24 @@ def write_all(d):
             raw=['(pad "" np_thru_hole oval (at 1.0 -6.7) (size 1.8 0.8) (drill oval 1.8 0.8) (layers "*.Cu" "*.Mask") (uuid %s))',
                  '(pad "" np_thru_hole oval (at 1.0 6.7) (size 1.8 0.8) (drill oval 1.8 0.8) (layers "*.Cu" "*.Mask") (uuid %s))'],
             models=['XT60PT-M_AMASS']),
+        # rev R: J5 PTT, Same Sky (CUI) SJ-3523-SMT-TR. Pola i otwory 1:1 z biblioteki KiCad
+        # Connector_Audio:Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal (zgodne z karta SJ-352X-SMT 04/2025, widok obrocony o 180 st.).
+        # Nos O5 (2,5 mm) w strone -y. Na PCB czolo nosa 5 mm poza obrysem, plytka ma wystep do y = -5,2 (0,5 mm przed polem S);
+        # sitodruk tylko na plytce (y >= -4,3).
+        'Jack_3.5mm_SJ-3523-SMT_Edge': _fp(
+            'Jack_3.5mm_SJ-3523-SMT_Edge', 'Gniazdo jack 3,5 mm stereo SMD Same Sky SJ-3523-SMT-TR (T = tip, R = ring, '
+            'S = sleeve). Geometria pol z biblioteki KiCad Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal; nos w strone -y, '
+            'krawedz PCB w y = -5,2', '3.5mm audio jack stereo smd same sky cui',
+            [], (-3.0, -6.0, 3.0, 8.5), (-5.6, -9.0, 5.6, 9.0), 10.0, 11.2,
+            fab=[(-2.5, -8.5, 2.5, -6.0)],
+            silk=[(-3.1, -2.3, -3.1, 4.2), (-3.1, 7.4, -3.1, 8.6), (-3.1, 8.6, 3.1, 8.6), (3.1, -0.3, 3.1, 8.6),
+                  (3.1, -4.3, 3.1, -2.9)],
+            raw=['(pad "" np_thru_hole circle (at 0 -2.5) (size 1.7 1.7) (drill 1.7) (layers "*.Cu" "*.Mask") (uuid %s))',
+                 '(pad "" np_thru_hole circle (at 0 4.5) (size 1.7 1.7) (drill 1.7) (layers "*.Cu" "*.Mask") (uuid %s))',
+                 '(pad "R" smd rect (at 3.7 -1.6) (size 2.8 2.2) (layers "F.Cu" "F.Mask" "F.Paste") (uuid %s))',
+                 '(pad "S" smd rect (at -3.7 -3.6) (size 2.8 2.2) (layers "F.Cu" "F.Mask" "F.Paste") (uuid %s))',
+                 '(pad "T" smd rect (at -3.7 5.8) (size 2.8 2.8) (layers "F.Cu" "F.Mask" "F.Paste") (uuid %s))'],
+            models=['Jack_3.5mm_SJ-3523-SMT']),
         'Coax_Pigtail_Pads': _fp(
             'Coax_Pigtail_Pads', 'Pola pod przylutowanie kabla koncentrycznego: 1 = żyła, 2 = ekran (dwa pola), odstęp 2,5 mm',
             'coax pigtail',
