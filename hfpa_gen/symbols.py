@@ -188,6 +188,12 @@ sym('Conn_Bolt', 'J', [P('1', '1', 5.08, 0, 180, 3.81)],
     desc='Zacisk śrubowy M5 (pad pod oczko)', kw='terminal bolt M5', fpf='MountingHole*',
     ref_at=(0, 2.54), val_at=(0, -2.54))
 
+# rev Q: wejscie zasilania XT60PT-M (AMASS, SMD): 1 = +50V, 2 = GND; rozstaw pinow symbolu jak dawne J4/J5 (3 jedn.)
+sym('Conn_XT60', 'J', [P('1', '+', 5.08, 0, 180, 3.81), P('2', '-', 5.08, -7.62, 180, 3.81)],
+    [('rect', -2.54, 1.27, 1.27, -8.89, 'background')],
+    desc='Gniazdo zasilania XT60 (1 = +, 2 = -)', kw='connector power xt60', fpf='*XT60*', hide_pin_numbers=False,
+    hide_pin_names=False, ref_at=(-0.635, 2.54), val_at=(-0.635, -10.16))
+
 # ---------------- power ----------------
 def pwr_up(name):
     sym(name, '#PWR', [P('1', '~', 0, 0, 90, 0, 'power_in', hide=True)],

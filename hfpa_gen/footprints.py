@@ -216,6 +216,23 @@ def write_all(d):
             [('1', -5.08, 0, 3.0, 5.0), ('2', 0, 0, 3.0, 5.0), ('3', 5.08, 0, 3.0, 5.0)],
             (-7.0, -3.0, 7.0, 3.0), (-7.5, -5.2, 7.5, 3.5), 4.6, 4.6,
             notes=[('+12', -5.08, -4.0), ('PTT', 0, -4.0), ('GND', 5.08, -4.0)]),
+        # rev Q: J4 = AMASS XT60PT-M (gniazdo XT60 meskie SMD, poziome), karta AMASS V1.2 (review/datasheets/Amass_XT60PT-M.pdf).
+        # Wymiarowane w karcie: korpus 22,7 x 15,5 x 8,4; styki co 7,2; zatrzaski 2 x 0,5 x 1,6, wystaja 1,5 mm,
+        # rozstaw 13,4, 10,35 od czola; pola lutownicze styków od 20,8 od czola. Karta NIE podaje land patternu:
+        # obrys pol lutowniczych (ok. 5,7 x 3,5 mm) zmierzony ze skali rysunku (31,7 px/mm, sprawdzone na 5 wymiarach,
+        # zgodnosc ok. 1 %); pady SMD z zapasem ok. 0,6 mm na strone. Zatrzaski: szczeliny NPTH (plyta 1,6 > 1,5 mm,
+        # nie wychodza na spod). Orientacja 0 st.: czolo (wtyk) w strone +x; pad 1 (+, styk przy scietych naroznikach) u gory.
+        'AMASS_XT60PT-M': _fp(
+            'AMASS_XT60PT-M', 'Gniazdo XT60 meskie SMD AMASS XT60PT-M (45 A, 500 V DC). 1 = +, 2 = -. Czolo w strone +x. '
+            'Pola lutownicze ze skali rysunku karty V1.2 (karta nie podaje land patternu): sprawdzic z probka przed zamowieniem',
+            'xt60 amass connector power smd',
+            [('1', -6.75, -3.6, 7.1, 4.4), ('2', -6.75, 3.6, 7.1, 4.4)],
+            (-11.35, -7.75, 11.35, 7.75), (-11.6, -8.0, 11.6, 8.0), -9.0, 9.0,
+            notes=[('+', -12.6, -3.6), ('-', -12.6, 3.6)],
+            fab=[(-9.45, -5.35, -3.7, -1.9), (-9.45, 1.9, -3.7, 5.35)],
+            silk=[(-11.5, -7.9, -11.5, 7.9), (-11.5, -7.9, 10.5, -7.9), (-11.5, 7.9, 10.5, 7.9)],
+            raw=['(pad "" np_thru_hole oval (at 1.0 -6.7) (size 1.8 0.8) (drill oval 1.8 0.8) (layers "*.Cu" "*.Mask") (uuid %s))',
+                 '(pad "" np_thru_hole oval (at 1.0 6.7) (size 1.8 0.8) (drill oval 1.8 0.8) (layers "*.Cu" "*.Mask") (uuid %s))']),
         'Coax_Pigtail_Pads': _fp(
             'Coax_Pigtail_Pads', 'Pola pod przylutowanie kabla koncentrycznego: 1 = żyła, 2 = ekran (dwa pola), odstęp 2,5 mm',
             'coax pigtail',

@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)")
-		(date "2026-12-08")
-		(rev "P")
+		(date "2026-12-09")
+		(rev "Q")
 		(company "")
 		(comment 1 "Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm")
 		(comment 2 "Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)")
@@ -1391,19 +1391,15 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "HF_PA:Conn_Bolt"
-			(pin_numbers
-				(hide yes)
-			)
+		(symbol "HF_PA:Conn_XT60"
 			(pin_names
 				(offset 0)
-				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "J"
-				(at 0 2.54 0)
+				(at -0.635 2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1412,8 +1408,8 @@
 					)
 				)
 			)
-			(property "Value" "Conn_Bolt"
-				(at 0 -2.54 0)
+			(property "Value" "Conn_XT60"
+				(at -0.635 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1444,7 +1440,7 @@
 					)
 				)
 			)
-			(property "Description" "Zacisk śrubowy M5 (pad pod oczko)"
+			(property "Description" "Gniazdo zasilania XT60 (1 = +, 2 = -)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1455,7 +1451,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "terminal bolt M5"
+			(property "ki_keywords" "connector power xt60"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1466,7 +1462,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "MountingHole*"
+			(property "ki_fp_filters" "*XT60*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1477,35 +1473,24 @@
 					)
 				)
 			)
-			(symbol "Conn_Bolt_0_1"
-				(circle
-					(center 0 0)
-					(radius 1.27)
+			(symbol "Conn_XT60_0_1"
+				(rectangle
+					(start -2.54 1.27)
+					(end 1.27 -8.89)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 0)
-					(radius 0.508)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
+						(type background)
 					)
 				)
 			)
-			(symbol "Conn_Bolt_1_1"
+			(symbol "Conn_XT60_1_1"
 				(pin passive line
 					(at 5.08 0 180)
 					(length 3.81)
-					(name "1"
+					(name "+"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -1513,6 +1498,24 @@
 						)
 					)
 					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -7.62 180)
+					(length 3.81)
+					(name "-"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -9157,7 +9160,7 @@
 		)
 	)
 	(symbol
-		(lib_id "HF_PA:Conn_Bolt")
+		(lib_id "HF_PA:Conn_XT60")
 		(at 241.3 149.86 0)
 		(unit 1)
 		(body_style 1)
@@ -9176,8 +9179,8 @@
 				)
 			)
 		)
-		(property "Value" "+50V"
-			(at 234.95 151.384 0)
+		(property "Value" "XT60PT-M"
+			(at 234.95 161.544 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9186,7 +9189,7 @@
 				)
 			)
 		)
-		(property "Footprint" "HF_PA:WE_REDCUBE_7466005R"
+		(property "Footprint" "HF_PA:AMASS_XT60PT-M"
 			(at 241.3 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -9208,7 +9211,7 @@
 				)
 			)
 		)
-		(property "Description" "Zacisk śrubowy M5 (pad pod oczko)"
+		(property "Description" "Gniazdo zasilania XT60 (1 = +, 2 = -)"
 			(at 241.3 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -9219,7 +9222,7 @@
 				)
 			)
 		)
-		(property "MPN" "Würth 7466005R"
+		(property "MPN" "AMASS XT60PT-M"
 			(at 241.3 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -9230,7 +9233,7 @@
 				)
 			)
 		)
-		(property "Spec" "rev L: zacisk SMD M5 REDCUBE, 70 A; oczko, przewód ≥2,5 mm2; śruba wkręcona max 5,5 mm (płyta Cu pod PCB)"
+		(property "Spec" "rev Q: gniazdo SMD XT60 meskie, 45 A / 500 V (karta V1.2); 1 = +50V, 2 = GND; przewod >= 2,5 mm2"
 			(at 241.3 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -9243,6 +9246,9 @@
 		)
 		(pin "1"
 			(uuid "393b99d4-ba42-5813-943b-558ac1ddb419")
+		)
+		(pin "2"
+			(uuid "c98b91a7-f4dd-5bbd-8783-6987640ef2ac")
 		)
 		(instances
 			(project "HF_PA_2xHT20340S"
@@ -9318,7 +9324,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c98b91a7-f4dd-5bbd-8783-6987640ef2ac")
+			(uuid "ba1adf0e-191c-5574-b376-a904dfe4f919")
 		)
 		(instances
 			(project "HF_PA_2xHT20340S"
@@ -9394,109 +9400,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ba1adf0e-191c-5574-b376-a904dfe4f919")
-		)
-		(instances
-			(project "HF_PA_2xHT20340S"
-				(path "/933557eb-8826-5c4b-b901-94bcd2431cfe"
-					(reference "#FLG01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "HF_PA:Conn_Bolt")
-		(at 241.3 157.48 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "39ca64e8-4c0d-5145-a351-c3c3c2e9fffb")
-		(property "Reference" "J5"
-			(at 234.95 156.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 234.95 159.004 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "HF_PA:WE_REDCUBE_7466005R"
-			(at 241.3 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 241.3 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Zacisk śrubowy M5 (pad pod oczko)"
-			(at 241.3 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Würth 7466005R"
-			(at 241.3 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Spec" "rev L: zacisk SMD M5 REDCUBE, 70 A; oczko, przewód ≥2,5 mm2; śruba wkręcona max 5,5 mm (płyta Cu pod PCB)"
-			(at 241.3 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
 			(uuid "f8f8651f-2e6f-5d7a-b292-ce3e7b2ce2da")
 		)
 		(instances
 			(project "HF_PA_2xHT20340S"
 				(path "/933557eb-8826-5c4b-b901-94bcd2431cfe"
-					(reference "J5")
+					(reference "#FLG01")
 					(unit 1)
 				)
 			)
@@ -9511,7 +9420,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "72eb26ed-a3f6-5afe-b548-073579a2031d")
+		(uuid "0857095d-7716-5e63-a74a-06d1e9c4f7c6")
 		(property "Reference" "#PWR016"
 			(at 254 163.83 0)
 			(hide yes)
@@ -9588,7 +9497,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "5007afd6-d102-5c1d-b146-64082fe9d21c")
+		(uuid "6923d58a-3146-50cc-b2dd-f7c1487a48bc")
 		(property "Reference" "#FLG02"
 			(at 264.16 155.575 0)
 			(hide yes)

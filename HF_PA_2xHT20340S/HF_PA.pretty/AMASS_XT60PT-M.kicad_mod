@@ -1,0 +1,191 @@
+(footprint "AMASS_XT60PT-M"
+	(version 20241229)
+	(generator "hfpa_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Gniazdo XT60 meskie SMD AMASS XT60PT-M (45 A, 500 V DC). 1 = +, 2 = -. Czolo w strone +x. Pola lutownicze ze skali rysunku karty V1.2 (karta nie podaje land patternu): sprawdzic z probka przed zamowieniem")
+	(tags "xt60 amass connector power smd")
+	(property "Reference" "REF**"
+		(at 0 -9.0 0)
+		(layer "F.SilkS")
+		(uuid "cfaa8d0c-c962-5455-891b-971278747f89")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "AMASS_XT60PT-M"
+		(at 0 9.0 0)
+		(layer "F.Fab")
+		(uuid "e13e1f09-5ca5-5fe2-9f40-9e619e592be5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9ba96c45-b59d-5897-9eda-d3313bde4e73")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "acb3ecba-53a0-55d1-8899-6e02617a999c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -11.5 -7.9)
+		(end -11.5 7.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c2e9965d-d0c6-5354-9032-81516680a1aa")
+	)
+	(fp_line
+		(start -11.5 -7.9)
+		(end 10.5 -7.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3f91c254-def3-5580-88d9-f2ffe50f9455")
+	)
+	(fp_line
+		(start -11.5 7.9)
+		(end 10.5 7.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "100f318b-b5c7-5eb6-8f12-e2ed254d8d53")
+	)
+	(fp_rect
+		(start -11.35 -7.75)
+		(end 11.35 7.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "673a54a4-5754-5feb-b2f5-c05d1a6ad690")
+	)
+	(fp_rect
+		(start -9.45 -5.35)
+		(end -3.7 -1.9)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "857fd898-b6c6-56b2-8ca5-89fec2353cf3")
+	)
+	(fp_rect
+		(start -9.45 1.9)
+		(end -3.7 5.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "265ea299-0143-53a3-a53c-c73c3d489daa")
+	)
+	(fp_rect
+		(start -11.6 -8.0)
+		(end 11.6 8.0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "cbbab21a-842b-5856-8a7f-769b03cf0aa0")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "a7ea1e03-f70d-579c-871a-a7ba34e4cd12")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "+"
+		(at -12.6 -3.6 0)
+		(layer "F.SilkS")
+		(uuid "d16537f1-aebf-583d-89f9-985b88edffee")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "-"
+		(at -12.6 3.6 0)
+		(layer "F.SilkS")
+		(uuid "bb40387b-a931-56e0-a9ba-ca826f09d149")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -6.75 -3.6)
+		(size 7.1 4.4)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "890d6585-d58b-5d23-a9af-835357d34b68")
+	)
+	(pad "2" smd roundrect
+		(at -6.75 3.6)
+		(size 7.1 4.4)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "7a08c24c-552b-54ca-a4da-09ab9d11248f")
+	)
+	(pad "" np_thru_hole oval
+		(at 1.0 -6.7)
+		(size 1.8 0.8)
+		(drill oval 1.8 0.8)
+		(layers "*.Cu" "*.Mask")
+		(uuid "6ebd4c6f-3827-5933-8857-eb86162047bf")
+	)
+	(pad "" np_thru_hole oval
+		(at 1.0 6.7)
+		(size 1.8 0.8)
+		(drill oval 1.8 0.8)
+		(layers "*.Cu" "*.Mask")
+		(uuid "6bab3336-5bd1-551f-b975-81f1b5f55243")
+	)
+	(embedded_fonts no)
+)

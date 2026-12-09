@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-08', rev='P',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-09', rev='Q',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -32,7 +32,7 @@ FP_TO247 = 'HF_PA:TO-247-3_Cutout'  # rev H: montaz w oknie PCB, pady SMD na noz
 FP_SOD123 = 'Diode_SMD:D_SOD-123F'  # rev K: karta Diotec 1N4148W = SOD-123F
 FP_SMB = 'Diode_SMD:D_SMB'
 FP_POT = 'Potentiometer_SMD:Potentiometer_Bourns_3269W_Vertical'  # rev L: spod PCB na plycie Cu -> wszystko SMD
-FP_M5 = LIB + ':WE_REDCUBE_7466005R'  # rev L: zacisk SMD M5 (karta Wurth 7466005R)
+FP_M5 = LIB + ':WE_REDCUBE_7466005R'  # rev L: zacisk SMD M5 (karta Wurth 7466005R); od rev Q nieuzywany (XT60PT-M)
 FP_HDR2 = 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical'
 FP_W4S = LIB + ':Wound_4Pad_Small'
 FP_W4L = LIB + ':Wound_4Pad_Large'
@@ -195,16 +195,24 @@ for lref, net, y, side in (('L1', '+50V', DA_Y, 1), ('L2', '+50V', DB_Y, -1)):
 s.text('ZASILANIE DRENÓW: wspólne +50 V\n(osobne dławiki „A” / „B”)', 76, 10, 1.5, True)
 
 # power entry
-for j_ref, net, y in (('J4', '+50V', 59), ('J5', 'GND', 62)):
-    j = s.part('Conn_Bolt', j_ref, net, 92, y, fp=FP_M5, MPN='Würth 7466005R',
-                Spec='rev L: zacisk SMD M5 REDCUBE, 70 A; oczko, przewód ≥2,5 mm2; śruba wkręcona max 5,5 mm (płyta Cu pod PCB)')
-    fpos(j, (89.5, y - 0.5, 0, None), (89.5, y + 0.6, 0, None))
-    s.wire(j.p('1'), (101 * U, y * U))
+# rev Q: jedno gniazdo SMD XT60PT-M (AMASS, karta V1.2 w review/datasheets/) zamiast zaciskow M5 J4/J5.
+# Pin 1 (+) = styk przy scietych naroznikach obudowy (patrzac na czolo, plytka na dole: prawy), pin 2 = GND.
+import kicad as _k
+_cnt0 = _k._cnt[0]
+J4 = s.part('Conn_XT60', 'J4', 'XT60PT-M', 92, 59, fp=LIB + ':AMASS_XT60PT-M', MPN='AMASS XT60PT-M',
+            Spec='rev Q: gniazdo SMD XT60 meskie, 45 A / 500 V (karta V1.2); 1 = +50V, 2 = GND; przewod >= 2,5 mm2')
+fpos(J4, (89.5, 58.5, 0, None), (89.5, 63.6, 0, None))
+for pin, net, y in (('1', '+50V', 59), ('2', 'GND', 62)):
+    s.wire(J4.p(pin), (101 * U, y * U))
     if net == 'GND':
         s.gnd((97 * U, y * U))
     else:
         s.power(net, (97 * U, y * U))
     s.power('PWR_FLAG', (101 * U, y * U))
+# UUID-y z licznika: dawny blok J4+J5 zuzywal 6 numerow; wyrownanie zachowuje UUID-y dalszych elementow
+# (powiazanie z recznie edytowana plytka).
+assert _k._cnt[0] <= _cnt0 + 6
+_k._cnt[0] = _cnt0 + 6
 
 s.text('UWAGA: tylko JEDEN zasilacz 50 V.\nDreny Q1/Q2 są zwarte DC przez T2/T3.', 88, 64, 1.1, True)
 

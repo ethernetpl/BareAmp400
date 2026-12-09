@@ -65,6 +65,19 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
 | `podglad_schematu.png` | podgląd poglądowy (własny render, nie eksport z KiCad) |
 
 
+## Rev. Q (2026-12-09, zasilanie 50 V przez gniazdo SMD XT60)
+* J4 + J5 (zaciski M5 Würth 7466005R) zastąpione jednym gniazdem **AMASS XT60PT-M** (męskie, SMD, poziome; 45 A / 500 V DC,
+  karta V1.2 w `review/datasheets/Amass_XT60PT-M.pdf`). J4.1 = +50V, J4.2 = GND; J5 usunięty.
+* Polaryzacja (decyzja użytkownika): patrząc na czoło gniazda, płytka na dole, + po prawej = styk przy ściętych narożnikach obudowy.
+* Footprint `HF_PA:AMASS_XT60PT-M`: karta nie podaje land patternu; pola lutownicze zmierzone ze skali rysunku
+  (zgodność z wymiarami karty ok. 1 %), pady 7,1 × 4,4 mm co 7,2 mm; zatrzaski w szczelinach NPTH 1,8 × 0,8 mm
+  (wystają 1,5 mm, płytka 1,6 mm, nie wychodzą na spód). **Przed zamówieniem płytek przyłożyć próbkę do wydruku 1:1.**
+* PCB (edycja pliku użytkownika przez pcbnew API, UUID J4 zachowany): gniazdo czołem do prawej krawędzi, środek (256,35; 56);
+  strefa +50V 242–254 × 44–55; usunięta strefa zakazu Ø12 po zacisku M5; 9 przelotek pod nowymi padami usuniętych,
+  5 przelotek GND dodanych przy padzie GND (prąd powrotny ok. 20 A do płyty Cu).
+* Generator: licznik UUID wyrównany po bloku zasilania (dawne J4+J5 zużywały 6 numerów), więc pozostałe elementy mają
+  te same UUID co w rev P.
+
 ## Rev. P (2026-12-08, wyjście jak na szkicu: kabel balunu wprost do gniazda)
 * Szkic: kabel balunu idzie wprost do gniazda wyjściowego „600 W OUT”. Dotąd: pady T4.2/T4.4 → 14 mm ścieżki RF_OUT
   (ok. 245 V szczytu) → pola J2 → przewód do gniazda. Teraz **koniec kabla T4 (RG142) owija dolny rdzeń i biegnie za

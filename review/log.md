@@ -321,3 +321,9 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
 - Dodana strefa zakazu miedzi B.Cu Ø12 wokół otworu J4 (+50 V, śruba M5), zgodna z otworem Ø12 w płycie Cu;
   wcześniej masa dochodziła do krawędzi otworu (0,6 mm od gwintu).
 - DRC: 0 naruszeń, 0 niepołączonych; parity: 2 zamierzone ostrzeżenia T4.
+
+## 2026-12-09: rev Q – zasilanie 50 V przez XT60PT-M (SMD)
+- Decyzja użytkownika: gniazdo XT60 SMD, męskie; + po prawej patrząc na czoło (= styk przy ściętych narożnikach).
+- Schemat: J4 = XT60PT-M (1 = +50V, 2 = GND), J5 usunięty; gen ERRORS 0, filecheck identical True, ERC 0.
+- Footprint ze skali rysunku karty AMASS V1.2 (brak land patternu w karcie) – do sprawdzenia z próbką.
+- PCB: DRC 0 / niepołączone 0; parity: 2 zamierzone ostrzeżenia T4; pcb_check BŁĄD 0.
