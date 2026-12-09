@@ -333,3 +333,14 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
 - Strefa +50V 242–259,5 × 44–55; 5 przelotek GND pod nowym położeniem padów usuniętych, 4 dodane przy padzie GND.
 - Sitodruk footprintu skrócony do krawędzi; oznaczenie J4 na lewo od gniazda. Karta XT60PT-F usunięta.
 - DRC 0 / niepołączone 0; parity: 2 zamierzone ostrzeżenia T4; pcb_check BŁĄD 0 (szyna +50V 10 mm, dT 9 K).
+
+## 2026-12-09: przegląd własny płytki po ręcznych zmianach użytkownika (bez Gemini)
+- DRC (wypełnienie stref, wszystkie poziomy, z wykluczeniami): 0 naruszeń, 0 niepołączonych; parity: 2 zamierzone T4.
+- Symetria RF bez zmian względem przekazania: SEC, Q-G, TLT_O, OUT 0,0–0,4 %; pin-pin 14 par identyczne (0,00 mm);
+  Q1/Q2, T2/T3, L1/L2, C13–C16 na osi y = 98 (przesunięcie/lustro 0,00 mm). Znane z przekazania: D_A/D_B pole 5,2 %
+  (ten sam footprint Q1/Q2, decyzja), G_A/G_B króciec C3/C4 4,8 % (w HANDOFF 7,71 | 7,98 kw.).
+- Zmienione przez użytkownika: blok bias/regulatora (U1, Q3, D1–D3, C41–C45, R14/R15, J3), RV1/RV2, R16/R17, R1–R3
+  (+7,96 mm, wycięcie przesunięte razem – obudowy w oknie), J1, H3/H5/H8/H10, H1 usunięty. C46 obrócony:
+  C46–R8 6,3 mm vs C47–R9 4,1 mm (odsprzęganie biasu, drobna asymetria).
+- Ciągłość masy B.Cu: 98,1 %, 1 wyspa (skrypt liczył pole ze stałych generatora 252 mm – poprawione w tools/pcb_check.py).
+- BRIEF: otwór Ø12 w płycie Cu pod J4 już niepotrzebny (XT60 SMD).

@@ -158,7 +158,12 @@ def main():
     rep("BLAD" if tht_bad else "OK", f"brak padow THT innych sieci nad rozpraszaczem {sp} (+2 mm)",
         *(tht_bad or ["brak"]))
     # strefa GND na B.Cu: pole wypelnienia vs plytka
-    board_area = PL.BOARD_W * PL.BOARD_H - sum((w[2] - w[0]) * (w[3] - w[1]) for w in PL.WINDOWS)
+    # pole z rzeczywistego obrysu Edge.Cuts (z wycieciami): plytka bywa recznie zmieniana po zamknieciu generatora
+    _outl = pcbnew.SHAPE_POLY_SET()
+    if b.GetBoardPolygonOutlines(_outl, True) and _outl.Area() > 0:
+        board_area = _outl.Area() / 1e12
+    else:
+        board_area = PL.BOARD_W * PL.BOARD_H - sum((w[2] - w[0]) * (w[3] - w[1]) for w in PL.WINDOWS)
     for z in b.Zones():
         if z.GetNetname() == "GND" and z.GetLayerSet().Contains(pcbnew.B_Cu):
             fa = z.GetFilledArea() / 1e12
