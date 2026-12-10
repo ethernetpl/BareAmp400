@@ -379,3 +379,15 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
 - PCB: użytkownik robi Update PCB from Schematic i rozmieszcza J6–J8, R18–R20 sam (generator PCB zamknięty).
 - Poprawka: symbol Conn_01x02_L z pinem MP (pola mocujace JST) oznaczonym jako niepodlaczony; usuwa 6 ostrzezen "no pin MP" przy Update PCB. Bledy T4 pad 2/4 przy Update = zamierzone (rev P).
 - Uwaga: footprinty PCB mialy sciezki do UUID symboli z rev L (64 z 78 niezgodnych, zmiany rev M-R robione skryptami po ref). Update PCB tylko z opcja "Re-link footprints ... reference designators".
+
+## 2026-12-10 rev T: przegląd rozmieszczenia użytkownika + naprawa przelotek GND
+- Zmiany użytkownika (porównanie z commitem 0995cc7): nowe J6 (39,2; 102,0), J7 (193,8; 99,7), J8 (61,0; 93,9), R18–R20;
+  przesunięte C42–C45, D1, Q3, R14 (blok U1/Q3), H6, H7, H8, H12, H13, H14; **H10 usunięty**. Usunięte 38 przelotek GND
+  (głównie x 17–64, y 92–118 oraz 3 przy J7), dodane 11 (przy padach GND nowych elementów).
+- DRC (refill): 0 naruszeń, 0 niepołączonych, parity tylko 2 zamierzone ostrzeżenia T4.
+- Naprawa przelotek (`tools/rev_t_vias.py`, pcbnew, KiCad zamknięty, najpierw na kopii): w obszarach zmienionych przez
+  użytkownika przywrócone usunięte przelotki tam, gdzie nadal mieszczą się w wypełnieniu GND F.Cu i B.Cu (z zapasem
+  0,15 mm), poza courtyardami (+0,3 mm) i ≥ 0,5 mm od otworów; luki > 6 mm dopełnione siatką 5 mm. Dodano 20 przelotek
+  (342 → 362). DRC po zmianie: 0 / 0; pcb_check OK 17, UWAGA 7, BŁĄD 0 (`review/pcb_check_rev_T.md`).
+- Do użytkownika: brak H10 (docisk Q2 ma tylko H8, Q1 ma H6+H7); +50V do R19 ścieżką 0,25 mm (prąd ok. 2 mA, poprawne,
+  pcb_check zgłasza ją fałszywie jako zwężenie gałęzi L1/L2); nowe położenia otworów trzeba przenieść na rysunek płyty Cu.
