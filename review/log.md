@@ -417,3 +417,12 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
   `JST_PH_S2B-PH-SM4-TB.wrl` z `hfpa_gen/models3d.py` (karta JST ePH s. 4: B 7,9, głębokość 6, wysokość 5,5,
   końcówki 2,6; s. 2 rozstaw), dopisana skryptem `tools/model_jst_ph.py`. Karta zapisana: `review/datasheets/JST_ePH.pdf`.
 - DRC 0 / 0, parity 2 zamierzone T4; pcb_check OK 17, UWAGA 7, BŁĄD 0.
+
+## 2026-12-10 BOM zakupowy (prośba użytkownika)
+- `BOM/HF_PA_2xHT20340S_zakupy.xlsx` z `tools/make_bom_xlsx.py` (netlista XML ze schematu): arkusz Elementy (85 oznaczeń,
+  link do sklepu w każdym wierszu), Zamówienie (37 pozycji, ilości formułą SUMIF + kolumna zapasu), Legenda.
+- 13 części ze stronami produktów TME (adresy widziane w wynikach wyszukiwania TME 2026-12-10, bez stanu i ceny);
+  IRF9520NSPBF i PWR220T-20 nie ma w TME → wyszukiwanie Mouser (niesprawdzone); HT20340S → Andesource (z karty);
+  pasywne bez MPN → wyszukiwanie TME po wartości i obudowie (wybór części po stronie użytkownika).
+- iBOM (InteractiveHtmlBom) nie wygenerowany: uruchomienie pobranego kodu wtyczki zablokowane w sesji; do zrobienia przez
+  użytkownika (KiCad Plugin and Content Manager albo polecenie z odpowiedzi).
