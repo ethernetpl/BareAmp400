@@ -2,6 +2,16 @@
 
 Schemat w KiCad 10, wierne odwzorowanie odręcznego szkicu. Jedyny dodatek względem szkicu to
 rezystory bramkowe 2×4,7 Ω równolegle przy każdej bramce (R10‖R11, R12‖R13).
+
+Rev. T (2026-12-10, decyzja użytkownika; rev S z przekaźnikami porzucona na branchu `przekazniki-tr`):
+* 3 gniazda JST PH 2,0 mm SMD boczne (S2B-PH-SM4-TB) na diody LED w obudowie; diod na płytce nie ma.
+  Pin 1 = anoda (przez rezystor na płytce), pin 2 = GND. Wtyk: PHR-2 + styki SPH-002T-P0.5S.
+* J6 + R18 4,7 kΩ 0805: zielona, +12V (za D3, ok. 2 mA).
+* J7 + R19 22 kΩ 1206: zielona, +50V (ok. 2,2 mA, 105 mW = 42 % mocy rezystora).
+* J8 + R20 1,8 kΩ 0805: czerwona, TX: z BIAS_RAIL (dren Q3, ok. 5,6 V tylko przy PTT). Linia PTT radia bez zmian
+  (dioda z +12V do PTT podnosiłaby linię SEND radia do ok. 11 V przy RX).
+* Prądy liczone dla VF ok. 2 V; przy innych diodach dobrać rezystory. Zwarcie kabla lub zamiana gniazd: najwyżej kilka mA.
+* Na PCB: Update PCB from Schematic i ręczne rozmieszczenie (generator PCB zamknięty).
 Wersja A (`HF_PA_600W`: 1:9, bifilar, AO3401A, opcje z Forte) nie jest już aktualna.
 Rev. C względem rev. B: kondensatory przy trymerach (C46, C47) mają 10 nF zamiast 100 nF.
 

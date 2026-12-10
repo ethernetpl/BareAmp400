@@ -183,7 +183,11 @@ sym('Conn_01x03_R', 'J', [P('1', 'P1', 5.08, 2.54, 180, 3.81), P('2', 'P2', 5.08
     [('rect', -2.54, 3.81, 1.27, -3.81, 'background')],
     desc='Złącze 3-pin', kw='connector terminal', fpf='*', hide_pin_numbers=False,
     ref_at=(-0.635, 5.08), val_at=(-0.635, -5.08))
-sym('Conn_Bolt', 'J', [P('1', '1', 5.08, 0, 180, 3.81)],
+sym('Conn_01x02_L', 'J', [P('1', 'P1', -5.08, 0, 0, 3.81), P('2', 'P2', -5.08, -2.54, 0, 3.81)],
+    [('rect', -1.27, 1.27, 2.54, -3.81, 'background')],
+    desc='Złącze 2-pin (piny z lewej)', kw='connector terminal', fpf='*', hide_pin_numbers=False,
+    ref_at=(3.175, 0), val_at=(3.175, -2.54))
+sym('Conn_Bolt', 'J',[P('1', '1', 5.08, 0, 180, 3.81)],
     [('circle', 0, 0, 1.27, 'none'), ('circle', 0, 0, 0.508, 'none')],
     desc='Zacisk śrubowy M5 (pad pod oczko)', kw='terminal bolt M5', fpf='MountingHole*',
     ref_at=(0, 2.54), val_at=(0, -2.54))

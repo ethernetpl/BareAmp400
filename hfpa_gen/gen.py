@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-09', rev='R',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-10', rev='T',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -345,6 +345,33 @@ s.wire(J5.p('T'), (9 * U, 79 * U)); s.label('PTT', (9 * U, 79 * U))
 s.nc(J5.p('R'))
 s.wire(J5.p('S'), (9 * U, 81 * U), (9 * U, 82 * U))
 s.gnd((9 * U, 82 * U))
+# ======================================================================= LED (rev T)
+# rev T (decyzja użytkownika 2026-12-10): 3 gniazda JST PH 2-pin SMD na diody LED w obudowie (diody poza płytką),
+# rezystory na płytce: zwarcie kabla lub zamiana gniazd = najwyżej kilka mA. Pin 1 = anoda, pin 2 = GND.
+# PTT: czerwona dioda z BIAS_RAIL (dren Q3, ok. 5,6 V tylko przy TX) - linia PTT radia bez zmian.
+FP_JSTPH2 = 'Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal'
+s.text('SYGNALIZACJA LED (diody w obudowie, na płytce tylko gniazda JST PH)', 3, 89, 1.5, True)
+for i, (jref, net, rv, rfp, rspec, use) in enumerate((
+        ('J6', '+12V', '4.7k', FP_R0805, '0,125 W 0805; LED zielona +12V, ok. 2 mA przy VF ok. 2 V (dobrać do diody)',
+         'LED +12V (zielona)'),
+        ('J7', '+50V', '22k', FP_R1206, '0,25 W 1206; LED zielona +50V, ok. 2,2 mA, straty ok. 105 mW (42 %)',
+         'LED +50V (zielona)'),
+        ('J8', 'BIAS_RAIL', '1.8k', FP_R0805, '0,125 W 0805; LED czerwona TX: BIAS_RAIL ok. 5,6 V tylko przy PTT, ok. 2 mA',
+         'LED PTT/TX (czerwona)'))):
+    x0 = 8 + 16 * i
+    R = s.part('R', 'R?', rv, x0, 94.5, fp=rfp, Spec=rspec)
+    if net == 'BIAS_RAIL':
+        s.wire(R.p('1'), (x0 * U, 92 * U), ((x0 - 1) * U, 92 * U))
+        s.label(net, ((x0 - 1) * U, 92 * U), 180)
+    else:
+        s.wire(R.p('1'), (x0 * U, 92 * U))
+        s.power(net, (x0 * U, 92 * U))
+    J = s.part('Conn_01x02_L', jref, use, x0 + 5, 98, fp=FP_JSTPH2,
+               MPN='JST S2B-PH-SM4-TB(LF)(SN); wtyk: obudowa PHR-2 + styki SPH-002T-P0.5S',
+               Spec='rev T: gniazdo JST PH 2,0 mm SMD boczne; 1 = anoda LED (przez rezystor), 2 = GND; dioda na panelu')
+    s.wire(R.p('2'), (x0 * U, 98 * U), J.p('1'))
+    s.wire(J.p('2'), ((x0 + 2) * U, 99 * U), ((x0 + 2) * U, 100.5 * U))
+    s.gnd(((x0 + 2) * U, 100.5 * U))
 # ======================================================================= NOTES
 s.text('UWAGI (szczegóły: README.md)', 86, 70, 1.5, True)
 s.text('1. HT20340S nie ma wersji lustrzanej: Q1 i Q2 mają identyczne wyprowadzenia (1=G 2=S 3=D). Na PCB ułożyć je\n'

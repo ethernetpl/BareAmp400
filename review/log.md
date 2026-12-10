@@ -371,3 +371,9 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
   Obie strefy drenów tracą po 21,4 mm² (698,5→677,1 | 736,4→715,0; różnica 5,2 → 5,3 %). Usunięta 1 przelotka GND pod H8.
 - DRC: 0 / 0, parity: 2 zamierzone ostrzeżenia T4; pcb_check OK 19, UWAGA 5, BLAD 0; B.Cu 98,0 %, 1 wyspa.
 - Mechanika: otwory H8 i H10 w płycie Cu w nowych miejscach.
+
+## 2026-12-10 rev T: sygnalizacja LED (prośba użytkownika)
+- Rev S (przekaźniki RX/TX, branch `przekazniki-tr`) porzucona przez użytkownika; powrót na master (rev R).
+- Dodane J6–J8 JST PH S2B-PH-SM4-TB (footprint z biblioteki KiCada) i R18 4,7k (+12V), R19 22k 1206 (+50V), R20 1,8k (BIAS_RAIL).
+- gen.py ERRORS 0; filecheck identical True; ERC KiCad 0 naruszeń; UUID istniejących symboli bez zmian (Update PCB bezpieczny).
+- PCB: użytkownik robi Update PCB from Schematic i rozmieszcza J6–J8, R18–R20 sam (generator PCB zamknięty).
