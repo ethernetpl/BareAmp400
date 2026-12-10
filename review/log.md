@@ -391,3 +391,16 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
   (342 → 362). DRC po zmianie: 0 / 0; pcb_check OK 17, UWAGA 7, BŁĄD 0 (`review/pcb_check_rev_T.md`).
 - Do użytkownika: brak H10 (docisk Q2 ma tylko H8, Q1 ma H6+H7); +50V do R19 ścieżką 0,25 mm (prąd ok. 2 mA, poprawne,
   pcb_check zgłasza ją fałszywie jako zwężenie gałęzi L1/L2); nowe położenia otworów trzeba przenieść na rysunek płyty Cu.
+
+## 2026-12-10 rev T (2): ścieżki PTT/BIAS_RAIL i H6 (użytkownik), przelotki, rysunek płyty Cu
+- Zmiany użytkownika: PTT poprowadzony y = 94,41 (zamiast 93,4), BIAS_RAIL do R20/J8 inną drogą; H6 (25,58; 8,06) →
+  (29,47; 77,46) pod oknem Q2. Usunięte 5 przelotek GND, dodane 3. DRC wersji użytkownika: 0 / 0.
+- `tools/rev_t_vias.py` przerobiony: porównuje z wersją odniesienia (ostatni commit) i sam wyznacza zakres naprawy.
+  Przywrócone 2 przelotki: (17,5; 99,74), (24,5; 97,84); razem 362.
+- `tools/rev_t_plate.py`: rysunek płyty Cu na Dwgs.User od nowa. Obrys = główny obrys PCB 228,34 × 120 mm, naroża R3
+  (stary prostokąt wystawał 0,8 mm w lewo i miał ostre naroża, bez otworów). 12 × Ø3,4 przelotowe pod M3 w osiach
+  H2–H9, H11–H14 (H1 i H10 nie istnieją); 6 × Ø3,0 prześwit pod kołki NPTH J3/J4/J5. Eksport: `review/plyta_cu_rev_T.dxf`,
+  `review/plyta_cu_rev_T.pdf` (Dwgs.User, współrzędne arkusza KiCada).
+- DRC: 0 / 0, parity 2 zamierzone T4; pcb_check OK 17, UWAGA 7, BŁĄD 0.
+- Do użytkownika: przy Q1 został tylko H7 (H6 przeszedł do Q2; Q2 ma H8 + H6, oba z lewej). Brak otworów pod śruby
+  przez taby Q1/Q2/R1–R3: jeśli tranzystory/rezystory mają być przykręcone do płyty, trzeba dopisać gwinty w płycie.

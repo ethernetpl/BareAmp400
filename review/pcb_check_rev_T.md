@@ -1,6 +1,6 @@
 # Przeglad skryptem: HF_PA_2xHT20340S.kicad_pcb
 
-Sciezki: 168, przelotki: 362, pady: 310, strefy: 5. Miedz 70 um, prad galezi 10 A, limit dT 10 K (IPC-2221, zewn.).
+Sciezki: 169, przelotki: 362, pady: 310, strefy: 5. Miedz 70 um, prad galezi 10 A, limit dT 10 K (IPC-2221, zewn.).
 
 ## 1. Klasy sieci
 - **OK** sieci mocy/RF w swoich klasach
