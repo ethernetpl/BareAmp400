@@ -1,47 +1,47 @@
-Oznaczenia;Ilość;Wartość;Footprint;Specyfikacja / uwagi;MPN (przykład);Montaż
-C1, C2;2;10n;Capacitor_SMD:C_1206_3216Metric;C0G 100 V (separacja DC bramek);;TAK
-C3, C4;2;10n;Capacitor_SMD:C_1206_3216Metric;C0G 100 V;;TAK
-C13, C15;2;100n;Capacitor_SMD:C_1210_3225Metric;X7R 250 V;;TAK
-C14, C16;2;10n;Capacitor_SMD:C_1206_3216Metric;X7R 250 V;;TAK
-C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40;24;10n;Capacitor_SMD:C_1210_3225Metric;C0G 630 V 1210 (blokada DC, 12x10n na linię);np. TDK C3225C0G2J103J;TAK
-C41;1;330n;Capacitor_SMD:C_0805_2012Metric;"X7R 50 V; wejście L7805, CI = 0,33 uF wg karty (rev G)";;TAK
-C42, C43;2;10n;Capacitor_SMD:C_0805_2012Metric;X7R 50 V;;TAK
-C44;1;10u;Capacitor_SMD:C_1206_3216Metric;X7R 25 V 1206;;TAK
-C45;1;10n;Capacitor_SMD:C_0805_2012Metric;X7R 50 V, bramka-źródło Q3 (rev J1: bez impulsu biasu przy włączaniu +12V);;TAK
-C46, C47;2;10n;Capacitor_SMD:C_0805_2012Metric;"X7R 50 V (blokada RF, ""0,01"" wg konwencji szkicu)";;TAK
-C48;1;470u;HF_PA:CP_Elec_18x16.5_Panasonic_K16;"rev L: elektrolit SMD 470 uF 80 V (FK, K16 Ø18 x 16,5), 105 °C 2000 h, 917 mA; 55 V max = 69 % (jak C15 470 uF w EVB HT20340S); ESR tłumi rezonans z przewodami";Panasonic EEVFK1K471M;TAK
-C49, C50;2;390p;Capacitor_SMD:C_1210_3225Metric;C0G 390 pF, min. 500 V, 1210 (rev J: zamiast 4x100 pF C0G 1 kV);do dobrania (C0G/NP0, >= 500 V, 1210);TAK
-D1;1;1N4148W;Diode_SMD:D_SOD-123F;dioda w nóżce GND stabilizatora (Vout ok. 5,6 V);Diotec 1N4148W (SOD-123F);TAK
-D2;1;1N4148W;Diode_SMD:D_SOD-123F;blokuje napięcie z linii PTT;Diotec 1N4148W (SOD-123F);TAK
-D3;1;1N4148W;Diode_SMD:D_SOD-123F;"rev G: ochrona przed odwrotną polaryzacją +12V (prąd ok. 15 mA); karta Diotec: IFAV 150 mA, VRRM 100 V";Diotec 1N4148W (SOD-123F);TAK
-J1;1;RF IN ~20W;HF_PA:Coax_Pigtail_Pads;"rev J2: pola pod przewód do gniazda UHF (SO-239) w obudowie; 1 = żyła, 2 = ekran (kabel PTFE RG316/RG142)";;TAK
-J2;1;RF OUT 600W;;"rev P: gniazdo UHF (SO-239) na panelu obudowy, POZA PŁYTKĄ; koniec kabla balunu T4 (RG142) lutowany wprost: żyła -> środek gniazda, ekran -> korpus gniazda (masa obudowy), jak na szkicu";;TAK
-J3;1;XT60PT-M;HF_PA:AMASS_XT60PT-M;"rev R: gniazdo SMD XT60 meskie (karta V1.2); 1 = +12V (przez diode D3), 2 = GND";AMASS XT60PT-M;TAK
-J4;1;XT60PT-M;HF_PA:AMASS_XT60PT-M;"rev Q: gniazdo SMD XT60 meskie, 45 A / 500 V (karta V1.2); 1 = +50V, 2 = GND; przewod >= 2,5 mm2";AMASS XT60PT-M;TAK
-J5;1;PTT jack 3,5 mm;HF_PA:Jack_3.5mm_SJ-3523-SMT_Edge;"rev R: jack 3,5 mm SMD; tip = PTT (zwierany do masy przy TX), sleeve = GND, ring niepodlaczony (wtyk mono zwiera R z S)";Same Sky SJ-3523-SMT-TR (TME: SJ3523SMTTR);TAK
-J6;1;LED +12V (zielona);Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal;"rev T: gniazdo JST PH 2,0 mm SMD boczne; 1 = anoda LED (przez rezystor), 2 = GND; dioda na panelu";"JST S2B-PH-SM4-TB(LF)(SN); wtyk: obudowa PHR-2 + styki SPH-002T-P0.5S";TAK
-J7;1;LED +50V (zielona);Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal;"rev T: gniazdo JST PH 2,0 mm SMD boczne; 1 = anoda LED (przez rezystor), 2 = GND; dioda na panelu";"JST S2B-PH-SM4-TB(LF)(SN); wtyk: obudowa PHR-2 + styki SPH-002T-P0.5S";TAK
-J8;1;LED PTT/TX (czerwona);Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal;"rev T: gniazdo JST PH 2,0 mm SMD boczne; 1 = anoda LED (przez rezystor), 2 = GND; dioda na panelu";"JST S2B-PH-SM4-TB(LF)(SN); wtyk: obudowa PHR-2 + styki SPH-002T-P0.5S";TAK
-L1;1;Dławik A;HF_PA:Wound_2Pad_Large;"dławik zasilania drenu, 10 A DC; 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (AL 93 nH/zw2: 4,56 uH, przy 10 A ok. 92 % = 4,2 uH wg karty); montaż pionowy, rdzeń OD 27,4 x 11,7 mm; straty rdzenia przy KF do sprawdzenia";nawijany;TAK
-L2;1;Dławik B;HF_PA:Wound_2Pad_Large;"dławik zasilania drenu, 10 A DC; 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (AL 93 nH/zw2: 4,56 uH, przy 10 A ok. 92 % = 4,2 uH wg karty); montaż pionowy, rdzeń OD 27,4 x 11,7 mm; straty rdzenia przy KF do sprawdzenia";nawijany;TAK
-Q1, Q2;2;HT20340S;HF_PA:TO-247-3_Cutout;"TO-247-3L: 1=G 2=S 3=D, tył=źródło (na miedziany rozpraszacz); VGS -5...+10 V; Vdd 50 V (max 55 V)";HOLTO HT20340S;TAK
-Q3;1;IRF9520NS;Package_TO_SOT_SMD:TO-263-2;"rev L: P-MOSFET D2PAK (karta s. 8: 1=G, 2/tab=D, 3=S); prąd obciążenia ok. 12 mA";Infineon IRF9520NSPBF;TAK
-R1;1;220;HF_PA:TO-220-2_Cutout;"20 W, TO-220 grubowarstwowy bezindukcyjny, na radiator; P=4,5 W przy 20 W";np. Bourns PWR220T-20-2200F;TAK
-R2;1;24;HF_PA:TO-220-2_Cutout;"20 W, TO-220 bezindukcyjny, na radiator; P=5,7 W przy 20 W";np. Bourns PWR220T-20-24R0F;TAK
-R3;1;220;HF_PA:TO-220-2_Cutout;"20 W, TO-220 bezindukcyjny, na radiator; P=1,8 W przy 20 W";np. Bourns PWR220T-20-2200F;TAK
-R4, R5;2;60;Resistor_SMD:R_2512_6332Metric;2 W 2512 grubowarstwowy (w szeregu E96: 60,4 ohm);;TAK
-R6, R7;2;10;Resistor_SMD:R_2816_7142Metric;3 W 2816 grubowarstwowy;;TAK
-R8, R9;2;1k;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; izolacja RF zasilania bias";;TAK
-R10, R11, R12, R13;4;4.7;Resistor_SMD:R_1206_3216Metric;"rezystor bramkowy, 2x4,7 ohm równolegle; 0,25 W 1206 cienkowarstwowy";;TAK
-R14;1;47k;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; S-G, domyślnie wyłączony";;TAK
-R15;1;1k;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; rev G: 1k (VGS Q3 ok. -4,9 V przy PTT, VGS(th) max -4 V)";;TAK
-R16, R17;2;390;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; ogranicza max napięcie na suwaku do ok. 4,1 V (zabezpieczenie przy uruchomieniu)";;TAK
-R18;1;4.7k;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; LED zielona +12V, ok. 2 mA przy VF ok. 2 V (dobrać do diody)";;TAK
-R19;1;22k;Resistor_SMD:R_1206_3216Metric;"0,25 W 1206; LED zielona +50V, ok. 2,2 mA, straty ok. 105 mW (42 %)";;TAK
-R20;1;1.8k;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; LED czerwona TX: BIAS_RAIL ok. 5,6 V tylko przy PTT, ok. 2 mA";;TAK
-RV1, RV2;2;1k;Potentiometer_SMD:Potentiometer_Bourns_3269W_Vertical;"rev L: SMD 0,25 W (85 °C) cermet 12 obr.; straty ok. 16 mW; ustawienie Iq ok. 0,6 A / tranzystor; zakres 0...4,1 V";Bourns 3269W-1-102GLF;TAK
-T1;1;TLT 4:1;HF_PA:Binocular_4Pad_26x15;"TLT 4:1 (50 -> 12,5 ohm) na rdzeniu dwuotworowym Fair-Rite 2843000302 (BN43-302, mat. 43, 13,3 x 10,3 x 7,5 mm; rdzeń wejściowy Forte 600) (rev K)";nawijany;TAK
-T2;1;TLT 1:4 linia 1;HF_PA:Coax_Core_2x2643102002_TLT_Gorny;"3 zw. kabla 25 ohm PTFE (RG316-25) przez parę rdzeni Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm) obok siebie, jak dwuotworowy; wg szkicu main_scheme.jpg (rev N); Guanella 1:4: wejścia równolegle, wyjścia szeregowo";nawijany;TAK
-T3;1;TLT 1:4 linia 2;HF_PA:Coax_Core_2x2643102002_TLT_Dolny;jak T2;nawijany;TAK
-T4;1;Balun 1:1;HF_PA:Coax_Balun_2x2643102002_Osiowy;"3 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) jeden nad drugim; wg szkicu main_scheme.jpg (rev N-P; Forte: 2 zw.); wyjście (piny 2/4) kablem wprost do gniazda J2 na panelu";nawijany;TAK
-U1;1;L7805CD2T;Package_TO_SOT_SMD:TO-263-2;"rev L: D2PAK (karta ST s. 3: 1=IN, tab=GND, 3=OUT); tab = pin GND podniesiony diodą - pole tabu bez połączenia z masą";ST L7805CD2T-TR;TAK
+Oznaczenia;Ilość;Wartość;Footprint;Specyfikacja / uwagi;MPN (nr zamówieniowy sklepu);Montaż
+C1, C2;2;10n;Capacitor_SMD:C_1206_3216Metric;C0G 100 V (separacja DC bramek);C1206C103J1GACTU;TAK
+C3, C4;2;10n;Capacitor_SMD:C_1206_3216Metric;C0G 100 V;C1206C103J1GACTU;TAK
+C13, C15;2;100n;Capacitor_SMD:C_1210_3225Metric;X7R 250 V;GRM32DR72E104KW01L;TAK
+C14, C16;2;10n;Capacitor_SMD:C_1206_3216Metric;X7R 250 V;1206B103K251CT;TAK
+C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40;24;10n;Capacitor_SMD:C_1210_3225Metric;C0G 630 V 1210 (blokada DC, 12x10n na linię);C3225C0G2J103JAA;TAK
+C41;1;330n;Capacitor_SMD:C_0805_2012Metric;"X7R 50 V; wejście L7805, CI = 0,33 uF wg karty (rev G)";CC0805KKX7R9BB334;TAK
+C42, C43;2;10n;Capacitor_SMD:C_0805_2012Metric;X7R 50 V;CC0805KRX7R9BB103;TAK
+C44;1;10u;Capacitor_SMD:C_1206_3216Metric;X7R 25 V 1206;GRM31CR71E106KA12L;TAK
+C45;1;10n;Capacitor_SMD:C_0805_2012Metric;X7R 50 V, bramka-źródło Q3 (rev J1: bez impulsu biasu przy włączaniu +12V);CC0805KRX7R9BB103;TAK
+C46, C47;2;10n;Capacitor_SMD:C_0805_2012Metric;"X7R 50 V (blokada RF, ""0,01"" wg konwencji szkicu)";CC0805KRX7R9BB103;TAK
+C48;1;470u;HF_PA:CP_Elec_18x16.5_Panasonic_K16;"rev L: elektrolit SMD 470 uF 80 V (FK, K16 Ø18 x 16,5), 105 °C 2000 h, 917 mA; 55 V max = 69 % (jak C15 470 uF w EVB HT20340S); ESR tłumi rezonans z przewodami";EEVFK1K471M;TAK
+C49, C50;2;390p;Capacitor_SMD:C_1210_3225Metric;C0G 390 pF, min. 500 V, 1210 (rev J: zamiast 4x100 pF C0G 1 kV);-;TAK
+D1;1;1N4148W;Diode_SMD:D_SOD-123F;dioda w nóżce GND stabilizatora (Vout ok. 5,6 V);1N4148W-DIO;TAK
+D2;1;1N4148W;Diode_SMD:D_SOD-123F;blokuje napięcie z linii PTT;1N4148W-DIO;TAK
+D3;1;1N4148W;Diode_SMD:D_SOD-123F;"rev G: ochrona przed odwrotną polaryzacją +12V (prąd ok. 15 mA); karta Diotec: IFAV 150 mA, VRRM 100 V";1N4148W-DIO;TAK
+J1;1;RF IN ~20W;HF_PA:Coax_Pigtail_Pads;"rev J2: pola pod przewód do gniazda UHF (SO-239) w obudowie; 1 = żyła, 2 = ekran (kabel PTFE RG316/RG142)";-;TAK
+J2;1;RF OUT 600W;;"rev P: gniazdo UHF (SO-239) na panelu obudowy, POZA PŁYTKĄ; koniec kabla balunu T4 (RG142) lutowany wprost: żyła -> środek gniazda, ekran -> korpus gniazda (masa obudowy), jak na szkicu";-;TAK
+J3;1;XT60PT-M;HF_PA:AMASS_XT60PT-M;"rev R: gniazdo SMD XT60 meskie (karta V1.2); 1 = +12V (przez diode D3), 2 = GND";XT60PT-M;TAK
+J4;1;XT60PT-M;HF_PA:AMASS_XT60PT-M;"rev Q: gniazdo SMD XT60 meskie, 45 A / 500 V (karta V1.2); 1 = +50V, 2 = GND; przewod >= 2,5 mm2";XT60PT-M;TAK
+J5;1;PTT jack 3,5 mm;HF_PA:Jack_3.5mm_SJ-3523-SMT_Edge;"rev R: jack 3,5 mm SMD; tip = PTT (zwierany do masy przy TX), sleeve = GND, ring niepodlaczony (wtyk mono zwiera R z S)";SJ3523SMTTR;TAK
+J6;1;LED +12V (zielona);Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal;"rev T: gniazdo JST PH 2,0 mm SMD boczne; 1 = anoda LED (przez rezystor), 2 = GND; dioda na panelu";S2B-PH-SM4-TB;TAK
+J7;1;LED +50V (zielona);Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal;"rev T: gniazdo JST PH 2,0 mm SMD boczne; 1 = anoda LED (przez rezystor), 2 = GND; dioda na panelu";S2B-PH-SM4-TB;TAK
+J8;1;LED PTT/TX (czerwona);Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal;"rev T: gniazdo JST PH 2,0 mm SMD boczne; 1 = anoda LED (przez rezystor), 2 = GND; dioda na panelu";S2B-PH-SM4-TB;TAK
+L1;1;Dławik A;HF_PA:Wound_2Pad_Large;"dławik zasilania drenu, 10 A DC; 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (AL 93 nH/zw2: 4,56 uH, przy 10 A ok. 92 % = 4,2 uH wg karty); montaż pionowy, rdzeń OD 27,4 x 11,7 mm; straty rdzenia przy KF do sprawdzenia";T106-26;TAK
+L2;1;Dławik B;HF_PA:Wound_2Pad_Large;"dławik zasilania drenu, 10 A DC; 7 zw. drutu 1,5 mm2 na Micrometals T106-26 (AL 93 nH/zw2: 4,56 uH, przy 10 A ok. 92 % = 4,2 uH wg karty); montaż pionowy, rdzeń OD 27,4 x 11,7 mm; straty rdzenia przy KF do sprawdzenia";T106-26;TAK
+Q1, Q2;2;HT20340S;HF_PA:TO-247-3_Cutout;"TO-247-3L: 1=G 2=S 3=D, tył=źródło (na miedziany rozpraszacz); VGS -5...+10 V; Vdd 50 V (max 55 V)";-;TAK
+Q3;1;IRF9520NS;Package_TO_SOT_SMD:TO-263-2;"rev L: P-MOSFET D2PAK (karta s. 8: 1=G, 2/tab=D, 3=S); prąd obciążenia ok. 12 mA";IRF9520NSPBF-ND;TAK
+R1;1;220;HF_PA:TO-220-2_Cutout;"20 W, TO-220 grubowarstwowy bezindukcyjny, na radiator; P=4,5 W przy 20 W";-;TAK
+R2;1;24;HF_PA:TO-220-2_Cutout;"20 W, TO-220 bezindukcyjny, na radiator; P=5,7 W przy 20 W";-;TAK
+R3;1;220;HF_PA:TO-220-2_Cutout;"20 W, TO-220 bezindukcyjny, na radiator; P=1,8 W przy 20 W";-;TAK
+R4, R5;2;60;Resistor_SMD:R_2512_6332Metric;2 W 2512 grubowarstwowy (w szeregu E96: 60,4 ohm);CRP12FL4--60R4;TAK
+R6, R7;2;10;Resistor_SMD:R_2816_7142Metric;3 W 2816 grubowarstwowy;SP123WJ0100T2E;TAK
+R8, R9;2;1k;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; izolacja RF zasilania bias";RC0805FR-071K;TAK
+R10, R11, R12, R13;4;4.7;Resistor_SMD:R_1206_3216Metric;"rezystor bramkowy, 2x4,7 ohm równolegle; 0,25 W 1206 cienkowarstwowy";TFR1206BFG4R70NR;TAK
+R14;1;47k;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; S-G, domyślnie wyłączony";RC0805FR-0747K;TAK
+R15;1;1k;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; rev G: 1k (VGS Q3 ok. -4,9 V przy PTT, VGS(th) max -4 V)";RC0805FR-071K;TAK
+R16, R17;2;390;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; ogranicza max napięcie na suwaku do ok. 4,1 V (zabezpieczenie przy uruchomieniu)";RC0805FR-07390R;TAK
+R18;1;4.7k;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; LED zielona +12V, ok. 2 mA przy VF ok. 2 V (dobrać do diody)";RC0805FR-074K7;TAK
+R19;1;22k;Resistor_SMD:R_1206_3216Metric;"0,25 W 1206; LED zielona +50V, ok. 2,2 mA, straty ok. 105 mW (42 %)";RC1206FR-0722K;TAK
+R20;1;1.8k;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; LED czerwona TX: BIAS_RAIL ok. 5,6 V tylko przy PTT, ok. 2 mA";RC0805FR-071K8L;TAK
+RV1, RV2;2;1k;Potentiometer_SMD:Potentiometer_Bourns_3269W_Vertical;"rev L: SMD 0,25 W (85 °C) cermet 12 obr.; straty ok. 16 mW; ustawienie Iq ok. 0,6 A / tranzystor; zakres 0...4,1 V";3269W1102GLF-BOU-0;TAK
+T1;1;TLT 4:1;HF_PA:Binocular_4Pad_26x15;"TLT 4:1 (50 -> 12,5 ohm) na rdzeniu dwuotworowym Fair-Rite 2843000302 (BN43-302, mat. 43, 13,3 x 10,3 x 7,5 mm; rdzeń wejściowy Forte 600) (rev K)";2843000302;TAK
+T2;1;TLT 1:4 linia 1;HF_PA:Coax_Core_2x2643102002_TLT_Gorny;"3 zw. kabla 25 ohm PTFE (RG316-25) przez parę rdzeni Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm) obok siebie, jak dwuotworowy; wg szkicu main_scheme.jpg (rev N); Guanella 1:4: wejścia równolegle, wyjścia szeregowo";2643102002;TAK
+T3;1;TLT 1:4 linia 2;HF_PA:Coax_Core_2x2643102002_TLT_Dolny;jak T2;2643102002;TAK
+T4;1;Balun 1:1;HF_PA:Coax_Balun_2x2643102002_Osiowy;"3 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) jeden nad drugim; wg szkicu main_scheme.jpg (rev N-P; Forte: 2 zw.); wyjście (piny 2/4) kablem wprost do gniazda J2 na panelu";2643102002;TAK
+U1;1;L7805CD2T;Package_TO_SOT_SMD:TO-263-2;"rev L: D2PAK (karta ST s. 3: 1=IN, tab=GND, 3=OUT); tab = pin GND podniesiony diodą - pole tabu bez połączenia z masą";L7805CD2T;TAK

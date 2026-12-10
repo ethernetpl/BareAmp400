@@ -161,6 +161,61 @@
 				)
 			)
 		)
+		(property "MPN" "CRP12FL4--60R4"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5cbfec00-e64a-4cc1-984b-8db8a35c5ef9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Viking CRP12FL4--60R4 (60,4 ohm 3,5 W 1% 2512)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "582486f4-975d-4012-a2c2-662856758479")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "411904b6-894b-4e65-ba27-ff1fb9c9486b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/crp12fl4--60r4/rezystory-smd/viking/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c9710ee3-97c6-45c9-acc0-fef006e3a1e4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10; min. zamówienie 4000 szt."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f87cd03d-1097-4996-a35a-54b15c3e0410")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/d3d93dba-ff5f-564f-bc83-46f565f4c200")
 		(sheetname "/")
@@ -323,7 +378,7 @@
 				)
 			)
 		)
-		(property "MPN" "nawijany"
+		(property "MPN" "T106-26"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -332,6 +387,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Micrometals T106-26 (rdzeń; drut 1,5 mm2 osobno)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4ad72a33-fb18-44db-bdd9-5c5a4b17a3c9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80044d36-a15d-4d15-b817-5571585010ec")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/t106-26/ferryty-pierscieniowe/micrometals/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "527e5aad-3d73-42fb-94f7-49a532dc40ac")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony; nie T106-26A/26B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9a88b0a-7823-43dc-987b-f2db08354ab9")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -520,7 +619,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -529,6 +628,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "27079505-dc4f-4ebf-977a-e0056a2686fd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "42194ab6-8f9a-4c0c-a101-dcf7e2c7d6b8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9b1c0116-90e3-4d1d-af72-99985208c276")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f04f86e7-8afa-4cc9-b13f-9e678c2e0a94")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -704,6 +847,61 @@
 				)
 			)
 		)
+		(property "MPN" "C1206C103J1GACTU"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "77971595-3381-4ab4-afa3-92de861582e8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "KEMET C1206C103J1GACTU (10nF C0G 100V 5% 1206)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9e6d8dee-fa01-4eb1-a4ab-78bd092a3cd4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dfb0ec6e-d007-418a-9fd8-8ca9d5ec151a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c1206c103j1gactu/kondensatory-mlcc-smd/kemet/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6afcb6d2-3dd9-46a3-8fd5-ac36a15a5e44")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10; alternatywa TDK C3216C0G2A103J115AA (TME C3216C0G2A103JAA), też brak"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cfbef7c6-1213-421d-90bd-12e4f4da482c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/9f6919c9-ceab-573b-bb09-97ac37bee12a")
 		(sheetname "/")
@@ -876,7 +1074,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -885,6 +1083,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "23d294b3-4de6-4474-a52e-49efbe369c36")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "63acc5ba-c22d-4f7d-8122-3adff6c06959")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eb05c3cc-df50-4a07-ab5e-285c3fc10f94")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "62c8828a-c4be-484b-a588-d15739d59e89")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -1060,7 +1302,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -1069,6 +1311,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a9b40800-e24e-4634-a8dc-16defbf649e5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1c9ed810-67c3-40b6-b91f-17ee7af046d0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc958937-12f4-40d7-8311-72db1e2b6b0e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f0838fb8-af3f-4b28-bbb0-f20d09cad6ee")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -1433,6 +1719,61 @@
 				)
 			)
 		)
+		(property "MPN" "CC0805KRX7R9BB103"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3f72e0fe-87b0-43be-8ae5-983011a3cba7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo CC0805KRX7R9BB103 (10nF X7R 50V 10% 0805)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7c57bb1d-c449-4416-bfb5-626e41f195e8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8388636-7521-4399-9ad3-8e19c42afddf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/cc0805krx7r9bb103/kondensatory-mlcc-smd/yageo/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "493d0780-e7fb-4015-8664-b242d16e67d3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d96f7e68-b842-4dc2-b551-5759b721cfbf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/1527c440-a5b8-5c72-a1a9-d919fa5560d5")
 		(sheetname "/")
@@ -1595,6 +1936,61 @@
 				)
 			)
 		)
+		(property "MPN" "-"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "929ffa76-be2f-49f4-a3fa-0490d73d1766")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "gniazdo UHF SO-239 na panel (w obudowie)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c2fa6961-f5f3-4b3c-9edb-b4551f8ee2eb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cfda7f6d-2a4b-44a3-aab2-9d034a45fc57")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/katalog/?queryPhrase=SO-239"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "785dd4b4-fd53-4165-a9a9-8f7021089bea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "do wyboru; na płytce tylko pola pod kabel (J1) albo nic (J2)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c58ff841-86f6-447c-9876-f040efd5ce69")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "*")
 		(path "/3a100691-e793-574d-b5d6-dfbb2bc7c2f8")
 		(sheetname "/")
@@ -1754,6 +2150,61 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-071K"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d38e7944-abe6-4dea-b6c4-228f363e9668")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo RC0805FR-071KL (1k 1% 0,125 W 0805)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9275ceb1-e883-4f4b-aa0d-8fc0d08393d1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "91723ace-06cd-47c9-ac51-0a8260af075a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/rc0805fr-071k/rezystory-smd/yageo/rc0805fr-071kl/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bbec3b42-7153-488b-9a8a-5c0a5df058bc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "58780ff0-f189-4ea2-b37f-133ce281285b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -1926,6 +2377,61 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0747K"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "65ddf679-72c4-458e-954d-140249b1a7e9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo RC0805FR-0747KL (47k 1% 0,125 W 0805)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9229aab3-8ef9-408c-b5b3-bb1a747898dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c3e4ada6-6831-4d8a-83fd-d6d36e8f0b2d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/rc0805fr-0747k/rezystory-smd/yageo/rc0805fr-0747kl/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c85e9fbb-2144-4e7b-bc1e-9b5406ba6443")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f944689-b264-4ab0-9c03-d89ddc5ea32d")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -2102,6 +2608,61 @@
 				)
 			)
 		)
+		(property "MPN" "RC1206FR-0722K"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fde713da-0d95-4382-8cce-ab3ee0078020")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo RC1206FR-0722KL (22k 1% 0,25 W 1206)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "976307cd-5f7e-41e7-8c07-8b732587f676")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "794af208-738d-4fe2-8086-6fe86f45686f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/rc1206fr-0722k/rezystory-smd/yageo/rc1206fr-0722kl/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e960d217-50d6-4908-aa63-ba110b4c72c0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b04277f4-e5b6-4f89-8046-0ed56344e54b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/b6c9f293-ce6a-5078-8dfc-35fea85dd7f2")
 		(sheetname "/")
@@ -2264,7 +2825,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. Bourns PWR220T-20-2200F"
+		(property "MPN" "-"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2273,6 +2834,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Bourns PWR220T-20-2200F"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8095ec61-18c4-49c4-938f-96c4f407f127")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "-"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d421f3c6-7b58-40bf-9717-1da13b3a3295")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "-"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "21e2bee8-9c54-4739-b470-53619583ed0a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "NIE ZNALEZIONO w TME i DigiKey (Mouser nie odpowiadał)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b3fb808-dd36-437b-ae0e-406c4d6ed255")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -2462,7 +3067,7 @@
 				)
 			)
 		)
-		(property "MPN" "nawijany"
+		(property "MPN" "2643102002"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2471,6 +3076,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Fair-Rite 2643102002 (2 rdzenie na element; kabel osobno)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "35bdaf5e-1d9d-4d92-95bf-5639aebbcb1b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71f37cf5-5359-4dab-a25a-640dbd020033")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/2643102002/ferryty-walcowe/fair-rite/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6e34cab-0871-4f20-b95b-4bd7c1b195c1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony; 2 szt. na element"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9616c95f-21b5-44b8-98be-d90d19abb5c5")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -2712,7 +3361,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -2721,6 +3370,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1d65306b-8d8b-4260-8d55-277527f89c3e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "35b7a246-af77-41d2-8402-7e60588f40dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a3840325-12bc-4dfe-9d4f-33b1dbfe03d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5f483f1b-94d5-4925-a1ad-1288d4a45649")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -2897,6 +3590,61 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-074K7"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "06455d83-6de1-4650-9158-d98e54b69f9b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo RC0805FR-074K7L (4,7k 1% 0,125 W 0805)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e1df7244-9160-4b3c-aeb1-ee174d2bc9b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5ad5c8e4-dee1-47fc-8782-97c5c823f51b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/rc0805fr-074k7/rezystory-smd/yageo/rc0805fr-074k7l/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6bb4df86-9e40-4321-a04f-12e198e40cd3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12c811ad-7fab-4084-9155-5bfbe6b4a093")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/d7fdab27-d72f-5f3c-948b-005d3580fd08")
 		(sheetname "/")
@@ -3069,7 +3817,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -3078,6 +3826,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "81b4d3e9-ecbd-40c5-8e75-10dd0955dd13")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "690be5e6-ee53-4bfd-9ddc-098d5d2ed1e5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c5dd8307-a233-4b3f-b9f8-056fb85eabb6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab212cc9-af9f-4d20-91eb-0b9e4dd6daaf")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -3631,6 +4423,61 @@
 				)
 			)
 		)
+		(property "MPN" "TFR1206BFG4R70NR"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3aa6831c-1514-40b6-acc0-18cf31915a7c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Littelfuse TFR1206BFG4R70NR (4,7 ohm cienkowarstwowy 0,25 W 1206)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d6a08efe-c83e-44bc-b282-6bfb4dd7590d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "21c1caa8-fe03-43e1-9f7e-e72240f414d6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/tfr1206bfg4r70nr/rezystory-smd/littelfuse/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4d7823d9-2c16-4178-a943-068f8c9c34bb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10; min. zamówienie 5000 szt."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d0e5a343-20e3-4b11-af08-15e21edcbf6a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/d5eacb20-36dc-5548-82e3-e1341bd3db05")
 		(sheetname "/")
@@ -3800,6 +4647,61 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SP123WJ0100T2E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e200e39-29b6-4998-8e37-c0ee87cc6df5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Royal Ohm SP123WJ0100T2E (10 ohm 3 W 5% 2512)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e1bf21a1-4f1c-4eb5-9413-5a4e9d7cfca6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ff2443a-aa06-47df-971f-0ff50cc24e00")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/sp123wj0100t2e/rezystory-smd/royalohm/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e708e6b-197e-4eb8-946d-e46d57864a7c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10; UWAGA: obudowa 2512, footprint 2816 (2816 brak w TME)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1608afd0-3fb4-4e31-b0d2-6a023b2d4d21")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -4164,6 +5066,61 @@
 				)
 			)
 		)
+		(property "MPN" "TFR1206BFG4R70NR"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2c65901a-7ef7-4c56-8161-440b3d3c3732")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Littelfuse TFR1206BFG4R70NR (4,7 ohm cienkowarstwowy 0,25 W 1206)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9508f4f9-79c5-4b5b-a6c1-9b79aaa62ece")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ef49f6e-ff9f-4842-8c41-e10c391916a5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/tfr1206bfg4r70nr/rezystory-smd/littelfuse/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f1c899f2-6c5b-4c72-a2fa-67b3f58cac20")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10; min. zamówienie 5000 szt."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0f5f73af-2042-4a5e-8d0e-c00646b8e6a6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/921e2745-7f5a-5e5b-918c-ceb9f5b42a8b")
 		(sheetname "/")
@@ -4336,7 +5293,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4345,6 +5302,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4347223b-406e-4883-925f-841cf58053cd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2a4fc478-5ffd-41e7-bb6b-0530b8f97d33")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "52b1aa91-b265-46eb-aab4-746cc2c590ca")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9732323e-a965-4504-88e6-82457a9fe6d5")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -4520,7 +5521,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4529,6 +5530,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6b0d9c84-1019-4573-ad7f-f3366962059a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cadf6dc7-2adf-47d3-8164-cb8b112adc3a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9afbf96a-be88-4f49-8246-dda280b44ff1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f15c25be-164d-4d9f-9f4e-a1556fc29827")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -4694,7 +5739,7 @@
 				)
 			)
 		)
-		(property "MPN" "nawijany"
+		(property "MPN" "2643102002"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4703,6 +5748,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Fair-Rite 2643102002 (2 rdzenie na element; kabel osobno)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd8746dc-9260-42d5-94b5-3f1a00292bb1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2b0814fd-13f3-428f-bd2c-a3c8903d0c6c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/2643102002/ferryty-walcowe/fair-rite/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5afe0926-1898-4945-91be-a7a84ecf73e9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony; 2 szt. na element"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "22d67f4b-e2f6-42d0-bbd9-25aed852b906")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5017,7 +6106,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5026,6 +6115,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b98d45cc-1559-4abd-b5b7-96a9b3075eeb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "95e1a658-4afd-408d-be10-97b2ff76f81e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ec0c1b2b-ad17-4a2b-905e-14a867bad2f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd6604a3-dbaa-40bd-adb2-e4dc0d68dca3")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5179,7 +6312,7 @@
 				)
 			)
 		)
-		(property "MPN" "AMASS XT60PT-M"
+		(property "MPN" "XT60PT-M"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5200,6 +6333,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "AMASS XT60PT-M"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8a9d7267-a1ce-4dd7-9373-12dcd24ebf18")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5c6bf397-cb6a-408b-86d2-959bb934781d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/xt60pt-m/zlacza-dc/amass/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5a08ac8c-2a7e-4782-bb67-988caa5dfcbe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3607c396-f0be-4e85-a1dd-7a07832ed323")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5620,7 +6797,7 @@
 				)
 			)
 		)
-		(property "MPN" "Bourns 3269W-1-102GLF"
+		(property "MPN" "3269W1102GLF-BOU-0"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5641,6 +6818,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Bourns 3269W-1-102GLF"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f09c9fb3-27dc-44a6-8c96-c2e2df8469ec")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5a3a18c-c4b8-4af9-b623-cea81a9e256b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/3269w1102glf-bou-0/potencjometry-smd-wieloobrotowe/bourns/3269w-1-102glf/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c0ad84fc-2e82-4c0e-8ca7-6f90987b53c4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a421240a-fe2a-4863-aaab-362e82d9640e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5898,7 +7119,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5907,6 +7128,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "da016ae4-a890-400d-aa31-1da28a9a9664")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1419c8cb-d74e-4736-abd2-b649464a967e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4f4d5688-8517-4814-92d1-b199a3dced20")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "77b8d088-7f00-4579-89b5-162df543e73b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -6082,7 +7347,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6091,6 +7356,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a02ef6af-f519-4a37-a31e-77a61246044b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2a26189e-71b8-426e-a705-a3302c46a905")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "98fedc5f-ee42-425a-9ab2-722697c6ce48")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5ecd7657-b453-4f64-8904-281d7e0388f0")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -6266,6 +7575,61 @@
 				)
 			)
 		)
+		(property "MPN" "CC0805KRX7R9BB103"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ca6a17b9-1a8c-4bc4-a94b-68cb85953641")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo CC0805KRX7R9BB103 (10nF X7R 50V 10% 0805)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87770420-cd9d-4de8-86ee-001a9763d7f5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c5ef712a-15bb-4705-9e3c-71588e2ae101")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/cc0805krx7r9bb103/kondensatory-mlcc-smd/yageo/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e00465f9-5c15-4c5e-8567-ca40bf9bb7e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "28f39d3e-a374-4092-bb85-297c3fb18779")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/752f0040-1d39-58fe-9c8d-27971db3358f")
 		(sheetname "/")
@@ -6438,7 +7802,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6447,6 +7811,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d9d7a08-44ec-4ed7-979c-9058a2598b56")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd396309-8069-45ae-8fd5-cec890d4463e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "acd17e63-e9c2-4a04-bd27-64ad25eb30f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b11a885-a39e-417e-96fc-cd66efed1c20")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -6622,6 +8030,61 @@
 				)
 			)
 		)
+		(property "MPN" "C1206C103J1GACTU"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "59a87901-74b9-4135-ada7-6a9d214d01c2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "KEMET C1206C103J1GACTU (10nF C0G 100V 5% 1206)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3584f539-e5d5-41ac-9f6c-c0fe5b6949ab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "640a5d2f-9fec-4da0-bc25-e96b30f1f3a5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c1206c103j1gactu/kondensatory-mlcc-smd/kemet/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8c9f189-d92e-4c17-a5f0-d575bb2eca85")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10; alternatywa TDK C3216C0G2A103J115AA (TME C3216C0G2A103JAA), też brak"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc4d49e0-d13c-4f34-9962-7c4ea4d7aea2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/06643573-0003-5a23-80e2-90acc1b1753e")
 		(sheetname "/")
@@ -6784,7 +8247,7 @@
 				)
 			)
 		)
-		(property "MPN" "nawijany"
+		(property "MPN" "T106-26"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6793,6 +8256,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Micrometals T106-26 (rdzeń; drut 1,5 mm2 osobno)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bc13ee7e-ce34-4fc0-8941-9376233e4fe7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "212fdb96-9efe-4b05-9751-34ff2a05c2fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/t106-26/ferryty-pierscieniowe/micrometals/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab8d4c38-a65d-4585-98c8-3ed7cf5d5feb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony; nie T106-26A/26B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "97412f32-29c0-45af-830d-19b2e46022a4")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -6981,6 +8488,61 @@
 				)
 			)
 		)
+		(property "MPN" "SP123WJ0100T2E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ed61b99-2a30-4c8e-9233-07aaece3dfc8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Royal Ohm SP123WJ0100T2E (10 ohm 3 W 5% 2512)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c04d19ff-5760-4044-93e2-622edba4d21c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c7bede3c-debb-42d3-a09a-cc81ae104855")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/sp123wj0100t2e/rezystory-smd/royalohm/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ebf75983-2abb-4e81-adcb-165dd0435740")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10; UWAGA: obudowa 2512, footprint 2816 (2816 brak w TME)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab159a1e-2d78-411d-a25d-c0ef33d4ac0e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/5b123b9f-8895-5b84-9f0a-d70cc2b3f750")
 		(sheetname "/")
@@ -7150,6 +8712,61 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "TFR1206BFG4R70NR"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e62e2892-6f57-411e-b736-ca08fbe1bb66")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Littelfuse TFR1206BFG4R70NR (4,7 ohm cienkowarstwowy 0,25 W 1206)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2f9291fe-de99-403b-84b4-8415ce05771c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f3e1d3b8-4aba-40e2-a207-e440affb6b9c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/tfr1206bfg4r70nr/rezystory-smd/littelfuse/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "15c9af27-a937-4198-a4bc-1e648d0eda86")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10; min. zamówienie 5000 szt."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "76a481c2-f428-40b6-97e1-9c486bf9522a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -7325,7 +8942,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -7334,6 +8951,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4bd2864b-09d2-4069-853a-5ab7ef800a2d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e2865fd9-3e72-4b5e-93b5-615bc2c5d516")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ca3f5ed-dcde-45e0-ac4f-b45b59538bf3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8aa7eb8b-e29e-4318-b292-b63f6f318ac9")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -7509,6 +9170,61 @@
 				)
 			)
 		)
+		(property "MPN" "CC0805KRX7R9BB103"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d621034-9149-4ad0-a5d5-23f933d585f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo CC0805KRX7R9BB103 (10nF X7R 50V 10% 0805)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2145099-6ce0-4835-8371-dc275e4b3200")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0be2f117-f0b7-46e2-b607-34a4352ab291")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/cc0805krx7r9bb103/kondensatory-mlcc-smd/yageo/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "83fd1e45-e449-4377-bcd0-da8c6587dc23")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4a9fc756-2b19-4dc8-af89-e287a54cdf04")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/d8f94cc1-ae52-54e8-be5e-a57373d4333c")
 		(sheetname "/")
@@ -7678,6 +9394,61 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1206B103K251CT"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2946b301-66a9-4bbd-8b00-54c41ea57b89")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Walsin 1206B103K251CT (10nF X7R 250V 10% 1206)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bf583c5a-da94-4595-871e-75de6edeb69d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "903909c4-8917-4dde-a38d-166cc3e9ce5b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/1206b103k251ct/kondensatory-mlcc-smd/walsin/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c06d738e-2cd2-45f6-be5f-68bb3eedbbc6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3d3e60d6-b9b8-423d-bb44-a2919b69ecab")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -8042,7 +9813,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -8051,6 +9822,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "246068fe-a4fd-49db-8427-eeed2139439d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0f2969ec-6d9f-491f-aff7-74c0d5ba609a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad0bceef-37f9-4afa-aac8-1423517f2cfa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "38623002-64e9-48e0-aaf4-0a4ab4032343")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -8214,7 +10029,7 @@
 				)
 			)
 		)
-		(property "MPN" "Infineon IRF9520NSPBF"
+		(property "MPN" "IRF9520NSPBF-ND"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8235,6 +10050,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Infineon IRF9520NSPBF"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f55e0e47-0368-4556-9bc5-34b6ccb41521")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "DigiKey"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "af8ae1bb-8f4a-499f-9e41-e7aa3ce372a1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.digikey.pl/pl/products/result?keywords=IRF9520NSPBF"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4c2d6886-73ff-4541-958f-fd9defcfbaf4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "WYCOFANY (DigiKey: nieaktualne); brak w TME. Zamiennik Vishay IRF9520SPBF tylko po sprawdzeniu karty (VGS(th), RDS(on))"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c50553dd-813b-4f90-b0f0-605cf4dd2e8e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -8559,7 +10418,7 @@
 				)
 			)
 		)
-		(property "MPN" "JST S2B-PH-SM4-TB(LF)(SN); wtyk: obudowa PHR-2 + styki SPH-002T-P0.5S"
+		(property "MPN" "S2B-PH-SM4-TB"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8582,6 +10441,50 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "JST S2B-PH-SM4-TB(LF)(SN); wtyk: PHR-2 + 2x SPH-002T-P0.5S (TME)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a3118da6-ce7a-4057-bb16-2cf52d198295")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "10455d24-1746-46aa-997b-2fd010a585cf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/s2b-ph-sm4-tb/zlacza-sygnalowe-raster-2-00mm/jst/s2b-ph-sm4-tb-lf-sn/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bb1c8b71-8b3c-420f-bc7f-441a8f98e1f4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8b29f8d1-0693-4d51-97f1-5be1f69b8d05")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9106,7 +11009,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9115,6 +11018,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c9aee76e-44b3-4062-866d-cced99875580")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "288f2dae-bfa8-4c47-8d92-96fc3a1d40c1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "10089b2b-715a-440b-85df-3d8b68160d20")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d7e58764-3e10-4694-b55f-8c9546328720")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9270,7 +11217,7 @@
 				)
 			)
 		)
-		(property "MPN" "Diotec 1N4148W (SOD-123F)"
+		(property "MPN" "1N4148W-DIO"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9291,6 +11238,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Diotec 1N4148W"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34d05f95-f7bb-41f2-b661-ed47818b35f1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dac69532-6215-498c-b7b4-57c7f44763e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/1n4148w-dio/diody-uniwersalne-smd/diotec-semiconductor/1n4148w/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "978f11fe-fae6-4c3b-bac8-74c421c7a19d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony; sprawdź obudowę SOD-123F"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "95b27bae-6ff7-456e-b2cd-9e0b8afe64da")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9604,6 +11595,61 @@
 				)
 			)
 		)
+		(property "MPN" "GRM32DR72E104KW01L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b3533f8-f465-478a-876f-65db4c6c68c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Murata GRM32DR72E104KW01L (100nF X7R 250V 10% 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3dd0dfd1-c8f5-493c-a80e-6120275a77ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0be1dbd6-7075-4edd-a79e-d68077beecc6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/grm32dr72e104kw01l/kondensatory-mlcc-smd/murata/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "50986baf-5cc1-460a-b6f2-2b80f1966fd4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fd340d8c-b864-4c8f-adea-20e821ff2bf8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/e7ad0ce0-3162-555a-a862-a0381263373a")
 		(sheetname "/")
@@ -9754,7 +11800,7 @@
 				)
 			)
 		)
-		(property "MPN" "HOLTO HT20340S"
+		(property "MPN" "-"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9775,6 +11821,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "HOLTO HT20340S"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6b5746c5-ad7f-4c4b-a0ee-2dee2b821e7b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "Andesource"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "638113f3-fd9d-4e01-a84b-3455d80741e4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.andesource.com/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fa2820f0-9394-49cb-aa8b-654af8f97a23")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "dystrybutor z karty katalogowej; brak w TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5ab17ad-0ebe-4b1f-a017-f262c23c8de6")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9985,7 +12075,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. Bourns PWR220T-20-24R0F"
+		(property "MPN" "-"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9994,6 +12084,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Bourns PWR220T-20-24R0F"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "936bbe4c-85cc-446a-8b9c-e30e101c6956")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "-"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8acf4f01-b156-45c9-90cc-358080007b76")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "-"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7e9bbc32-3c26-4543-8f9e-5f6ab20c7ad4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "NIE ZNALEZIONO w TME i DigiKey (Mouser nie odpowiadał)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e06926b9-70f1-44bb-8518-e9c8695d5cf5")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10181,7 +12315,7 @@
 				)
 			)
 		)
-		(property "MPN" "JST S2B-PH-SM4-TB(LF)(SN); wtyk: obudowa PHR-2 + styki SPH-002T-P0.5S"
+		(property "MPN" "S2B-PH-SM4-TB"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10204,6 +12338,50 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "JST S2B-PH-SM4-TB(LF)(SN); wtyk: PHR-2 + 2x SPH-002T-P0.5S (TME)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "919a9c1d-30b0-44f6-908a-c92bb480a387")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "722f70a8-1c7b-40ca-836d-0310f4db82a6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/s2b-ph-sm4-tb/zlacza-sygnalowe-raster-2-00mm/jst/s2b-ph-sm4-tb-lf-sn/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b248724b-a4f4-473b-9500-f41b1a1e89e7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c63cf126-ee5d-4d98-b211-b9688376cbe8")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10706,7 +12884,7 @@
 				)
 			)
 		)
-		(property "MPN" "Same Sky SJ-3523-SMT-TR (TME: SJ3523SMTTR)"
+		(property "MPN" "SJ3523SMTTR"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -10727,6 +12905,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Same Sky SJ-3523-SMT-TR"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "95cff0b1-2b30-46f7-b27b-a96b2570d346")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ec53cc0d-69f1-4927-a41e-9fb5d7d808c7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/sj3523smttr/zlacza-jack/same-sky-r/sj-3523-smt-tr/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74b954ca-0570-47c3-9e5d-8a7e8abaa97e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3aadbaba-701e-488f-84ea-8892aca29d8f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10964,7 +13186,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10973,6 +13195,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e069e3ce-de3f-4acf-b143-a86fa8d87013")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "46e3c520-ad34-4acf-b265-20aabb2eebb8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9a74451-76ef-4388-959a-89cf35c93bb9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6461a9a8-6025-4207-9a1f-bc45fa74756a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -11325,7 +13591,7 @@
 				)
 			)
 		)
-		(property "MPN" "JST S2B-PH-SM4-TB(LF)(SN); wtyk: obudowa PHR-2 + styki SPH-002T-P0.5S"
+		(property "MPN" "S2B-PH-SM4-TB"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11348,6 +13614,50 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "JST S2B-PH-SM4-TB(LF)(SN); wtyk: PHR-2 + 2x SPH-002T-P0.5S (TME)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34d35509-f216-4bd8-b3c0-15825b8a5b54")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5ee4806f-0c13-4565-97a7-788e0b177ef4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/s2b-ph-sm4-tb/zlacza-sygnalowe-raster-2-00mm/jst/s2b-ph-sm4-tb-lf-sn/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b32276a0-4305-4b57-998f-c357b28a6b02")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e5d3832-7ff0-4f90-a225-bacba388ba32")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -11860,7 +14170,7 @@
 				)
 			)
 		)
-		(property "MPN" "Bourns 3269W-1-102GLF"
+		(property "MPN" "3269W1102GLF-BOU-0"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11881,6 +14191,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Bourns 3269W-1-102GLF"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fb23a057-9e77-49b9-9ca0-42abec219ef7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7dcd9384-d00b-4ed5-9913-965c2efe0a69")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/3269w1102glf-bou-0/potencjometry-smd-wieloobrotowe/bourns/3269w-1-102glf/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a731414c-c3f5-46f6-be43-48d16fb0a58a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ffbd2dfb-6b91-433f-94c2-3fe41a7e46f3")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -12139,6 +14493,61 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-071K8L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae446b93-315b-4500-87cf-dccfffac306a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo RC0805FR-071K8L (1,8k 1% 0,125 W 0805)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ed1e55d9-6f07-4e52-bc14-1797f925aff6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87dfda90-27a5-4ea2-98bc-31f2b250bc41")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/rc0805fr-071k8l/rezystory-smd/yageo/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b11e70b3-5a53-40cd-8fee-8bb220c15977")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10; min. zamówienie 100 szt."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ff185305-b821-444e-8782-ff486f296c22")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/2ac89c23-8d72-5c0c-9279-c977d873c4cb")
 		(sheetname "/")
@@ -12308,6 +14717,61 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0805KKX7R9BB334"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "75a3ea45-7bd0-4c1a-8e68-6bc23a5f6855")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo CC0805KKX7R9BB334 (330nF X7R 50V 10% 0805)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0107c5de-92b1-4e7b-8067-b2b6992066b0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d2d4eba9-b346-49c5-97d0-c4f367eafc6a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/cc0805kkx7r9bb334/kondensatory-mlcc-smd/yageo/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "da2cc163-0d58-439c-b73f-6828bb161c5b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "40e2fdba-2a5b-4ec6-95a9-cbaf2fd80e3b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -12483,7 +14947,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -12492,6 +14956,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2c56dc18-e47c-4a40-b217-31c13e841d6f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b34bc34c-27ba-44ca-9c1e-de0d69c3eff0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "910841f7-2a56-4dd4-84ed-03b0e7d964c5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "280e3674-a89e-4c4e-81ad-b624dfa02ed0")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -12667,7 +15175,7 @@
 				)
 			)
 		)
-		(property "MPN" "do dobrania (C0G/NP0, >= 500 V, 1210)"
+		(property "MPN" "-"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -12676,6 +15184,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "390 pF C0G 1210 >= 500 V"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b6d493f-f67b-488e-8726-a8e18f0e0086")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "-"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aae3a6f5-c4c3-43e4-8964-45c00c7bf329")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "-"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "abab7585-93fe-46a9-bdb6-4e822e363f53")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "NIE ZNALEZIONO: w TME brak 390 pF C0G 1210 >= 500 V (sa tylko 0805/1206/1812); szukaj w Mouser/DigiKey"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "07d8e9c0-1fbc-4da5-9ea9-75e11799f6b5")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -12851,6 +15403,61 @@
 				)
 			)
 		)
+		(property "MPN" "CRP12FL4--60R4"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9fd670b0-a2af-40dc-80c4-ced6fdf197bd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Viking CRP12FL4--60R4 (60,4 ohm 3,5 W 1% 2512)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5821d4a3-e16d-4372-868d-3ce8c46acf70")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5d2dadaf-0084-47c4-b71e-8c7b6b426b0a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/crp12fl4--60r4/rezystory-smd/viking/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef154d7a-ffe0-4a52-8902-a9e7d970f6f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10; min. zamówienie 4000 szt."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2c2a6ddb-9218-4858-8800-a820b938b34b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/a44babe0-8faf-5fcd-aa52-b358004a78ee")
 		(sheetname "/")
@@ -13013,7 +15620,7 @@
 				)
 			)
 		)
-		(property "MPN" "nawijany"
+		(property "MPN" "2643102002"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13022,6 +15629,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Fair-Rite 2643102002 (2 rdzenie na element; kabel osobno)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7553b28f-7856-44b7-b9e7-5dc009a6cca6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a1d9868a-6e04-4321-9123-587b7bdc156d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/2643102002/ferryty-walcowe/fair-rite/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6eb033db-9b58-4993-b2b2-4781fd9c95fa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony; 2 szt. na element"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "425da492-0824-431a-8aaf-e2969d86d5be")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -13336,6 +15987,61 @@
 				)
 			)
 		)
+		(property "MPN" "TFR1206BFG4R70NR"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b6a6a859-de00-4c17-b219-fb626b50d7f1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Littelfuse TFR1206BFG4R70NR (4,7 ohm cienkowarstwowy 0,25 W 1206)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3eef26fd-4056-48e5-9d2e-02bfd8c7ba42")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5770c24b-faf9-41b2-9dca-a04b25db3dab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/tfr1206bfg4r70nr/rezystory-smd/littelfuse/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0746cbf0-a28d-4ab1-9cba-9e1e3a35519d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10; min. zamówienie 5000 szt."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9417c7ef-8c59-47be-85fe-43b649ecd05a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/08c62855-9d06-5f20-94a0-4b05c8405297")
 		(sheetname "/")
@@ -13508,7 +16214,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -13517,6 +16223,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ec447ef-8830-4371-af9e-1bee08866cb3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0403d22e-fcc8-49bf-826d-d4afc8ec4094")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3c0af37a-c1bf-43e5-960f-6ca653cf66d1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1e9d92c-43da-4107-83e0-1b241db72054")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -13692,6 +16442,61 @@
 				)
 			)
 		)
+		(property "MPN" "GRM32DR72E104KW01L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5a98ebce-db21-49fb-b6be-15ba6be22e3b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Murata GRM32DR72E104KW01L (100nF X7R 250V 10% 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "81f765a1-0908-4a14-865f-feb0f56bb3b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0fef0e2d-5820-425b-a7f7-e849b220e581")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/grm32dr72e104kw01l/kondensatory-mlcc-smd/murata/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "707f0164-36d3-4b4d-ac4c-5301de374ca3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "81cf93c3-301a-4006-ba8d-c2d7e3f85fe4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/3b525fad-22c5-5f12-a7f6-4a663e51f300")
 		(sheetname "/")
@@ -13861,6 +16666,61 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1206B103K251CT"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ee739c4-4d86-43e1-9c26-ff016b8e8d75")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Walsin 1206B103K251CT (10nF X7R 250V 10% 1206)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "be685d8f-ce91-4261-a8aa-742cf206191a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a7286878-19b9-4a85-a662-9b15cf4fb08c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/1206b103k251ct/kondensatory-mlcc-smd/walsin/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e1afda0-b511-4035-b39d-1700f2df201d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "119c6bc0-2591-436d-808b-0feeeca10942")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -14205,7 +17065,7 @@
 				)
 			)
 		)
-		(property "MPN" "Diotec 1N4148W (SOD-123F)"
+		(property "MPN" "1N4148W-DIO"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14226,6 +17086,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Diotec 1N4148W"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5c79270-474b-454c-91be-a9ae51d70435")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1c5967db-2763-4f62-a1d1-40a941f1312b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/1n4148w-dio/diody-uniwersalne-smd/diotec-semiconductor/1n4148w/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "281afee2-7fa7-41fc-8cdb-416f9fe0f065")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony; sprawdź obudowę SOD-123F"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1dd84fdb-1e4d-4c49-b611-64032707ddb6")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -14539,7 +17443,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -14548,6 +17452,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "36a90673-a4ff-4cf8-95cb-a0de537b3483")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d428c5e3-a0e8-4ecc-bae8-76ce74d4aca3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2c00dd44-e781-47e9-950b-714e96d8b05e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0f48dd90-4f59-47d9-9938-14b3c75a933e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -14713,7 +17661,7 @@
 				)
 			)
 		)
-		(property "MPN" "Panasonic EEVFK1K471M"
+		(property "MPN" "EEVFK1K471M"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14722,6 +17670,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Panasonic EEVFK1K471M"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ec78834-72b0-4383-b1b8-b1bb774bb42b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b620f8c4-6afa-45ae-bf5e-d708363ca85e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/eevfk1k471m/kondensatory-elektrolityczne-smd/panasonic/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c40df257-5643-488f-8486-268f1b3805be")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5099dae3-09f8-4d1c-ab89-c6065a82f759")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -14969,6 +17961,61 @@
 				)
 			)
 		)
+		(property "MPN" "C1206C103J1GACTU"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "99e940ba-9932-4a0d-b9d8-22cabd3ac864")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "KEMET C1206C103J1GACTU (10nF C0G 100V 5% 1206)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b593cfc-2f9a-431a-9b2e-52b66a7c198a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "110c4747-b3a0-4f8e-b266-8d97669c2999")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c1206c103j1gactu/kondensatory-mlcc-smd/kemet/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5fb08b53-0ed7-4d9c-a5f7-f0c4acf3837f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10; alternatywa TDK C3216C0G2A103J115AA (TME C3216C0G2A103JAA), też brak"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e78044a4-bd2f-48ca-a52b-f68d688cd1e8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/1b3dd4e6-244d-5853-9e2b-615450e15a6f")
 		(sheetname "/")
@@ -15119,7 +18166,7 @@
 				)
 			)
 		)
-		(property "MPN" "HOLTO HT20340S"
+		(property "MPN" "-"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15140,6 +18187,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "HOLTO HT20340S"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f93f586-7f30-4f69-ad53-7e8b295977da")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "Andesource"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "46760b70-26b5-4c3f-8178-4374340c434b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.andesource.com/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4d5efe92-070e-4dbd-b148-af7ea524a939")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "dystrybutor z karty katalogowej; brak w TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "92979c31-83da-45c6-b4bb-4679e394ca71")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -15360,7 +18451,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -15369,6 +18460,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e7fcbd51-36e1-4cb5-b26c-0bacf0be0dad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0a4b028f-40de-40e7-9d18-48c73ec31a0d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b0a8374-2553-4c66-be14-f58ff4266e55")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f4a6d2b6-880b-499e-adaf-83625ba8997e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -15723,7 +18858,7 @@
 				)
 			)
 		)
-		(property "MPN" "nawijany"
+		(property "MPN" "2843000302"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15732,6 +18867,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Fair-Rite 2843000302 (rdzeń)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1989f8a-3aaf-4611-802d-0bda6df9fbfb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb389d21-459b-4a04-ba91-b175f9fa11c6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/2843000302/ferryty-na-przewod/fair-rite/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "827c11b0-a0fe-4dbc-9b6b-787ba10bac83")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e4b1e872-e8f5-42b7-bd9c-42d9d9104363")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -15973,7 +19152,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -15982,6 +19161,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "af2b37a4-6448-44f9-8129-842171835e29")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4fefb857-7492-40d8-80ff-4fd70f0f9791")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4c0a1357-e2cc-43c8-8569-c72dad165aac")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6b406ae7-c016-4366-8332-448a7efb544e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -16157,7 +19380,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -16166,6 +19389,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e296ed02-563a-42bf-9649-9f2b03e267a8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eeec5f19-04d9-4eeb-ba5e-fb31a5c37571")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7914b179-527a-4039-a3b3-8c2c900eb23b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "627ee5fb-0621-4100-9598-985f5dbde7e6")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -16321,7 +19588,7 @@
 				)
 			)
 		)
-		(property "MPN" "Diotec 1N4148W (SOD-123F)"
+		(property "MPN" "1N4148W-DIO"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16342,6 +19609,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Diotec 1N4148W"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5eed0024-c2a0-46b7-a97a-1025294128e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5900495-2dda-4854-bfa0-2d151593bb00")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/1n4148w-dio/diody-uniwersalne-smd/diotec-semiconductor/1n4148w/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5bbc8734-fd12-4908-a888-fa7d1aef78ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony; sprawdź obudowę SOD-123F"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "88b35d4c-bb92-4ed7-951f-973450464ed3")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -16655,6 +19966,61 @@
 				)
 			)
 		)
+		(property "MPN" "CC0805KRX7R9BB103"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9190b8a6-5c7d-4ebf-a79b-759ed62c45a8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo CC0805KRX7R9BB103 (10nF X7R 50V 10% 0805)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "daf01824-41dd-41ef-a71a-b346c57fdb76")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c66e2959-fa16-4de5-b368-fd6fb8256fb5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/cc0805krx7r9bb103/kondensatory-mlcc-smd/yageo/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c91725ac-35f9-4c3b-b231-479639c50706")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e87de551-e0a8-439f-acfb-cab843b2176d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/e30de0d1-f84e-5995-bf0d-ed95190f468c")
 		(sheetname "/")
@@ -16805,7 +20171,7 @@
 				)
 			)
 		)
-		(property "MPN" "AMASS XT60PT-M"
+		(property "MPN" "XT60PT-M"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16826,6 +20192,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "AMASS XT60PT-M"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c61a72d6-650b-48f0-a22c-e3edaeece922")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "42a9fd44-0e20-4ff0-a10e-22ca46f5b429")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/xt60pt-m/zlacza-dc/amass/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0dd462cd-807b-4fa7-83de-ebf731943c2c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "60fe3dad-0b25-4b38-8d13-aa8311110dc0")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -17059,7 +20469,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. Bourns PWR220T-20-2200F"
+		(property "MPN" "-"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17068,6 +20478,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "Bourns PWR220T-20-2200F"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0db9e108-c0b6-4118-97e3-6b28970e3ea1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "-"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "24e54998-7e22-4bb9-a4cc-4168e4a8fee6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "-"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d46b7f7f-26b7-4f65-a2e9-0ff188b7c20a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "NIE ZNALEZIONO w TME i DigiKey (Mouser nie odpowiadał)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9fc23e3d-f84f-40f8-bd36-20aab085124f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -17444,7 +20898,7 @@
 				)
 			)
 		)
-		(property "MPN" "ST L7805CD2T-TR"
+		(property "MPN" "L7805CD2T"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17465,6 +20919,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "ST L7805CD2T-TR"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "20d3a60e-efd2-4608-814c-e94dcbab53ad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a68b75b7-240b-45c9-8c3d-fbbd87c3788c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/l7805cd2t/stabilizatory-napiecia-nieregulowane/stmicroelectronics/l7805cd2t-tr/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5465c6d-809e-4a68-890c-7844925d5645")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "48fa8648-2892-4151-8a9b-ac9e5cdd4e7b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -17801,6 +21299,61 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-071K"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2d7b0645-47e9-4e34-8b41-a54221d443b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo RC0805FR-071KL (1k 1% 0,125 W 0805)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "018fe1e7-8d79-4d96-807a-1d0ae43ce56c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "705659c0-8d98-4e5d-9ee1-c17c973dc9dc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/rc0805fr-071k/rezystory-smd/yageo/rc0805fr-071kl/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d0da6f51-898f-4d8b-9b7d-23b6dcfc482c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "08fa82dc-492f-4621-84d7-af58bbfb0930")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/b30772d5-1a73-5015-aa7e-ed775de9ace4")
 		(sheetname "/")
@@ -17973,7 +21526,7 @@
 				)
 			)
 		)
-		(property "MPN" "do dobrania (C0G/NP0, >= 500 V, 1210)"
+		(property "MPN" "-"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -17982,6 +21535,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "390 pF C0G 1210 >= 500 V"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "82054724-45c1-4555-878f-75a46a164fc8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "-"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3399ab61-6305-4c6a-840d-6368b1875311")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "-"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef201668-41c1-41bb-8557-e6e78259026a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "NIE ZNALEZIONO: w TME brak 390 pF C0G 1210 >= 500 V (sa tylko 0805/1206/1812); szukaj w Mouser/DigiKey"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f72ce3da-ea9d-4648-bff5-6e26b2a09bb2")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -18157,7 +21754,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -18166,6 +21763,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "08ff6086-9433-4819-a348-af569cdb01a6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "68a8d5e3-040f-49cd-8c94-a177fab50884")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd1f710a-5bd2-41f9-b792-fb0c4d9162b6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9770cde3-3bcc-4451-a517-f31cca69e076")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -18719,6 +22360,61 @@
 				)
 			)
 		)
+		(property "MPN" "C1206C103J1GACTU"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d5a6925-202c-4611-840d-7502854f0fa3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "KEMET C1206C103J1GACTU (10nF C0G 100V 5% 1206)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a5b9d6ef-a4dd-494c-b942-1b2bc71903c9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1aa4790d-9e75-4604-82ce-c51c6b4ad882")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c1206c103j1gactu/kondensatory-mlcc-smd/kemet/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a3509187-2214-42a9-b5b8-5d87be5de879")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "BRAK na stanie TME 2026-12-10; alternatywa TDK C3216C0G2A103J115AA (TME C3216C0G2A103JAA), też brak"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bf267f55-6869-4aa6-8030-24ee1711a64b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/0aaa553a-1763-5b38-b321-1682baef5884")
 		(sheetname "/")
@@ -18888,6 +22584,61 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-07390R"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8d061fe5-0155-4743-97a4-626cba795228")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo RC0805FR-07390RL (390 ohm 1% 0,125 W 0805)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6c0f585-429d-44d3-b258-863929ff3581")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c03272ed-2bf6-4f78-9842-5a6646596d0f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/rc0805fr-07390rl/rezystory-smd/yageo/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a73e5522-3589-4a79-ad2d-e83bd5bcee4a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ec759b0b-0a38-4a38-b8ad-89dffba43632")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19063,7 +22814,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -19072,6 +22823,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "065bb7b1-bdf3-4a96-9df9-f34d2d577f1e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fbe4cf92-049b-4d8b-9e87-efdd244448db")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4e85aaf1-4e54-4fed-b793-9c880e99e2a8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6511b98e-fd14-4352-8fef-7f829596680b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19247,7 +23042,7 @@
 				)
 			)
 		)
-		(property "MPN" "np. TDK C3225C0G2J103J"
+		(property "MPN" "C3225C0G2J103JAA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -19256,6 +23051,50 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b4e6dcb-2cdc-4c92-9206-8a870d30c78f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a82b26da-b55e-4467-89af-8f5ead53816a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a425522e-a338-4ac4-bec6-6d98720d4935")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "stan nie sprawdzony"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9aa51614-65a3-449c-b489-435275344199")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19432,6 +23271,61 @@
 				)
 			)
 		)
+		(property "MPN" "CC0805KRX7R9BB103"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "be33db4d-985d-40c2-b300-38003db87c74")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo CC0805KRX7R9BB103 (10nF X7R 50V 10% 0805)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ce12eb23-ca5b-4c14-b05e-134ce946b988")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae7a7a07-096a-4726-b08f-89f2940adbd0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/cc0805krx7r9bb103/kondensatory-mlcc-smd/yageo/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eaa49176-c546-41c1-be1a-dd81bc4a4e65")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "132d02d3-2197-4435-b11f-34c5fe3577b5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/65214e13-3fee-59dd-b898-156859ffa245")
 		(sheetname "/")
@@ -19601,6 +23495,61 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-071K"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "042cf51c-d761-4f0f-b849-6a45b27200ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo RC0805FR-071KL (1k 1% 0,125 W 0805)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0c39431e-778d-4d50-b594-105a2392a7fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b72659f-e09d-42d9-9571-04fdde470a5b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/rc0805fr-071k/rezystory-smd/yageo/rc0805fr-071kl/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7324d684-a7ac-4716-b637-67804623578d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bcb43ae5-ce76-409d-8d6f-c26a4cae8a2a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19776,6 +23725,61 @@
 				)
 			)
 		)
+		(property "MPN" "GRM31CR71E106KA12L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8f56a25c-055e-4d3b-9e23-91521e5d9b11")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Murata GRM31CR71E106KA12L (10uF X7R 25V 10% 1206)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9070fce5-260d-41c9-b75b-81248123bdf8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4707f25e-58cf-4150-ba8d-e14b78e6677c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/grm31cr71e106ka12l/kondensatory-mlcc-smd/murata/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3532c675-ca13-4dac-acc3-1605f82ff54b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "65994149-a74a-47fd-8ae5-51448b6aa2ad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/e60f8d53-e006-5ea5-b3ef-bc1ce97186c4")
 		(sheetname "/")
@@ -19945,6 +23949,61 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-07390R"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "479e430d-0dc2-41ad-b52c-2b78cc876620")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Producent" "Yageo RC0805FR-07390RL (390 ohm 1% 0,125 W 0805)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3f5a5e98-5094-4ff7-a20a-4f8ca6232670")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sklep" "TME"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "602b0b23-89ab-47e4-9301-103a587f0618")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Link" "https://www.tme.eu/pl/details/rc0805fr-07390rl/rezystory-smd/yageo/"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d0b0147e-bac6-4582-ac4c-0a04c0b993cc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Zakup" "na stanie TME 2026-12-10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8da52521-f189-4c77-abad-6a46e0f0c421")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)

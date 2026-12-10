@@ -20,6 +20,12 @@ Rev. T (2026-12-10, decyzja użytkownika; rev S z przekaźnikami porzucona na br
   6 × Ø3 prześwitu pod kołki J3/J4/J5. **Otwory w tabach Q1/Q2 sprawdź na prawdziwym tranzystorze przed wierceniem.**
 * Bryła 3D J6–J8 (`HF_PA.3dshapes/JST_PH_S2B-PH-SM4-TB.wrl`, karta `review/datasheets/JST_ePH.pdf` s. 2 i 4);
   plik .step z biblioteki KiCada nie istnieje, model dopisuje `tools/model_jst_ph.py`.
+Rev. T1 (2026-12-10): tylko pola zakupowe, bez zmian elektrycznych (netlista identical, UUID bez zmian).
+* Pola MPN (= numer zamówieniowy sklepu: symbol TME, gdy brak w TME – DigiKey), Producent, Sklep, Link, Zakup
+  z tabeli `BUY` w `hfpa_gen/gen.py`; na PCB przepisane `tools/pcb_fields.py` (dla iBOM); arkusz
+  `BOM/HF_PA_2xHT20340S_zakupy.xlsx` z `tools/make_bom_xlsx.py`.
+* Do decyzji: IRF9520NSPBF (Q3) wycofany; PWR220T-20 (R1–R3) nie znaleziony w TME/DigiKey; 390 pF C0G 1210 ≥ 500 V
+  (C49/C50) brak w TME; 10 Ω 3 W tylko w 2512 (footprint 2816); C1–C4, C13–C16, R4/R5, R10–R13, R20 brak na stanie TME.
 Wersja A (`HF_PA_600W`: 1:9, bifilar, AO3401A, opcje z Forte) nie jest już aktualna.
 Rev. C względem rev. B: kondensatory przy trymerach (C46, C47) mają 10 nF zamiast 100 nF.
 

@@ -426,3 +426,16 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
   pasywne bez MPN → wyszukiwanie TME po wartości i obudowie (wybór części po stronie użytkownika).
 - iBOM (InteractiveHtmlBom) nie wygenerowany: uruchomienie pobranego kodu wtyczki zablokowane w sesji; do zrobienia przez
   użytkownika (KiCad Plugin and Content Manager albo polecenie z odpowiedzi).
+
+## 2026-12-10 rev T1: części pasywne i pola zakupowe (prośba użytkownika)
+- Tabela `BUY` w `hfpa_gen/gen.py` (po finalize): MPN = numer zamówieniowy sklepu, Producent, Sklep, Link, Zakup dla
+  wszystkich 85 symboli (brak wpisu = błąd generatora). gen ERRORS 0, filecheck identical True, ERC 0, 640 UUID bez zmian.
+  Zmiany UUID w HF_PA.pretty i kolejność kluczy w .kicad_pro po regeneracji cofnięte (bez treści).
+- PCB: `tools/pcb_fields.py` przepisuje 5 pól na footprinty (ukryte, F.Fab), 420 wartości; DRC 0/0, parity tylko 2 T4.
+- Wybór części (TME, strony produktów czytane 2026-12-10): 0805/1206 Yageo RC (na stanie, R20 brak), C41/C42–C47/C44
+  na stanie. Brak na stanie: C1–C4 KEMET C1206C103J1GACTU, C13/C15 Murata GRM32DR72E104KW01L, C14/C16 Walsin
+  1206B103K251CT, R4/R5 Viking CRP12FL4--60R4 (MOQ 4000), R10–R13 Littelfuse TFR1206BFG4R70NR (MOQ 5000).
+- Do użytkownika: C49/C50 390 pF C0G 1210 ≥ 500 V – nie ma w TME; R6/R7 10 Ω 3 W tylko 2512 (Royal Ohm SP123WJ0100T2E)
+  na polach 2816; Q3 IRF9520NSPBF wycofany (zamiennik Vishay IRF9520SPBF wymaga sprawdzenia karty); PWR220T-20 nie
+  znaleziony w TME ani DigiKey; Mouser nie odpowiadał (brak numerów Mouser).
+- `BOM/HF_PA_2xHT20340S_zakupy.xlsx` przebudowany z pól schematu. iBOM użytkownika (BOM/ibom.html) do odświeżenia.
