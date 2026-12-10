@@ -12,6 +12,14 @@ Rev. T (2026-12-10, decyzja użytkownika; rev S z przekaźnikami porzucona na br
   (dioda z +12V do PTT podnosiłaby linię SEND radia do ok. 11 V przy RX).
 * Prądy liczone dla VF ok. 2 V; przy innych diodach dobrać rezystory. Zwarcie kabla lub zamiana gniazd: najwyżej kilka mA.
 * Na PCB: Update PCB from Schematic i ręczne rozmieszczenie (generator PCB zamknięty).
+* PCB 228,34 × 120 mm (+ występ 1,7 × 13 mm pod J5). Po zmianach użytkownika (H6 przy Q2, H10 usunięty) przelotki GND
+  uzupełnione `tools/rev_t_vias.py` (362).
+* Płyta Cu 3 mm (Dwgs.User, `tools/rev_t_plate.py`, `review/plyta_cu_rev_T.dxf`): obrys = obrys PCB, naroża R3;
+  12 × Ø3,4 pod śruby M3 w osiach H2–H9, H11–H14; 5 × Ø3,4 pod śruby M3 przez taby Q1/Q2 i R1–R3 (TO-247: Ø3,6
+  14,78 mm nad dolną krawędzią korpusu wg biblioteki KiCada, karta HT20340S nie podaje; TO-220: karta PWR220T-20 s. 2);
+  6 × Ø3 prześwitu pod kołki J3/J4/J5. **Otwory w tabach Q1/Q2 sprawdź na prawdziwym tranzystorze przed wierceniem.**
+* Bryła 3D J6–J8 (`HF_PA.3dshapes/JST_PH_S2B-PH-SM4-TB.wrl`, karta `review/datasheets/JST_ePH.pdf` s. 2 i 4);
+  plik .step z biblioteki KiCada nie istnieje, model dopisuje `tools/model_jst_ph.py`.
 Wersja A (`HF_PA_600W`: 1:9, bifilar, AO3401A, opcje z Forte) nie jest już aktualna.
 Rev. C względem rev. B: kondensatory przy trymerach (C46, C47) mają 10 nF zamiast 100 nF.
 

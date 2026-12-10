@@ -13,7 +13,7 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
 - **Interfejsy:** J1 BNC 50 Ω wejście; J2 pigtail 50 Ω wyjście (kabel PTFE do gniazda N/UHF na panelu); J3 zacisk 3-pin (+12V, PTT zwierany do masy przy TX, GND).
 - **Chłodzenie:** Q1/Q2 (źródło = tył obudowy) na miedzianym rozpraszaczu z dobrą masą RF; R1–R3 (TO-220, 20 W) na radiatorze; L7805 izolowany od radiatora.
 - **Środowisko pracy / EMC / wymagania prawne:** DO UZUPEŁNIENIA.
-- **Płytka (warstwy, wymiary, grubość miedzi, materiał):** 252 × 120 mm (rev K; było 200 × 120), FR-4 1,6 mm, 2 warstwy, 70 µm (2 oz); B.Cu = masa.
+- **Płytka (warstwy, wymiary, grubość miedzi, materiał):** 228,34 × 120 mm (rev Q, skrócona z 252 × 120), naroża R3, z przodu występ 1,7 × 13 mm pod J5; FR-4 1,6 mm, 2 warstwy, 70 µm (2 oz); B.Cu = masa.
 - **Producent płytek i jego możliwości (min. ścieżka/odstęp, miedź):** PCBWay, 2 warstwy, 2 oz (decyzja użytkownika 2026-12-06). Reguły DRC przyjęte zachowawczo, do potwierdzenia w ofercie: ścieżka/odstęp 0,2/0,2 mm, wiertło ≥ 0,3 mm, via ≥ 0,6 mm, pierścień ≥ 0,15 mm.
 - **Montaż:** od rev L wyłącznie SMD (0805/1206/1210/2512/2816, D²PAK, 3269W, REDCUBE, elektrolit K16) plus Q1/Q2 i R1–R3 w oknach (nóżki lutowane płasko). Montaż ręczny (własny), decyzja użytkownika 2026-12-08.
 
@@ -51,11 +51,11 @@ Schemat jest generowany przez `hfpa_gen/gen.py` (odtwarza pliki KiCada bajt w ba
 się w generatorze, a nie ręcznie w pliku `.kicad_sch`.
 
 ## Dane mechaniczne do rozmieszczenia (decyzje użytkownika 2026-12-06)
-- **Płytka:** 252 × 120 mm (rev K; było 200 × 120), FR-4 1,6 mm, 2 warstwy, miedź 70 µm (2 oz). B.Cu = masa.
+- **Płytka:** 228,34 × 120 mm (rev Q, skrócona z 252 × 120; występ 1,7 × 13 mm pod J5), FR-4 1,6 mm, 2 warstwy, miedź 70 µm (2 oz). B.Cu = masa.
 - **Q1/Q2:** montaż w OKNACH wyciętych w PCB; tab (źródło) bezpośrednio na miedzianym rozpraszaczu pod płytką.
   (Wariant „tab na płytce + przelotki” odrzucony: Rth(j-c) 0,5 °C/W, ok. 160–200 W strat na tranzystor,
   przez FR-4 z przelotkami ok. 1,5–2 K/W → +250–350 K.) Rozpraszacz (decyzja użytkownika 2026-12-08): płyta
-  miedziana 3 mm pod CAŁĄ płytką PCB (252 × 120 mm), przykręcona przez termopastę do dużego radiatora na całej
+  miedziana 3 mm pod CAŁĄ płytką PCB (228,34 × 120 mm, naroża R3, rev T), przykręcona przez termopastę do dużego radiatora na całej
   długości. Konsekwencja: spód PCB musi być płaski i w całości GND, więc wszystkie elementy THT innych sieci
   (J4/J5 M5, C48, J3, U1, Q3, RV1/RV2) przechodzą na SMD (decyzja użytkownika, jak w Forte 600); maska B.Mask
   otwarta na całym spodzie; dodatkowe otwory M3 PCB → płyta → radiator dla równego docisku (część prawa).
@@ -63,7 +63,7 @@ się w generatorze, a nie ręcznie w pliku `.kicad_sch`.
   Rev Q (2026-12-09): J4/J5 M5 zastąpione gniazdem SMD XT60PT-M (czoło 5 mm poza obrysem PCB) – otwór Ø12 w płycie Cu
   pod J4 NIE jest już potrzebny. Płytka skrócona przez użytkownika z lewej strony do 228,3 × 120 mm (H1 usunięty).
   Rev R (2026-12-09): z przodu (lewa krawędź) +12 V przez XT60PT-M (J3) i PTT przez jack 3,5 mm SMD (J5); oba czołami
-  5 mm poza obrysem jak J4; pod J5 występ obrysu 1,75 × 13 mm (0,9 mm poza rysunkiem płyty Cu).
+  5 mm poza obrysem jak J4; pod J5 występ obrysu 1,7 × 13 mm (1,7 mm poza płytą Cu od rev T, bez wpływu na chłodzenie).
   Rev T (2026-12-10): 3× JST PH SMD (J6–J8) na diody LED w obudowie (+12V, +50V, TX z BIAS_RAIL) z rezystorami
   R18–R20 na płytce; przekaźniki RX/TX (rev S) porzucone decyzją użytkownika.
 - **R1–R3:** w oknie nad tym samym rozpraszaczem. Tab PWR220T-20 izolowany (karta: 2 kV AC, Rthj 6,5 °C/W); przy R2 5,7 W ok. +37 K złącze–tab.
@@ -73,7 +73,9 @@ się w generatorze, a nie ręcznie w pliku `.kicad_sch`.
 - **Rdzenie (rev K, wg Forte 600 / SP6GK):** T2/T3 po 1× Fair-Rite 2643102002 (rezerwacja 55 × 40 mm każdy), T4 2× 2643102002
   (55 × 55 mm, obrót 90°), T1 2843000302 (26 × 15 mm). L1/L2 (T106-26, pion) poziomo przy górnej/dolnej krawędzi.
   Szyna +50 V do L2 biegnie pionowo przez środek T4 (między padami, pod rdzeniami), x = 207 mm.
-- **Otwory:** 4 × M3 w narożnikach + 10 × M3 docisku płyty (H5–H14; H11–H14 od rev L), pad = GND.
+- **Otwory (rev T):** 12 × M3 PCB → płyta → radiator: H2–H5 w narożnikach, H6–H9 i H11–H14 docisku (H1 i H10 usunięte),
+  pad = GND. W płycie Cu: 12 × Ø3,4 pod H, 5 × Ø3,4 pod śruby M3 przez taby Q1/Q2/R1–R3, 6 × Ø3 prześwitu pod kołki
+  J3/J4/J5. Rysunek: Dwgs.User (`tools/rev_t_plate.py`), `review/plyta_cu_rev_T.dxf` / `.pdf`.
 - **Strona elementów:** wszystkie elementy (SMD i nawijane) na wierzchu; spód = tylko GND (rev L).
 
 ## Dane do routingu (DO UZUPEŁNIENIA przed etapem `route`)

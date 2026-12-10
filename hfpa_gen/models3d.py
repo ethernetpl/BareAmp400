@@ -316,14 +316,15 @@ def _otwor(m, cx, cy, ztop, d):
 def to247_ht20340s():
     """Q1/Q2: HT20340S TO-247-3L (karta Rev1.1 s. 5-6, wartosci typowe): A 15,8 x B 21,0, H 5,0 (kolnierz J 2,0),
     nozki F 1,2 x L 0,6, ramiona D 2,0 x E 2,1, raster G 5,44, os nozek K 2,35 nad spodem; nozki przyciete do 7,5 mm.
-    Footprint: pad 1 (G) w (0, 0), korpus od y -5,03 w gore. Otwor O3,6: orientacyjnie (karta nie podaje)."""
+    Footprint: pad 1 (G) w (0, 0), korpus od y -5,03 w gore. Otwor O3,6, srodek 6,17 od gornej krawedzi (14,78 nad
+    dolna): karta HT20340S nie podaje, wartosci z biblioteki KiCada TO-247-3_Horizontal_TabDown (korpus 15,9 x 20,95)."""
     m = Mesh()
     z0 = -PCB_T
     x1, x2 = 5.44 - 15.8 / 2, 5.44 + 15.8 / 2
     y2, y1 = -5.03, -5.03 - 21.0
     m.box(TIN, x1, y1, z0, x2, y2, z0 + 2.0)                     # kolnierz (zrodlo) na plycie Cu
     m.box(PLASTIC, x1 + 0.3, y1 + 0.3, z0 + 2.0, x2 - 0.3, y2, z0 + 5.0)
-    _otwor(m, 5.44, y1 + 5.5, z0 + 5.0, 3.6)
+    _otwor(m, 5.44, y2 - 14.78, z0 + 5.0, 3.6)
     zl = z0 + 2.35
     for xp in (0.0, 5.44, 10.88):
         m.box(TIN, xp - 1.0, y2, zl - 0.3, xp + 1.0, y2 + 2.1, zl + 0.3)       # ramie
@@ -389,6 +390,25 @@ def jack_sj3523():
     return m
 
 
+PA_IVORY = (0.93, 0.90, 0.80)
+
+
+def jst_ph_s2b_sm4_tb():
+    """J6-J8: JST S2B-PH-SM4-TB (karta ePH, s. 4 Header SMT side entry: B 7,9 dla 2 styków, głębokość 6, wys. 5,5,
+    końcówki 2,6 za korpusem; s. 2: raster 2, pola uchwytów 1,5 x 3,4). Footprint KiCada
+    JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal: pady styków (-/+1; -2,85), uchwyty MP (-/+3,35; 2,9),
+    korpus (F.Fab) x -/+3,95, y -1,6...4,4; wejście wtyku od strony +y. Gniazdo w czole orientacyjnie."""
+    m = Mesh()
+    m.box(PA_IVORY, -3.95, -1.6, 0.0, 3.95, 4.4, 5.5)                         # korpus PA (naturalny)
+    m.box(HOLE, -2.9, 4.4, 1.0, 2.9, 4.42, 4.3)                               # gniazdo wtyku w czole
+    for x in (-1.0, 1.0):
+        m.box(TIN, x - 0.32, -4.2, 0.0, x + 0.32, -1.6, 0.3)                  # końcówki styków (2,6 za korpusem)
+        m.box(TIN, x - 0.32, -1.62, 0.0, x + 0.32, -1.6, 2.5)
+    for sx in (-1, 1):
+        m.box(TIN, sx * 3.95 - 0.15 * sx - 0.6, 1.2, 0.0, sx * 3.95 - 0.15 * sx + 0.6, 4.6, 0.25)   # uchwyty (MP)
+    return m
+
+
 MODELS = {
     'TLT_Para_2643102002_Gorny': tlt_pair_gorny,
     'TLT_Para_2643102002_Dolny': lambda: tlt_pair_gorny(swap=True).mirror_y(),
@@ -401,6 +421,7 @@ MODELS = {
     'Potentiometer_Bourns_3269W': pot_3269w,
     'XT60PT-M_AMASS': xt60pt_m,
     'Jack_3.5mm_SJ-3523-SMT': jack_sj3523,
+    'JST_PH_S2B-PH-SM4-TB': jst_ph_s2b_sm4_tb,
 }
 
 

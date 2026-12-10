@@ -26,7 +26,7 @@ Sciezki: 169, przelotki: 362, pady: 310, strefy: 5. Miedz 70 um, prad galezi 10 
 ## 3. Warstwa B.Cu i rozpraszacz
 - **OK** na B.Cu tylko GND (sciezki)
   - brak sciezek innych sieci
-- **OK** brak padow THT innych sieci nad rozpraszaczem (0.0, 0.0, 252.0, 120.0) (+2 mm)
+- **OK** brak padow THT innych sieci nad rozpraszaczem (-12.09, -0.05, 218.05, 120.05) (+2 mm)
   - brak
 - **OK** ciaglosc masy B.Cu
   - wypelnienie 25525 mm2 z 26036 mm2 plytki bez okien (98.0 %), wysp: 1

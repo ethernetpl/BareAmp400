@@ -152,7 +152,10 @@ def main():
     out.append("\n## 3. Warstwa B.Cu i rozpraszacz")
     bct = [t for t in tracks if t[1] == "B.Cu" and t[0] != "GND"]
     rep("BLAD" if bct else "OK", "na B.Cu tylko GND (sciezki)", *([f"{t}" for t in bct[:10]] or ["brak sciezek innych sieci"]))
-    sp = PL.SPREADER
+    # plyta Cu = cala plytka: zakres z rzeczywistego obrysu Edge.Cuts (generator zamkniety, plytka zmieniana recznie)
+    _bb = b.GetBoardEdgesBoundingBox()
+    sp = (round(TOMM(_bb.GetX()) - OX, 2), round(TOMM(_bb.GetY()) - OY, 2),
+          round(TOMM(_bb.GetRight()) - OX, 2), round(TOMM(_bb.GetBottom()) - OY, 2))
     tht_bad = [f"{r}.{n} ({net}) @ {pos}" for r, n, net, pos, pth, onb, *_ in pads
                if pth and onb and net != "GND" and in_rect(pos, sp, 2.0)]
     rep("BLAD" if tht_bad else "OK", f"brak padow THT innych sieci nad rozpraszaczem {sp} (+2 mm)",

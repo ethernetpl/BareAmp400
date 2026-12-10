@@ -7,7 +7,7 @@ głównym i zawsze decyduje** (wyjątek: LDMOS, patrz niżej). Historia zmian: R
 
 ## Stan
 - Schemat rev P: 79 elementów (J2 poza płytką), 32 sieci, ERC 0.
-- PCB 252 × 120 mm, 2 warstwy, miedź 70 µm (2 oz), FR-4 1,6 mm, PCBWay; płyta Cu 3 mm pod całym spodem.
+- PCB 228,34 × 120 mm (od rev Q; stan w tym pliku jest z rev P, zmiany Q–T: README projektu), 2 warstwy, miedź 70 µm (2 oz), FR-4 1,6 mm, PCBWay; płyta Cu 3 mm pod całym spodem.
 - DRC: 0 błędów, 0 nieprowadzonych połączeń. 5 ostrzeżeń sitodruku (bez wpływu) i 2 **zamierzone** ostrzeżenia zgodności
   ze schematem: „No pad found for pin 2/4” w T4 (koniec kabla balunu idzie wprost do gniazda J2 na panelu, rev P).
 - `tools/pcb_check.py`: OK 19, UWAGA 5, BŁĄD 0 (`review/pcb_check_rev_P.md`).

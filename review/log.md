@@ -404,3 +404,16 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
 - DRC: 0 / 0, parity 2 zamierzone T4; pcb_check OK 17, UWAGA 7, BŁĄD 0.
 - Do użytkownika: przy Q1 został tylko H7 (H6 przeszedł do Q2; Q2 ma H8 + H6, oba z lewej). Brak otworów pod śruby
   przez taby Q1/Q2/R1–R3: jeśli tranzystory/rezystory mają być przykręcone do płyty, trzeba dopisać gwinty w płycie.
+
+## 2026-12-10 rev T (3): otwory tabów w płycie Cu, wymiary, bryła 3D JST (prośba użytkownika)
+- Decyzja użytkownika: Q1/Q2 i R1–R3 przykręcone do płyty Cu. `tools/rev_t_plate.py`: 5 × Ø3,4 pod M3 przez taby.
+  R1–R3: karta PWR220T-20 s. 2 (Ø3,6, środek 2,5 mm od górnej krawędzi tabu, tab + korpus 14,63) → (2,54; −15,89)
+  w układzie footprintu. Q1/Q2: karta HT20340S (s. 5–6) nie podaje otworu; wzięty z biblioteki KiCada
+  TO-247-3_Horizontal_TabDown (Ø3,6, 14,78 nad dolną krawędzią korpusu 15,9 × 20,95, zgodnego z kartą A/B) → (5,44; −19,81).
+  Skrypt sprawdza, że każdy otwór leży w oknie PCB. **Do sprawdzenia na prawdziwym HT20340S przed wierceniem płyty.**
+  Bryła TO-247-3L_HT20340S.wrl: otwór przesunięty na to samo miejsce (było „orientacyjnie” 5,5 od góry).
+- Wymiary 252 → 228,34 × 120 mm w BRIEF, HANDOFF, README; pcb_check bierze zakres płyty z Edge.Cuts zamiast z generatora.
+- J6–J8: footprint biblioteczny wskazuje na nieistniejący .step (brak w instalacji i w kicad-packages3D). Własna bryła
+  `JST_PH_S2B-PH-SM4-TB.wrl` z `hfpa_gen/models3d.py` (karta JST ePH s. 4: B 7,9, głębokość 6, wysokość 5,5,
+  końcówki 2,6; s. 2 rozstaw), dopisana skryptem `tools/model_jst_ph.py`. Karta zapisana: `review/datasheets/JST_ePH.pdf`.
+- DRC 0 / 0, parity 2 zamierzone T4; pcb_check OK 17, UWAGA 7, BŁĄD 0.
