@@ -377,3 +377,5 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
 - Dodane J6–J8 JST PH S2B-PH-SM4-TB (footprint z biblioteki KiCada) i R18 4,7k (+12V), R19 22k 1206 (+50V), R20 1,8k (BIAS_RAIL).
 - gen.py ERRORS 0; filecheck identical True; ERC KiCad 0 naruszeń; UUID istniejących symboli bez zmian (Update PCB bezpieczny).
 - PCB: użytkownik robi Update PCB from Schematic i rozmieszcza J6–J8, R18–R20 sam (generator PCB zamknięty).
+- Poprawka: symbol Conn_01x02_L z pinem MP (pola mocujace JST) oznaczonym jako niepodlaczony; usuwa 6 ostrzezen "no pin MP" przy Update PCB. Bledy T4 pad 2/4 przy Update = zamierzone (rev P).
+- Uwaga: footprinty PCB mialy sciezki do UUID symboli z rev L (64 z 78 niezgodnych, zmiany rev M-R robione skryptami po ref). Update PCB tylko z opcja "Re-link footprints ... reference designators".

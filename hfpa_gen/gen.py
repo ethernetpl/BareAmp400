@@ -372,6 +372,7 @@ for i, (jref, net, rv, rfp, rspec, use) in enumerate((
     s.wire(R.p('2'), (x0 * U, 98 * U), J.p('1'))
     s.wire(J.p('2'), ((x0 + 2) * U, 99 * U), ((x0 + 2) * U, 100.5 * U))
     s.gnd(((x0 + 2) * U, 100.5 * U))
+    s.nc(J.p('MP'))  # pola mocujace JST bez polaczenia (inaczej ostrzezenie "no pin MP" przy Update PCB)
 # ======================================================================= NOTES
 s.text('UWAGI (szczegóły: README.md)', 86, 70, 1.5, True)
 s.text('1. HT20340S nie ma wersji lustrzanej: Q1 i Q2 mają identyczne wyprowadzenia (1=G 2=S 3=D). Na PCB ułożyć je\n'

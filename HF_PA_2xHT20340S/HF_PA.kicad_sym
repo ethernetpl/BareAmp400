@@ -634,7 +634,7 @@
 				)
 			)
 		)
-		(property "Description" "Złącze 2-pin (piny z lewej)"
+		(property "Description" "Złącze 2-pin (piny z lewej), MP = pola mocujące"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -710,6 +710,24 @@
 					)
 				)
 				(number "2"
+					(effects
+						(font
+							(size 1.016 1.016)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -6.35 90)
+				(length 2.54)
+				(name "MP"
+					(effects
+						(font
+							(size 1.016 1.016)
+						)
+					)
+				)
+				(number "MP"
 					(effects
 						(font
 							(size 1.016 1.016)
