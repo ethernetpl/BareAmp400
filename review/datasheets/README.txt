@@ -64,6 +64,15 @@ STAN (2026-12-09, rev R - +12 V przez XT60, PTT przez jack 3,5 mm):
 STAN (2026-12-11, rev T2 - zamienniki czesci niedostepnych):
   OK  Vishay_IRF9520SPBF.pdf          (Vishay 91075, S11-1050 Rev. C) -> Q3: VGS(th) -2,0...-4,0 V, VGS +-20 V, D2PAK G-D(tab)-S
   OK  Murata_GRM3195C2A103JA01D.pdf   (karta czesci Murata) -> C1-C4 10 nF C0G 100 V 1206
-  BRAK (serwery blokuja pobieranie skryptem; ogladane tylko w przegladarce): KEMET C1210W104KCRACTU (C1034 HV ArcShield),
-       KEMET C1206C103JARACTU, TDK C3225C0G2J103G125AA, KEMET C1210C391KDGACAUTO (C1080), Ohmite TBH25 (wymiary s. 2
-       sprawdzone w przegladarce), Panasonic ERJ8BQ, KOA RK73H, TE CRGP2512.
+  OK  (pobrane przez uzytkownika 2026-12-11):
+  OK  KEMET_C1210W104KCRACTU.pdf      (karta czesci) -> C13/C15: 100 nF X7R 500 V 1210, ArcShield FlexTerm, 3,3 x 2,6 x 2,1 mm
+  OK  KEMET_C1034_X7R_HV_ArcShield.pdf (karta serii C13/C15)
+  OK  KEMET_C1002_X7R_C1206C103JARACTU.pdf (seria KEMET X7R) -> C14/C16
+  OK  TDK_MLCC_midvoltage_C3225C0G2J103G125AA.pdf (katalog TDK mid-voltage) -> C17-C40
+  OK  KEMET_C1080_C0G_HV_AUTO_C1210C391KDGACAUTO.pdf (C1080, 2/25/2025) -> C49/C50; kod s. 2: 1210, 391 = 390 pF, K = 10 %,
+      D = 1000 V, G = C0G, C = matowa cyna
+  OK  Ohmite_TBH25.pdf                (TBH, 25 W TO-220; wymiary s. 2) -> R2
+  OK  TE_CRGP_CRGP2512F56R.pdf        (9-1773463-9 Rev. B 02/2025) -> R4/R5: CRGP2512 2 W @ 70 C (liniowo do 0 przy 155 C),
+      500 V, 6,35 x 3,20 x 0,55 mm. Przy 15 W sterowania (1,6 W = 80 %) otoczenie R4/R5 <= ok. 87 C; przy 12 W (1,28 W) <= ok. 100 C
+  OK  Panasonic_ERJ8BQ.pdf            -> R10-R13
+  OK  KOA_RK73H.pdf                   -> R20
