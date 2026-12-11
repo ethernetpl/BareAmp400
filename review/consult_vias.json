@@ -1,0 +1,71 @@
+{
+  "topic": "vias_out",
+  "recommendation": "A",
+  "agree_with_claude_estimate": true,
+  "estimate": {
+    "source_L_before_nH": 0.25,
+    "source_L_after_nH": 0.29,
+    "comment": "Zgadzam sie z oszacowaniem i wnioskiem Claude'a (agree_with_claude_estimate=true). Pojedyncza przelotka 0,4 mm w FR-4 1,6 mm daje L = 5,08*h*[ln(4h/d)+1] = 1,207 nH; sciezka/poligon F.Cu ~0,3 nH/mm dodaje ok. 0,85 nH do 4 przeniesionych przelotek. Uwzgledniajac sprzezenie wzajemne miedzy 8 przelotkami (rozstaw 1,6 mm przed i blok 2x2 1,2 mm po, formula Neumanna/Grovera), indukcyjnosc samej macierzy 8 przelotek wynosi ok. 0,25 nH przed i 0,28-0,29 nH po (+0,03..0,04 nH, czyli ok. 0,006-0,008 ohm przy 30 MHz), wobec 0,18 -> 0,21 nH z uproszczonego rachunku Claude'a. Co najwazniejsze, wg karty HT20340S s. 1 odkryty spod obudowy TO-247-3L jest wyprowadzeniem zrodla i spoczywa w oknie PCB bezposrednio na plycie Cu 3 mm = GND, a sciezka przez nozke 2 (~7,5 mm, ~3-5 nH w szeregu) i przelotki jest tylko droga rownolegla - zmiana +0,04 nH jest pomijalna dla wzmocnienia i stabilnosci w calym pasmie 1,8-30 MHz."
+  },
+  "answers": [
+    {
+      "q": 1,
+      "answer": "Wariant jest geometrycznie poprawny pod katem kolizji i regul DRC (drc_wariant.json: 0 naruszen, 0 niepolaczonych, parity tylko 2 zamierzone ostrzezenia T4). Wszystkie 13 przeniesionych przelotek miesci sie w poligonie GND na F.Cu i B.Cu, ma odstep >= 0,250 mm od krawedzi wlasnego padu SMD (grobla maski >= 0,25 mm przy pad_to_mask_clearance=0 i tenting front=yes), >= 1,501 mm do stref /D_A i /D_B (regula HV_dreny_do_GND >= 1,5 mm spelniona, lecz z zapasem tylko 0,001 mm w punkcie (101,8; 82,35)/(101,8; 122,35)), >= 1,263 mm od padow R11/R13, 7,28 mm od okien Q1/Q2, 2,30-2,90 mm od okna R1-R3 oraz 8,03 mm od courtyardu J8. Drobne uwagi nieblokujace: 8 z 13 przelotek przecina linie sitodruku F.SilkS wlasnych footprintow (0,15 mm od srodka przelotki < promien wiertla 0,20 mm), a 4 nieprzeniesione przelotki przy x=99,6 leza 0,190 mm od lewej krawedzi padu Q1.2/Q2.2.",
+      "evidence": "WARIANT_HF_PA_2xHT20340S.kicad_pcb: setup pad_to_mask_clearance=0, tenting=(front yes, back yes); Q1.2 pad (100,19..102,69 x 75,50..80,50) do (100,6/101,8; 81,15): odstep miedzi 0,250 mm; (101,8; 82,35) do /D_A (x_min=103,701): 1,501 mm (strefa GND F.Cu konczy sie na x=102,195); (100,6; 82,35) do R11.2 (98,50; 84,037): 1,263 mm; Q1 okno Edge.Cuts (92,89..109,99 x 50,27..73,47): 7,28 mm; Q2.2 symetrycznie +40 mm w y; Q2.2_v4 (101,8; 122,35) do /D_B (x_min=103,701): 1,501 mm, do C50 CrtYd (105,4..108,6 x 123,7..128,3): 3,845 mm, do J8 CrtYd (105,898..116,098 x 129,258..138,458): 8,032 mm; R1.2 (61,69; 77,65) do R1.2 pad: 0,250 mm, do R2.1: 3,870 mm, do okna R1-R3 (y<=74,35): 2,900 mm; R3.2 (85,69; 77,05/78,25) do R3.2 pad: 0,250 mm, do okna: 2,300 mm; J1.2 (43,5; 95,15) do J1.2 pad (y<=94,50): 0,250 mm, do Edge.Cuts (x=39,66): 3,440 mm; T1.2 (54,15; 112,0) do T1.2 pad (x<=53,50): 0,250 mm, do /BIAS_A (x=59,5): 4,550 mm; linie F.SilkS: Q1/Q2 y=81,00/121,00, R1 x=61,54, R3 x=85,54, J1 y=95,00 (0,150 mm od srodkow przelotek); drc_wariant.json: 0 violations, 0 unconnected_items."
+    },
+    {
+      "q": 2,
+      "answer": "Tak, zgadzam sie zarowno z modelem fizycznym, jak i z wnioskiem Claude'a. Przeliczylem macierz 8 przelotek z uwzglednieniem indukcyjnosci wzajemnej rownoleglych przelotek (h=1,6 mm, d=0,4 mm, L_pojedynczej = 1,207 nH): ze wzgledu na sprzezenie przy ciasnym rozstawie (1,6 mm w kolumnach i 1,2 mm w bloku 2x2) indukcyjnosc samej macierzy 8 przelotek rosnie z ok. 0,25 nH przed do ok. 0,29 nH po (przyrost ok. +0,04 nH, czyli ok. 0,008 ohm przy 30 MHz), zamiast 0,18 -> 0,21 nH (+0,03 nH) u Claude'a. Poniewaz glowny prad RF i DC zrodla plynie z odkrytego spodu obudowy bezposrednio na plyte miedziana 3 mm, a pin 2 stanowi tylko rownolegla galaz z indukcyjnoscia nozki TO-247 (~3-5 nH w szeregu), przyrost 0,03-0,04 nH na przelotkach nie ma mierzalnego wplywu na wzmocnienie ani stabilnosc wzmacniacza.",
+      "evidence": "HT20340S Rev1.1 s. 1 ('Note: Exposed backside of the package is the source terminal for the transistor', pin 1=Gate, 2=Source, 3=Drain) oraz s. 6 (wymiary nozki: szer. E=1,90-2,30 mm, gr. L=0,60 mm, dlugosc przycieta w footprincie TO-247-3_Cutout ok. 7,5 mm, os K=2,35 mm nad spodem); BRIEF.md (tab Q1/Q2 bezposrednio na plycie Cu 3 mm = GND w oknach PCB); formula Goldfarba-Pucela / H. Johnsona L = 5,08*h*[ln(4h/d)+1] = 1,207 nH dla h=1,6 mm, d=0,4 mm; formula Grovera/Rosy M = 0,2*h*[ln(h/s+sqrt(1+(h/s)^2))-sqrt(1+(s/h)^2)+s/h] daje L_ekwiw = 0,253 nH przed -> 0,282-0,294 nH po (delta +0,03..0,04 nH; X_L przy 30 MHz = 0,0077 ohm)."
+    },
+    {
+      "q": 3,
+      "answer": "Przesuniecie przelotek przy R1.2, R3.2, J1.2 oraz T1.2 nie ma zadnego istotnego znaczenia elektrycznego w pasmie 1,8-30 MHz. Przy R1/R3 (220 ohm tlumika Pi, tab PWR220T-20 izolowany na 2 kV AC) wydluzenie sciezki masy o 0,65-1,5 mm dodaje ok. 0,2-0,4 nH (< 0,08 ohm przy 30 MHz, czyli < 0,04% z 220 ohm). Przy J1 (ekran pigtaila 50 ohm / 20 W) i T1 (TLT 4:1 wejsciowy, 50 ohm) przesuniecie o 0,65 mm poza krawedz duzych padow w pelnym poligonie GND dodaje ulamek nH (< 0,15 ohm przy 30 MHz) przy dlugosci fali w FR-4 ok. 5 m; dodatkowo J1 ma jeszcze 5 przelotek GND wokol obu pol ekranu (m.in. (48,5; 92,5) i (43,5; 97,5)).",
+      "evidence": "WARIANT_HF_PA_2xHT20340S.kicad_pcb: R1.2 (61,69; 77,65) + odcinek 0,8 mm z (60,04; 77,65); R3.2 (85,69; 78,25) + odcinek 0,8 mm z (84,04; 77,65) oraz (85,69; 77,05) w strefie GND F.Cu; J1.2 (43,5; 95,15) 0,25 mm pod padem (44,0; 92,5) i w sasiedztwie przelotek (48,5; 92,5), (43,5; 97,5), (48,5; 97,5), (46,46; 82,15), (48,5; 87,5); T1.2 (54,15; 112,0) + odcinek 0,8 mm z (51,0; 112,0); BRIEF.md: R1/R3 PWR220T-20 (tab izolowany 2 kV AC, R=220 ohm), J1 wejscie 50 ohm ~20 W, zakres 1,8-30 MHz."
+    },
+    {
+      "q": 4,
+      "answer": "Rekomendacja A: przeniesc wszystkie 13 przelotek poza pady SMD, w tym przy Q1/Q2. Przy otwartej B.Mask na calym spodzie (wymaganej dla docisku do plyty Cu 3 mm) usuniecie przelotek z padow eliminuje problem wyplywania cyny na spod bez kosztownego VIPPO i bez szlifowania, a koszt RF dla Q1/Q2 (+0,03..0,04 nH na rownoleglej nozce 2 przy tabie zrodla spoczywajacym wprost na plycie Cu) oraz dla R1/R3/J1/T1 jest pomijalny.",
+      "evidence": "BRIEF.md (B.Mask otwarta na calym spodzie, plyta Cu 3 mm = GND pod cala PCB); HT20340S s. 1 (exposed backside = source); drc_wariant.json (DRC 0 bledow); pcb_check_variant.md (17 OK, 7 UWAGA, 0 BLAD; Q1.2/Q2.2 nadal 8 przelotek GND w promieniu 5 mm); PYTANIE.md + weryfikacja geometrii w WARIANT_HF_PA_2xHT20340S.kicad_pcb."
+    },
+    {
+      "q": 5,
+      "answer": "Wariant mozna juz zamowic bez blokujacych zmian, ale warto wprowadzic 4 drobne poprawki kosmetyczno-produkcyjne: (1) przesunac blok 2x2 pod Q1.2/Q2.2 o ok. 0,2 mm w lewo i 0,3 mm w dol (np. na x=100,4 / 101,6 i y=81,45 / 82,65 oraz +40 mm dla Q2), co zwieksza odstep do /D_A i /D_B z 1,501 mm do 1,700 mm, odstep od padow Q1.2/Q2.2 do 0,550 mm i calkowicie omija linie F.SilkS przy y=81,00/121,00 (zostawiajac 0,916 mm do R11.2/R13.2 i 0,438 mm do kolumny x=99,50); (2) przesunac nieprzeniesiona kolumne 4 przelotek z x=99,6 na x=99,50 (-0,10 mm), zeby mialy >= 0,29 mm zamiast 0,19 mm do lewej krawedzi padu Q1.2/Q2.2 (odstep do bramki Q1.1/Q2.1 zostaje 1,85 mm); (3) opcjonalnie dodac druga przelotke GND przy R1.2 (np. 61,69; 76,45 i 78,85) dla symetrii z R3.2 oraz odsunac przelotki R1.2/R3.2/J1.2 o +0,25 mm dalej od krawedzi padow, jesli ma zniknac kolizja wiertla z F.SilkS; (4) potwierdzic u producenta (PCBWay) zakrycie przelotek maska od gory (tenting F.Mask=yes, zgodnie z setupem .kicad_pcb), zeby przyciecie nozki Q1.2/Q2.2 z niewielkim naddatkiem nie grozilo mostkiem cyny do przelotek; poza zakresem obecnych 13 przelotek zwrocic uwage na istniejace przelotki (88,0; 107,0) przy R6.2/R7.1 (0,075 mm od padow) i (85,0; 140,0) przy J6.2 (0,127 mm).",
+      "evidence": "WARIANT_HF_PA_2xHT20340S.kicad_pcb: Q1.2_v4 (101,8; 82,35) i Q2.2_v4 (101,8; 122,35) w odleglosci 1,501 mm od /D_A / /D_B (x=103,701); kolumna x=99,6 w odleglosci 0,190 mm od Q1.2/Q2.2 (x_min=100,19); linie F.SilkS przy y=81,00/121,00 (Q1/Q2), x=61,54 (R1), x=85,54 (R3), y=95,00 (J1) w odleglosci 0,150 mm od srodkow przelotek (promien wiertla 0,20 mm); R1.2 ma 1 przelotke vs 2 przy R3.2; przelotka (88,0; 107,0) miedzy R6.2 (y<=106,525) i R7.1 (y>=107,475) daje odstep 0,075 mm, a (85,0; 140,0) przy J6.2 (y>=140,527) daje 0,127 mm."
+    }
+  ],
+  "findings": [
+    {
+      "id": "V-001",
+      "severity": "minor",
+      "where": "Q1.2_v2/v4 (101,8; 81,15/82,35) i Q2.2_v2/v4 (101,8; 121,15/122,35) vs /D_A i /D_B",
+      "problem": "Prawa krawedz miedzi przelotek przy x=101,8 (x=102,200 mm) lezy dokladnie 1,501 mm od stref /D_A i /D_B (x_min=103,701 mm), czyli tylko 0,001 mm powyzej minimum reguly HV_dreny_do_GND (1,5 mm), oraz wychodzi o ok. 0,005 mm poza obrys wypelnionej strefy GND F.Cu (x_max=102,195 mm).",
+      "evidence": "WARIANT_HF_PA_2xHT20340S.kicad_pcb: przelotki (101,8; 82,35) i (101,8; 122,35) o srednicy 0,8 mm (r=0,4 mm) vs filled_polygon stref /D_A i /D_B (x_min=103,700..103,701 mm przy y=81,75..83,00 i 121,75..123,00) oraz HF_PA_2xHT20340S.kicad_dru (HV_dreny_do_GND min 1.5mm).",
+      "suggested_fix": "Przesunac blok 2x2 pod Q1.2 i Q2.2 na x=100,4 / 101,6 i y=81,45 / 82,65 (+40 mm dla Q2), co daje 1,700 mm odstepu do /D_A i /D_B oraz pelne otoczenie miedzi GND na F.Cu."
+    },
+    {
+      "id": "V-002",
+      "severity": "minor",
+      "where": "Q1.2 / Q2.2 nieprzeniesione przelotki przy x=99,6 (y=75,8/77,4/79,0/80,6 oraz +40 mm)",
+      "problem": "Cztery nieprzeniesione przelotki GND w kolumnie x=99,6 leza tylko 0,190-0,198 mm od lewej krawedzi padu zrodla Q1.2/Q2.2 (x=100,19 mm), czyli ponizej zalozonej dla wariantu grobli maski 0,25 mm.",
+      "evidence": "WARIANT_HF_PA_2xHT20340S.kicad_pcb: pady Q1.2/Q2.2 (at 101,44; 78,0/118,0, size 2,5 x 5,0 -> x_min=100,19) vs przelotki (99,6; 75,8/77,4/79,0/80,6 i 115,8..120,6) o r=0,40 mm (x_max=100,00 mm -> odstep miedzi 0,190 mm).",
+      "suggested_fix": "Przesunac te 8 przelotek z x=99,6 na x=99,50 (-0,10 mm): odstep do Q1.2/Q2.2 wzrosnie do 0,290 mm przy zachowaniu 1,850 mm odstepu do padu bramki Q1.1/Q2.1 (x_max=97,25)."
+    },
+    {
+      "id": "V-003",
+      "severity": "minor",
+      "where": "F.SilkS na Q1, Q2, R1, R3, J1 vs 8 z 13 przeniesionych przelotek",
+      "problem": "Obrys sitodruku F.SilkS (0,50 mm poza krawedzia padow) przechodzi w odleglosci 0,150 mm od srodkow 8 przeniesionych przelotek, czyli bezposrednio przez otwory wiertla 0,4 mm (r=0,20 mm), przez co nadruk zostanie przerwany na wierceniach.",
+      "evidence": "WARIANT_HF_PA_2xHT20340S.kicad_pcb i vias_Q1.png: Q1.2_v1/v2 (y=81,15) vs Q1 F.SilkS y=81,00; Q2.2_v1/v2 (y=121,15) vs Q2 F.SilkS y=121,00; R1.2 (61,69; 77,65) vs R1 F.SilkS x=61,54; R3.2_v1/v2 (x=85,69) vs R3 F.SilkS x=85,54; J1.2 (43,5; 95,15) vs J1 F.SilkS y=95,00.",
+      "suggested_fix": "Przesunac blok pod Q1.2/Q2.2 na y=81,45/82,65 (+40 mm dla Q2), a przelotki R1.2/R3.2/J1.2 odsunac o dodatkowe 0,25-0,30 mm od padow (albo przyciac linie F.SilkS na otworach)."
+    },
+    {
+      "id": "V-004",
+      "severity": "minor",
+      "where": "Przelotki (88,0; 107,0) przy R6.2/R7.1 oraz (85,0; 140,0) przy J6.2",
+      "problem": "Poza przenoszonymi 13 przelotkami dwie istniejace przelotki GND na F.Cu leza blizej niz 0,25 mm od padow SMD: (88,0; 107,0) ma tylko 0,075 mm odstepu miedzi do R6.2 i R7.1, a (85,0; 140,0) ma 0,127 mm do J6.2. Przy recznym lutowaniu i ewentualnym braku tentingu od gory grozi wciagnieciem cyny.",
+      "evidence": "WARIANT_HF_PA_2xHT20340S.kicad_pcb: R6.2 (y_max=106,525) i R7.1 (y_min=107,475) vs przelotka (88,0; 107,0) o r=0,40 mm (odstep 0,075 mm); J6.2 (y_min=140,527) vs przelotka (85,0; 140,0) (odstep 0,127 mm).",
+      "suggested_fix": "Utrzymac tenting F.Mask=yes przy zamowieniu w PCBWay; opcjonalnie przesunac (85,0; 140,0) o -0,2 mm w y (na 139,8) i zastapic (88,0; 107,0) para przelotek po bokach szczeliny R6.2/R7.1 (np. x=85,0 i x=91,0; y=107,0)."
+    }
+  ]
+}

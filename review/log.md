@@ -496,3 +496,10 @@ Runda 5 | R5-003 | minor | przyjęta (tania) | Przelotki GND 0,025–0,05 mm od 
 - R5-002: użytkownik usunął przelotki przy C50 bez powodu; przywrócone (104; 128), (105; 128), (107,2; 128,7), (109,05; 128) – układ jak przy C49. pcb_check: C49.2 i C50.1 po 3 przelotki w 3 mm, najbliższa 1,2 mm (symetria).
 - R5-003: przelotki (161,475 → 161,78; 55,5 i 140,5) przy C14.2/C16.1 i (108,8 → 109,05; 88) przy C49.2, odcinki dociągnięte.
 - DRC: 0 naruszeń, 0 niepołączonych, parity tylko T4. pcb_check_rev_T6.md: OK 17, UWAGA 7, BŁĄD 0.
+
+## Konsultacja Gemini (2026-12-12): przelotki GND poza padami (`review/consult_vias.json`, wariant `tools/variant_vias_out.py`)
+Gemini: rekomendacja A (przenieść wszystkie 13, także Q1/Q2), zgadza się z oszacowaniem Claude'a. Indukcyjność macierzy 8 przelotek przy źródle Q1/Q2: Claude 0,18 → 0,21 nH, Gemini (ze sprzężeniem wzajemnym) 0,25 → 0,29 nH; przyrost 0,03–0,04 nH ≈ 0,008 Ω przy 30 MHz; tab = źródło na płycie Cu (karta HT20340S s. 1), pin 2 równoległy z kilkoma nH nóżki – pomijalne. R1/R3/J1/T1: bez znaczenia elektrycznego.
+V-001 | minor | przyjęta | blok 2×2 pod Q1.2/Q2.2 miał 1,501 mm do /D_A,/D_B (zapas 0,001) → x 100,4/101,6, y 81,45/82,65 (+40 dla Q2): 1,70 mm.
+V-002 | minor | przyjęta | kolumna x = 99,6 przy Q1.2/Q2.2 0,19 mm od padu → x = 99,5 (0,29 mm), 1,85 mm do bramki.
+V-003 | minor | przyjęta | wiertła na linii sitodruku: blok j.w., R1/R3/J1 o +0,25 mm dalej od padów.
+V-004 | minor | częściowo | (85; 140) przy J6.2 → (85; 139,8), tanio. (88; 107) między R6.2/R7.1 zostaje: to celowe uziemienie środka C3–R6–R7–C4 (szkic), przelotka zakryta maską (tenting F = yes), nie leży w padzie.
