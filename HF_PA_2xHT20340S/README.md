@@ -1,4 +1,4 @@
-# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. T1)
+# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. T2)
 
 Schemat w KiCad 10, wierne odwzorowanie odręcznego szkicu. Jedyny dodatek względem szkicu to
 rezystory bramkowe 2×4,7 Ω równolegle przy każdej bramce (R10‖R11, R12‖R13).
@@ -26,6 +26,18 @@ Rev. T1 (2026-12-10): tylko pola zakupowe, bez zmian elektrycznych (netlista ide
   `BOM/HF_PA_2xHT20340S_zakupy.xlsx` z `tools/make_bom_xlsx.py`.
 * Do decyzji: IRF9520NSPBF (Q3) wycofany; PWR220T-20 (R1–R3) nie znaleziony w TME/DigiKey; 390 pF C0G 1210 ≥ 500 V
   (C49/C50) brak w TME; 10 Ω 3 W tylko w 2512 (footprint 2816); C1–C4, C13–C16, R4/R5, R10–R13, R20 brak na stanie TME.
+Rev. T2 (2026-12-11): zamienniki części niedostępnych, stany sprawdzone w przeglądarce (TME, gdy brak: Mouser). Bez zmian
+elektrycznych w netliście (identical True, ERC 0, DRC 0, geometria PCB bez zmian; pola zakupowe i Spec R10–R13 na PCB
+przez `tools/pcb_fields.py`).
+* C1–C4 Murata GRM3195C2A103JA01D; C13/C15 KEMET C1210W104KCRACTU (500 V); C14/C16 KEMET C1206C103JARACTU (TME).
+* C17–C40 TDK C3225C0G2J103G125AA (2 %), C49/C50 KEMET C1210C391KDGACAUTO (390 pF C0G 1000 V 1210), T1 Fair-Rite 2843000302 (Mouser).
+* Q3 Vishay IRF9520SPBF (TME) zamiast wycofanego IRF9520NSPBF: karta Vishay 91075 – VGS(th) −2,0…−4,0 V, VGS ±20 V, D²PAK G-D-S.
+* R1/R3 Bourns PWR220T-20-2200J (5 %), R2 Ohmite TBH25P24R0JE 24 Ω 25 W TO-220 (Mouser): karta TBH – korpus 9,91–10,41 ×
+  14,5–15,0 mm, otwór 2,65–3,05 mm od góry; przy otworze w osi śruby płyty Cu mieści się w oknie PCB (zapas ≥ 0,29 mm).
+* R10–R13 Panasonic ERJ8BQF4R7V (grubowarstwowy 0,5 W; cienkowarstwowych brak na stanie), R20 KOA RK73H2ATTD1801F.
+* R6/R7: 2512 3 W (Royal Ohm) na polach 2816 – końcówki 2512 (2,5–3,2 mm od środka) leżą w polu 2816 (1,0–4,0 mm).
+* **Do decyzji:** R4/R5 60,4 Ω ≥ 2 W 2512 – brak w TME i Mouser; na stanie TE CRGP2512F56R 56 Ω 2 W (zmiana wartości).
+* Arkusz `BOM/HF_PA_2xHT20340S_zakupy.xlsx` przebudowany; iBOM (BOM/ibom.html) do odświeżenia przez użytkownika.
 Wersja A (`HF_PA_600W`: 1:9, bifilar, AO3401A, opcje z Forte) nie jest już aktualna.
 Rev. C względem rev. B: kondensatory przy trymerach (C46, C47) mają 10 nF zamiast 100 nF.
 

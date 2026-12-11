@@ -449,3 +449,18 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
   sekcja „Etap pcb, runda 4”), nota w HANDOFF o zmianach Q–T1, REVIEWER_PROMPT (wejście etapu pcb), tytuł README.
 - `make_review_pack.py`: dołącza najnowszy pcb_check, `.kicad_dru`, `.kicad_pcb`, rysunek płyty Cu; tylko footprinty
   obecne na PCB; pomija karty nieużywanych elementów; rendery 2700 × 1800.
+
+## 2026-12-11 rev T2: zamienniki części niedostępnych (prośba użytkownika; sklepy: TME, potem Mouser/DigiKey/Farnell)
+- Stany czytane w przeglądarce (Claude in Chrome) 2026-12-11. Zmiany tylko w tabeli `BUY` w `hfpa_gen/gen.py` i w Spec
+  R10–R13; gen ERRORS 0, filecheck identical True, ERC 0. UUID-owe zmiany w HF_PA.pretty i format .kicad_pro cofnięte.
+- PCB (zgoda użytkownika): `tools/pcb_fields.py` (teraz także pole Spec) – DRC 0/0, parity tylko 2 zamierzone T4,
+  ścieżki/strefy/pozycje bez zmian (porównanie z kopią sprzed zmiany).
+- Zamienniki: C1–C4 GRM3195C2A103JA01D, C13/C15 C1210W104KCRACTU, C14/C16 C1206C103JARACTU, R10–R13 ERJ8BQF4R7V,
+  R20 RK73H2ATTD1801F, Q3 IRF9520SPBF (TME); C17–C40 C3225C0G2J103G125AA, C49/C50 C1210C391KDGACAUTO, T1 2843000302,
+  R1/R3 PWR220T-20-2200J, R2 TBH25P24R0JE (Mouser). Kontrole: Q3 karta Vishay 91075 s. 1–2; R2 karta Ohmite TBH s. 2
+  vs okno PCB (ramka okna R1–R3 względem R2: y −20,05…−3,25; korpus TBH przy otworze (2,54; −15,89): −18,94…−3,54
+  w najgorszym razie); R6/R7 2512 na polach 2816 (pole 1,0–4,0 mm od środka).
+- Odrzucone: PWR221T-30-24R0J (karta: 16,26 mm, otwór 3,18 od góry – korpus wychodzi 0,44 mm poza okno), KOA WK73R
+  60,4 Ω 3 W (obudowa odwrócona 1225), Knowles 390 pF 630 V (obudowa 1111, zakończenie Ag).
+- Do użytkownika: R4/R5 60,4 Ω ≥ 2 W 2512 brak na stanie (TME, Mouser); na stanie TE CRGP2512F56R 56 Ω 2 W = zmiana wartości.
+  RG316-25 nieszukany. Karty nowych części nie są zapisane w review/datasheets/ (pobieranie wymaga zgody).

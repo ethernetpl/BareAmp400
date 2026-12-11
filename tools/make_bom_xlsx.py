@@ -18,16 +18,16 @@ T = "https://www.tme.eu/pl/details/"
 QTY = {"T2": 2, "T3": 2, "T4": 2}          # rdzenie 2643102002: 2 szt. na element
 EXTRA = [  # pozycje bez symbolu na schemacie: nazwa, MPN sklepu, ilosc, sklep, link, status
     ("JST PHR-2 (obudowa wtyku LED)", "PHR-2", 3, "TME", T + "phr-2/zlacza-sygnalowe-raster-2-00mm/jst/",
-     "stan nie sprawdzony; J6–J8"),
+     "TME: 112606 szt. 2026-12-11; J6–J8"),
     ("JST SPH-002T-P0.5S (styk zaciskany)", "SPH-002T-P0.5S", 6, "TME",
-     T + "sph-002t-p0.5s/zlacza-sygnalowe-raster-2-00mm/jst/", "stan nie sprawdzony; 2 na wtyk"),
+     T + "sph-002t-p0.5s/zlacza-sygnalowe-raster-2-00mm/jst/", "TME: 278924 szt. 2026-12-11; 2 na wtyk"),
     ("Kabel koncentryczny 50 Ω PTFE RG142", "", "", "TME", "https://www.tme.eu/pl/katalog/?queryPhrase=RG142",
      "do wyboru; T4 3 zw. + odcinek do J2, długość dobrać"),
     ("Kabel koncentryczny 25 Ω PTFE RG316-25", "", "", "", "", "NIE ZNALEZIONO (zwykle nie w TME); T2/T3 3 zw. na linię"),
     ("Drut nawojowy / linka 1,5 mm² (dławiki)", "", "", "TME",
      "https://www.tme.eu/pl/katalog/?queryPhrase=drut%20nawojowy%201%2C5mm", "do wyboru; L1/L2 7 zw."),
 ]
-BAD = ("NIE ZNALEZIONO", "WYCOFANY", "BRAK", "UWAGA")
+BAD = ("NIE ZNALEZIONO", "WYCOFANY", "BRAK", "UWAGA", "DO DECYZJI")
 
 
 def main():
@@ -61,7 +61,7 @@ def main():
     def status_fill(c, text):
         if any(b in text for b in BAD):
             c.fill = bad_fill
-        elif "na stanie" not in text:
+        elif "na stanie" not in text and " szt." not in text:
             c.fill = warn_fill
 
     def style(ws, ncol, last, link_col, blue_cols=(), blue_from=None):
@@ -132,11 +132,11 @@ def main():
 
     wl = wb.create_sheet("Legenda")
     for line in [
-        "HF_PA_2xHT20340S rev T1 – arkusz zakupowy (tools/make_bom_xlsx.py z pól schematu; źródło: tabela BUY w hfpa_gen/gen.py).",
-        "MPN = numer zamówieniowy sklepu (symbol TME; gdy części nie ma w TME – numer DigiKey). Producent / część = "
+        "HF_PA_2xHT20340S rev T2 – arkusz zakupowy (tools/make_bom_xlsx.py z pól schematu; źródło: tabela BUY w hfpa_gen/gen.py).",
+        "MPN = numer zamówieniowy sklepu (symbol TME; gdy części nie ma na stanie w TME – numer producenta w Mouser). Producent / część = "
         "producent i jego numer części z parametrami.",
-        "Linki: strony produktów widziane w wynikach TME/DigiKey 2026-12-10. Stan magazynowy sprawdzony tylko tam, gdzie "
-        "kolumna mówi „na stanie” / „BRAK na stanie” (stan z 2026-12-10, zmienia się).",
+        "Linki: TME – strona produktu; Mouser – wyszukiwanie po numerze (otwiera stronę produktu). Stany sprawdzone w "
+        "przeglądarce 2026-12-10 / 2026-12-11 (liczba sztuk w kolumnie stanu; stan się zmienia, sprawdź przed zamówieniem).",
         "Kolory w kolumnie stanu: bez tła = na stanie; żółte = stan nie sprawdzony albo pozycja do wyboru; "
         "czerwone = brak na stanie, nie znaleziono, część wycofana albo uwaga do decyzji.",
         "Zamówienie: ilości liczone formułą z arkusza Elementy; w kolumnie „Zapas (wpisz)” (niebieskie) dopisz zapas. "

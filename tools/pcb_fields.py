@@ -1,6 +1,6 @@
 """Przepisuje pola zakupowe ze schematu na footprinty PCB (dla iBOM), bez zmian geometrii i sieci.
 
-Odpowiednik "Update PCB from Schematic" tylko dla pol MPN, Producent, Sklep, Link, Zakup (generator PCB zamkniety).
+Odpowiednik "Update PCB from Schematic" tylko dla pol MPN, Producent, Sklep, Link, Zakup, Spec (generator PCB zamkniety).
 Uzycie (python KiCada 10, KiCad zamkniety):
     kicad-cli sch export netlist --format kicadxml -o net.xml HF_PA_2xHT20340S/HF_PA_2xHT20340S.kicad_sch
     python.exe tools/pcb_fields.py net.xml HF_PA_2xHT20340S/HF_PA_2xHT20340S.kicad_pcb
@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 
 import pcbnew
 
-NAMES = ("MPN", "Producent", "Sklep", "Link", "Zakup")
+NAMES = ("MPN", "Producent", "Sklep", "Link", "Zakup", "Spec")  # rev T2: takze Spec
 
 
 def main():

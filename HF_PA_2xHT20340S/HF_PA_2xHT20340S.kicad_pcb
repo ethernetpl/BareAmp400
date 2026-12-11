@@ -169,6 +169,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -180,6 +181,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -191,10 +193,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/crp12fl4--60r4/rezystory-smd/viking/"
+		(property "Link" "https://www.tme.eu/pl/details/crp12fl4--60r4/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -202,10 +205,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10; min. zamówienie 4000 szt."
+		(property "Zakup" "DO DECYZJI: 60,4 ohm 2512 >= 2 W brak w TME i Mouser 2026-12-11 (TME: min. 4000 szt.). Na stanie: TE CRGP2512F56R 56 ohm 2 W 2512 (Mouser 5238 szt.) = zmiana wartości R4/R5"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -213,6 +217,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -398,6 +403,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -409,6 +415,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -420,10 +427,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony; nie T106-26A/26B"
+		(property "Zakup" "TME: 686 szt. 2026-12-11; nie T106-26A/26B"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -431,6 +439,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -619,7 +628,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -631,7 +640,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -639,10 +648,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -650,10 +660,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -661,10 +672,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -672,6 +684,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -847,7 +860,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1206C103J1GACTU"
+		(property "MPN" "GRM3195C2A103JA01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -855,10 +868,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Producent" "KEMET C1206C103J1GACTU (10nF C0G 100V 5% 1206)"
+		(property "Producent" "Murata GRM3195C2A103JA01D (10nF C0G 100V 5% 1206)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -866,6 +880,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -877,10 +892,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c1206c103j1gactu/kondensatory-mlcc-smd/kemet/"
+		(property "Link" "https://www.tme.eu/pl/details/grm3195c2a103ja01d/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -888,10 +904,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10; alternatywa TDK C3216C0G2A103J115AA (TME C3216C0G2A103JAA), też brak"
+		(property "Zakup" "TME: 385 szt. 2026-12-11 (zamiast KEMET C1206C103J1GACTU, brak)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -899,6 +916,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1074,7 +1092,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -1086,7 +1104,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1094,10 +1112,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1105,10 +1124,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1116,10 +1136,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1127,6 +1148,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1302,7 +1324,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -1314,7 +1336,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1322,10 +1344,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1333,10 +1356,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1344,10 +1368,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1355,6 +1380,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1727,6 +1753,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1738,6 +1765,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1749,6 +1777,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1760,6 +1789,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1771,6 +1801,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1944,6 +1975,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1955,6 +1987,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1966,6 +1999,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1977,6 +2011,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1988,6 +2023,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2161,6 +2197,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2172,6 +2209,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2183,6 +2221,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2194,6 +2233,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2205,6 +2245,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2388,6 +2429,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2399,6 +2441,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2410,6 +2453,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2421,6 +2465,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2432,6 +2477,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2616,6 +2662,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2627,6 +2674,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2638,6 +2686,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2649,6 +2698,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2660,6 +2710,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2825,7 +2876,7 @@
 				)
 			)
 		)
-		(property "MPN" "-"
+		(property "MPN" "PWR220T-20-2200J"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2837,7 +2888,7 @@
 				)
 			)
 		)
-		(property "Producent" "Bourns PWR220T-20-2200F"
+		(property "Producent" "Bourns PWR220T-20-2200J (220 ohm 20 W 5% TO-220)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2845,10 +2896,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "-"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2856,10 +2908,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "-"
+		(property "Link" "https://www.mouser.pl/c/?q=PWR220T-20-2200J"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2867,10 +2920,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "NIE ZNALEZIONO w TME i DigiKey (Mouser nie odpowiadał)"
+		(property "Zakup" "Mouser: 289 szt. 2026-12-11; wersja 1% (2200F) niedostępna; 5% w tłumiku: błąd tłumienia ok. 0,1 dB"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2878,6 +2932,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3087,6 +3142,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3098,6 +3154,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3109,10 +3166,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony; 2 szt. na element"
+		(property "Zakup" "TME: 346 szt. 2026-12-11; 2 szt. na element"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3120,6 +3178,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3361,7 +3420,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -3373,7 +3432,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3381,10 +3440,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3392,10 +3452,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3403,10 +3464,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3414,6 +3476,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3598,6 +3661,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3609,6 +3673,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3620,6 +3685,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3631,6 +3697,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3642,6 +3709,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3817,7 +3885,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -3829,7 +3897,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3837,10 +3905,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3848,10 +3917,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3859,10 +3929,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3870,6 +3941,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4411,7 +4483,7 @@
 				)
 			)
 		)
-		(property "Spec" "rezystor bramkowy, 2x4,7 ohm równolegle; 0,25 W 1206 cienkowarstwowy"
+		(property "Spec" "rezystor bramkowy, 2x4,7 ohm równolegle; min. 0,25 W 1206 (rev T2: grubowarstwowy 0,5 W, cienkowarstwowych brak na stanie)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4423,7 +4495,7 @@
 				)
 			)
 		)
-		(property "MPN" "TFR1206BFG4R70NR"
+		(property "MPN" "ERJ8BQF4R7V"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4431,10 +4503,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Producent" "Littelfuse TFR1206BFG4R70NR (4,7 ohm cienkowarstwowy 0,25 W 1206)"
+		(property "Producent" "Panasonic ERJ8BQF4R7V (4,7 ohm grubowarstwowy 0,5 W 1% 1206)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4442,6 +4515,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4453,10 +4527,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/tfr1206bfg4r70nr/rezystory-smd/littelfuse/"
+		(property "Link" "https://www.tme.eu/pl/details/erj8bqf4r7v/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4464,10 +4539,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10; min. zamówienie 5000 szt."
+		(property "Zakup" "TME: 1087 szt. 2026-12-11; cienkowarstwowych 4,7 ohm 1206 brak na stanie (Littelfuse TFR: min. 5000 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4475,6 +4551,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4658,6 +4735,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4669,6 +4747,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4680,6 +4759,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4691,10 +4771,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "na stanie TME 2026-12-10; UWAGA: obudowa 2512, footprint 2816 (2816 brak w TME)"
+		(property "Zakup" "na stanie TME 2026-12-10; 2512 na polach 2816 pasuje (końcówki 2,5-3,2 mm od środka, pole 1,0-4,0 mm); 2816 brak w TME/Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4702,6 +4783,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5054,7 +5136,7 @@
 				)
 			)
 		)
-		(property "Spec" "rezystor bramkowy, 2x4,7 ohm równolegle; 0,25 W 1206 cienkowarstwowy"
+		(property "Spec" "rezystor bramkowy, 2x4,7 ohm równolegle; min. 0,25 W 1206 (rev T2: grubowarstwowy 0,5 W, cienkowarstwowych brak na stanie)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5066,7 +5148,7 @@
 				)
 			)
 		)
-		(property "MPN" "TFR1206BFG4R70NR"
+		(property "MPN" "ERJ8BQF4R7V"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5074,10 +5156,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Producent" "Littelfuse TFR1206BFG4R70NR (4,7 ohm cienkowarstwowy 0,25 W 1206)"
+		(property "Producent" "Panasonic ERJ8BQF4R7V (4,7 ohm grubowarstwowy 0,5 W 1% 1206)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5085,6 +5168,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5096,10 +5180,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/tfr1206bfg4r70nr/rezystory-smd/littelfuse/"
+		(property "Link" "https://www.tme.eu/pl/details/erj8bqf4r7v/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5107,10 +5192,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10; min. zamówienie 5000 szt."
+		(property "Zakup" "TME: 1087 szt. 2026-12-11; cienkowarstwowych 4,7 ohm 1206 brak na stanie (Littelfuse TFR: min. 5000 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5118,6 +5204,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5293,7 +5380,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5305,7 +5392,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5313,10 +5400,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5324,10 +5412,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5335,10 +5424,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5346,6 +5436,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5521,7 +5612,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5533,7 +5624,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5541,10 +5632,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5552,10 +5644,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5563,10 +5656,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5574,6 +5668,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5759,6 +5854,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5770,6 +5866,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5781,10 +5878,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony; 2 szt. na element"
+		(property "Zakup" "TME: 346 szt. 2026-12-11; 2 szt. na element"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5792,6 +5890,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6106,7 +6205,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6118,7 +6217,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6126,10 +6225,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6137,10 +6237,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6148,10 +6249,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6159,6 +6261,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6344,6 +6447,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6355,6 +6459,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6366,10 +6471,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "TME: 1355 szt. 2026-12-11"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6377,6 +6483,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6829,6 +6936,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6840,6 +6948,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6851,10 +6960,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "TME: 1495 szt. w magazynie zewnętrznym 2026-12-11 (dłuższa dostawa)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6862,6 +6972,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7119,7 +7230,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -7131,7 +7242,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7139,10 +7250,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7150,10 +7262,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7161,10 +7274,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7172,6 +7286,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7347,7 +7462,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -7359,7 +7474,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7367,10 +7482,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7378,10 +7494,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7389,10 +7506,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7400,6 +7518,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7583,6 +7702,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7594,6 +7714,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7605,6 +7726,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7616,6 +7738,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7627,6 +7750,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7802,7 +7926,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -7814,7 +7938,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7822,10 +7946,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7833,10 +7958,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7844,10 +7970,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7855,6 +7982,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8030,7 +8158,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1206C103J1GACTU"
+		(property "MPN" "GRM3195C2A103JA01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8038,10 +8166,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Producent" "KEMET C1206C103J1GACTU (10nF C0G 100V 5% 1206)"
+		(property "Producent" "Murata GRM3195C2A103JA01D (10nF C0G 100V 5% 1206)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8049,6 +8178,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8060,10 +8190,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c1206c103j1gactu/kondensatory-mlcc-smd/kemet/"
+		(property "Link" "https://www.tme.eu/pl/details/grm3195c2a103ja01d/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8071,10 +8202,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10; alternatywa TDK C3216C0G2A103J115AA (TME C3216C0G2A103JAA), też brak"
+		(property "Zakup" "TME: 385 szt. 2026-12-11 (zamiast KEMET C1206C103J1GACTU, brak)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8082,6 +8214,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8267,6 +8400,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8278,6 +8412,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8289,10 +8424,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony; nie T106-26A/26B"
+		(property "Zakup" "TME: 686 szt. 2026-12-11; nie T106-26A/26B"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8300,6 +8436,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8496,6 +8633,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8507,6 +8645,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8518,6 +8657,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8529,10 +8669,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "na stanie TME 2026-12-10; UWAGA: obudowa 2512, footprint 2816 (2816 brak w TME)"
+		(property "Zakup" "na stanie TME 2026-12-10; 2512 na polach 2816 pasuje (końcówki 2,5-3,2 mm od środka, pole 1,0-4,0 mm); 2816 brak w TME/Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8540,6 +8681,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8703,7 +8845,7 @@
 				)
 			)
 		)
-		(property "Spec" "rezystor bramkowy, 2x4,7 ohm równolegle; 0,25 W 1206 cienkowarstwowy"
+		(property "Spec" "rezystor bramkowy, 2x4,7 ohm równolegle; min. 0,25 W 1206 (rev T2: grubowarstwowy 0,5 W, cienkowarstwowych brak na stanie)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8715,7 +8857,7 @@
 				)
 			)
 		)
-		(property "MPN" "TFR1206BFG4R70NR"
+		(property "MPN" "ERJ8BQF4R7V"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8723,10 +8865,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Producent" "Littelfuse TFR1206BFG4R70NR (4,7 ohm cienkowarstwowy 0,25 W 1206)"
+		(property "Producent" "Panasonic ERJ8BQF4R7V (4,7 ohm grubowarstwowy 0,5 W 1% 1206)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8734,6 +8877,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8745,10 +8889,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/tfr1206bfg4r70nr/rezystory-smd/littelfuse/"
+		(property "Link" "https://www.tme.eu/pl/details/erj8bqf4r7v/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8756,10 +8901,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10; min. zamówienie 5000 szt."
+		(property "Zakup" "TME: 1087 szt. 2026-12-11; cienkowarstwowych 4,7 ohm 1206 brak na stanie (Littelfuse TFR: min. 5000 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8767,6 +8913,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8942,7 +9089,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -8954,7 +9101,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8962,10 +9109,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8973,10 +9121,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8984,10 +9133,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8995,6 +9145,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9178,6 +9329,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9189,6 +9341,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9200,6 +9353,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9211,6 +9365,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9222,6 +9377,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9397,7 +9553,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206B103K251CT"
+		(property "MPN" "C1206C103JARACTU"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9405,10 +9561,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Producent" "Walsin 1206B103K251CT (10nF X7R 250V 10% 1206)"
+		(property "Producent" "KEMET C1206C103JARACTU (10nF X7R 250V 5% 1206)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9416,6 +9573,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9427,10 +9585,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/1206b103k251ct/kondensatory-mlcc-smd/walsin/"
+		(property "Link" "https://www.tme.eu/pl/details/c1206c103jaractu/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9438,10 +9597,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10"
+		(property "Zakup" "TME: 464 szt. 2026-12-11 (zamiast Walsin 1206B103K251CT, brak)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9449,6 +9609,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9813,7 +9974,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9825,7 +9986,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9833,10 +9994,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9844,10 +10006,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9855,10 +10018,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9866,6 +10030,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -10029,7 +10194,7 @@
 				)
 			)
 		)
-		(property "MPN" "IRF9520NSPBF-ND"
+		(property "MPN" "IRF9520SPBF"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10053,7 +10218,7 @@
 				)
 			)
 		)
-		(property "Producent" "Infineon IRF9520NSPBF"
+		(property "Producent" "Vishay IRF9520SPBF (P-MOSFET -100V D2PAK)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10061,10 +10226,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "DigiKey"
+		(property "Sklep" "TME"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10072,10 +10238,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.digikey.pl/pl/products/result?keywords=IRF9520NSPBF"
+		(property "Link" "https://www.tme.eu/pl/details/irf9520spbf/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10083,10 +10250,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "WYCOFANY (DigiKey: nieaktualne); brak w TME. Zamiennik Vishay IRF9520SPBF tylko po sprawdzeniu karty (VGS(th), RDS(on))"
+		(property "Zakup" "TME: 441 szt. 2026-12-11; zamiast Infineon IRF9520NSPBF (wycofany). Karta Vishay 91075 s. 1-2: VGS(th) -2,0...-4,0 V (jak IRF9520N), VGS +-20 V, D2PAK G-D(tab)-S jak footprint"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10094,6 +10262,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -10452,6 +10621,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -10463,6 +10633,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -10474,10 +10645,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "TME: 13273 szt. 2026-12-11"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10485,6 +10657,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11009,7 +11182,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -11021,7 +11194,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11029,10 +11202,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11040,10 +11214,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11051,10 +11226,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11062,6 +11238,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11249,6 +11426,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11260,6 +11438,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11271,10 +11450,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony; sprawdź obudowę SOD-123F"
+		(property "Zakup" "TME: 101663 szt. 2026-12-11; sprawdź obudowę SOD-123F"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11282,6 +11462,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11595,7 +11776,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32DR72E104KW01L"
+		(property "MPN" "C1210W104KCRAC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11603,10 +11784,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Producent" "Murata GRM32DR72E104KW01L (100nF X7R 250V 10% 1210)"
+		(property "Producent" "KEMET C1210W104KCRACTU (100nF X7R 500V 10% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11614,6 +11796,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11625,10 +11808,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/grm32dr72e104kw01l/kondensatory-mlcc-smd/murata/"
+		(property "Link" "https://www.tme.eu/pl/details/c1210w104kcrac/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11636,10 +11820,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10"
+		(property "Zakup" "TME: 4409 szt. 2026-12-11 (zamiast Murata 250 V, brak; 500 V = mniejszy spadek C przy 50 V DC)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11647,6 +11832,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11832,6 +12018,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11843,6 +12030,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11854,6 +12042,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11865,6 +12054,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12075,7 +12265,7 @@
 				)
 			)
 		)
-		(property "MPN" "-"
+		(property "MPN" "TBH25P24R0JE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12087,7 +12277,7 @@
 				)
 			)
 		)
-		(property "Producent" "Bourns PWR220T-20-24R0F"
+		(property "Producent" "Ohmite TBH25P24R0JE (24 ohm 25 W 5% TO-220, bezindukcyjny, izolowany tab)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12095,10 +12285,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "-"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12106,10 +12297,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "-"
+		(property "Link" "https://www.mouser.pl/c/?q=TBH25P24R0JE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12117,10 +12309,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "NIE ZNALEZIONO w TME i DigiKey (Mouser nie odpowiadał)"
+		(property "Zakup" "Mouser: 295 szt. 2026-12-11; PWR220T-20-24R0 niedostępny w Mouser/TME/Farnell. Karta TBH: 9,91-10,41 x 14,5-15,0 mm, otwór O3,55-3,95 2,65-3,05 od góry, raster 4,83-5,33: mieści się w oknie PCB przy otworze M3 płyty (zapas >= 0,29 mm)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12128,6 +12321,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12349,6 +12543,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12360,6 +12555,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12371,10 +12567,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "TME: 13273 szt. 2026-12-11"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12382,6 +12579,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12916,6 +13114,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12927,6 +13126,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12938,10 +13138,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "TME: 195 szt. 2026-12-11"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12949,6 +13150,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13186,7 +13388,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -13198,7 +13400,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13206,10 +13408,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13217,10 +13420,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13228,10 +13432,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13239,6 +13444,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13625,6 +13831,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13636,6 +13843,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13647,10 +13855,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "TME: 13273 szt. 2026-12-11"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13658,6 +13867,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14202,6 +14412,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14213,6 +14424,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14224,10 +14436,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "TME: 1495 szt. w magazynie zewnętrznym 2026-12-11 (dłuższa dostawa)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14235,6 +14448,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14493,7 +14707,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-071K8L"
+		(property "MPN" "RK73H2ATTD1801F"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14501,10 +14715,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Producent" "Yageo RC0805FR-071K8L (1,8k 1% 0,125 W 0805)"
+		(property "Producent" "KOA RK73H2ATTD1801F (1,8k 1% 0,25 W 0805)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14512,6 +14727,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14523,10 +14739,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/rc0805fr-071k8l/rezystory-smd/yageo/"
+		(property "Link" "https://www.tme.eu/pl/details/rk73h2attd1801f/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14534,10 +14751,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10; min. zamówienie 100 szt."
+		(property "Zakup" "TME: 24000 szt. 2026-12-11, min. 10 szt. (zamiast Yageo, min. 100)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14545,6 +14763,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14728,6 +14947,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14739,6 +14959,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14750,6 +14971,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14761,6 +14983,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14772,6 +14995,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14947,7 +15171,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -14959,7 +15183,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14967,10 +15191,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14978,10 +15203,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14989,10 +15215,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15000,6 +15227,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15175,7 +15403,7 @@
 				)
 			)
 		)
-		(property "MPN" "-"
+		(property "MPN" "C1210C391KDGACAUTO"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15187,7 +15415,7 @@
 				)
 			)
 		)
-		(property "Producent" "390 pF C0G 1210 >= 500 V"
+		(property "Producent" "KEMET C1210C391KDGACAUTO (390pF C0G 1000V 10% 1210, AEC-Q200)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15195,10 +15423,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "-"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15206,10 +15435,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "-"
+		(property "Link" "https://www.mouser.pl/c/?q=C1210C391KDGACAUTO"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15217,10 +15447,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "NIE ZNALEZIONO: w TME brak 390 pF C0G 1210 >= 500 V (sa tylko 0805/1206/1812); szukaj w Mouser/DigiKey"
+		(property "Zakup" "Mouser: 2556 szt. 2026-12-11; w TME 390 pF C0G 1210 >= 500 V brak"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15228,6 +15459,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15411,6 +15643,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15422,6 +15655,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15433,10 +15667,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/crp12fl4--60r4/rezystory-smd/viking/"
+		(property "Link" "https://www.tme.eu/pl/details/crp12fl4--60r4/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15444,10 +15679,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10; min. zamówienie 4000 szt."
+		(property "Zakup" "DO DECYZJI: 60,4 ohm 2512 >= 2 W brak w TME i Mouser 2026-12-11 (TME: min. 4000 szt.). Na stanie: TE CRGP2512F56R 56 ohm 2 W 2512 (Mouser 5238 szt.) = zmiana wartości R4/R5"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15455,6 +15691,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15640,6 +15877,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15651,6 +15889,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15662,10 +15901,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony; 2 szt. na element"
+		(property "Zakup" "TME: 346 szt. 2026-12-11; 2 szt. na element"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15673,6 +15913,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15975,7 +16216,7 @@
 				)
 			)
 		)
-		(property "Spec" "rezystor bramkowy, 2x4,7 ohm równolegle; 0,25 W 1206 cienkowarstwowy"
+		(property "Spec" "rezystor bramkowy, 2x4,7 ohm równolegle; min. 0,25 W 1206 (rev T2: grubowarstwowy 0,5 W, cienkowarstwowych brak na stanie)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15987,7 +16228,7 @@
 				)
 			)
 		)
-		(property "MPN" "TFR1206BFG4R70NR"
+		(property "MPN" "ERJ8BQF4R7V"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15995,10 +16236,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Producent" "Littelfuse TFR1206BFG4R70NR (4,7 ohm cienkowarstwowy 0,25 W 1206)"
+		(property "Producent" "Panasonic ERJ8BQF4R7V (4,7 ohm grubowarstwowy 0,5 W 1% 1206)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16006,6 +16248,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16017,10 +16260,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/tfr1206bfg4r70nr/rezystory-smd/littelfuse/"
+		(property "Link" "https://www.tme.eu/pl/details/erj8bqf4r7v/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16028,10 +16272,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10; min. zamówienie 5000 szt."
+		(property "Zakup" "TME: 1087 szt. 2026-12-11; cienkowarstwowych 4,7 ohm 1206 brak na stanie (Littelfuse TFR: min. 5000 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16039,6 +16284,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16214,7 +16460,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -16226,7 +16472,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16234,10 +16480,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16245,10 +16492,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16256,10 +16504,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16267,6 +16516,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16442,7 +16692,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32DR72E104KW01L"
+		(property "MPN" "C1210W104KCRAC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16450,10 +16700,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Producent" "Murata GRM32DR72E104KW01L (100nF X7R 250V 10% 1210)"
+		(property "Producent" "KEMET C1210W104KCRACTU (100nF X7R 500V 10% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16461,6 +16712,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16472,10 +16724,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/grm32dr72e104kw01l/kondensatory-mlcc-smd/murata/"
+		(property "Link" "https://www.tme.eu/pl/details/c1210w104kcrac/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16483,10 +16736,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10"
+		(property "Zakup" "TME: 4409 szt. 2026-12-11 (zamiast Murata 250 V, brak; 500 V = mniejszy spadek C przy 50 V DC)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16494,6 +16748,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16669,7 +16924,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206B103K251CT"
+		(property "MPN" "C1206C103JARACTU"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16677,10 +16932,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Producent" "Walsin 1206B103K251CT (10nF X7R 250V 10% 1206)"
+		(property "Producent" "KEMET C1206C103JARACTU (10nF X7R 250V 5% 1206)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16688,6 +16944,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16699,10 +16956,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/1206b103k251ct/kondensatory-mlcc-smd/walsin/"
+		(property "Link" "https://www.tme.eu/pl/details/c1206c103jaractu/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16710,10 +16968,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10"
+		(property "Zakup" "TME: 464 szt. 2026-12-11 (zamiast Walsin 1206B103K251CT, brak)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16721,6 +16980,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17097,6 +17357,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17108,6 +17369,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17119,10 +17381,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony; sprawdź obudowę SOD-123F"
+		(property "Zakup" "TME: 101663 szt. 2026-12-11; sprawdź obudowę SOD-123F"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17130,6 +17393,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17443,7 +17707,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -17455,7 +17719,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17463,10 +17727,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17474,10 +17739,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17485,10 +17751,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17496,6 +17763,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17681,6 +17949,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17692,6 +17961,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17703,10 +17973,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "TME: 21 szt. 2026-12-11"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17714,6 +17985,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17961,7 +18233,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1206C103J1GACTU"
+		(property "MPN" "GRM3195C2A103JA01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17969,10 +18241,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Producent" "KEMET C1206C103J1GACTU (10nF C0G 100V 5% 1206)"
+		(property "Producent" "Murata GRM3195C2A103JA01D (10nF C0G 100V 5% 1206)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17980,6 +18253,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17991,10 +18265,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c1206c103j1gactu/kondensatory-mlcc-smd/kemet/"
+		(property "Link" "https://www.tme.eu/pl/details/grm3195c2a103ja01d/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18002,10 +18277,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10; alternatywa TDK C3216C0G2A103J115AA (TME C3216C0G2A103JAA), też brak"
+		(property "Zakup" "TME: 385 szt. 2026-12-11 (zamiast KEMET C1206C103J1GACTU, brak)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18013,6 +18289,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18198,6 +18475,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18209,6 +18487,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18220,6 +18499,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18231,6 +18511,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18451,7 +18732,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -18463,7 +18744,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18471,10 +18752,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18482,10 +18764,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18493,10 +18776,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18504,6 +18788,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18878,10 +19163,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18889,10 +19175,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/2843000302/ferryty-na-przewod/fair-rite/"
+		(property "Link" "https://www.mouser.pl/c/?q=2843000302"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18900,10 +19187,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 17464 szt. 2026-12-11; w TME 0 szt."
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18911,6 +19199,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -19152,7 +19441,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -19164,7 +19453,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19172,10 +19461,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19183,10 +19473,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19194,10 +19485,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19205,6 +19497,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -19380,7 +19673,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -19392,7 +19685,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19400,10 +19693,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19411,10 +19705,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19422,10 +19717,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19433,6 +19729,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -19620,6 +19917,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -19631,6 +19929,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -19642,10 +19941,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony; sprawdź obudowę SOD-123F"
+		(property "Zakup" "TME: 101663 szt. 2026-12-11; sprawdź obudowę SOD-123F"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19653,6 +19953,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -19974,6 +20275,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -19985,6 +20287,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -19996,6 +20299,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -20007,6 +20311,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -20018,6 +20323,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -20203,6 +20509,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -20214,6 +20521,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -20225,10 +20533,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "TME: 1355 szt. 2026-12-11"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20236,6 +20545,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -20469,7 +20779,7 @@
 				)
 			)
 		)
-		(property "MPN" "-"
+		(property "MPN" "PWR220T-20-2200J"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20481,7 +20791,7 @@
 				)
 			)
 		)
-		(property "Producent" "Bourns PWR220T-20-2200F"
+		(property "Producent" "Bourns PWR220T-20-2200J (220 ohm 20 W 5% TO-220)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20489,10 +20799,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "-"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20500,10 +20811,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "-"
+		(property "Link" "https://www.mouser.pl/c/?q=PWR220T-20-2200J"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20511,10 +20823,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "NIE ZNALEZIONO w TME i DigiKey (Mouser nie odpowiadał)"
+		(property "Zakup" "Mouser: 289 szt. 2026-12-11; wersja 1% (2200F) niedostępna; 5% w tłumiku: błąd tłumienia ok. 0,1 dB"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20522,6 +20835,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -20930,6 +21244,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -20941,6 +21256,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -20952,10 +21268,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "TME: 3243 szt. 2026-12-11"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20963,6 +21280,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -21307,6 +21625,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -21318,6 +21637,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -21329,6 +21649,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -21340,6 +21661,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -21351,6 +21673,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -21526,7 +21849,7 @@
 				)
 			)
 		)
-		(property "MPN" "-"
+		(property "MPN" "C1210C391KDGACAUTO"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -21538,7 +21861,7 @@
 				)
 			)
 		)
-		(property "Producent" "390 pF C0G 1210 >= 500 V"
+		(property "Producent" "KEMET C1210C391KDGACAUTO (390pF C0G 1000V 10% 1210, AEC-Q200)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21546,10 +21869,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "-"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21557,10 +21881,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "-"
+		(property "Link" "https://www.mouser.pl/c/?q=C1210C391KDGACAUTO"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21568,10 +21893,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "NIE ZNALEZIONO: w TME brak 390 pF C0G 1210 >= 500 V (sa tylko 0805/1206/1812); szukaj w Mouser/DigiKey"
+		(property "Zakup" "Mouser: 2556 szt. 2026-12-11; w TME 390 pF C0G 1210 >= 500 V brak"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21579,6 +21905,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -21754,7 +22081,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -21766,7 +22093,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21774,10 +22101,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21785,10 +22113,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21796,10 +22125,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21807,6 +22137,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -22360,7 +22691,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1206C103J1GACTU"
+		(property "MPN" "GRM3195C2A103JA01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22368,10 +22699,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Producent" "KEMET C1206C103J1GACTU (10nF C0G 100V 5% 1206)"
+		(property "Producent" "Murata GRM3195C2A103JA01D (10nF C0G 100V 5% 1206)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22379,6 +22711,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -22390,10 +22723,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c1206c103j1gactu/kondensatory-mlcc-smd/kemet/"
+		(property "Link" "https://www.tme.eu/pl/details/grm3195c2a103ja01d/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22401,10 +22735,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "BRAK na stanie TME 2026-12-10; alternatywa TDK C3216C0G2A103J115AA (TME C3216C0G2A103JAA), też brak"
+		(property "Zakup" "TME: 385 szt. 2026-12-11 (zamiast KEMET C1206C103J1GACTU, brak)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22412,6 +22747,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -22595,6 +22931,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -22606,6 +22943,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -22617,6 +22955,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -22628,6 +22967,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -22639,6 +22979,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -22814,7 +23155,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -22826,7 +23167,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22834,10 +23175,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22845,10 +23187,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22856,10 +23199,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22867,6 +23211,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23042,7 +23387,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103JAA"
+		(property "MPN" "C3225C0G2J103G125AA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -23054,7 +23399,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103J125AA (10nF C0G 630V 1210)"
+		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23062,10 +23407,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23073,10 +23419,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c3225c0g2j103jaa/kondensatory-mlcc-smd/tdk/c3225c0g2j103j125aa/"
+		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23084,10 +23431,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Zakup" "stan nie sprawdzony"
+		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23095,6 +23443,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23279,6 +23628,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23290,6 +23640,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23301,6 +23652,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23312,6 +23664,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23323,6 +23676,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23506,6 +23860,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23517,6 +23872,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23528,6 +23884,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23539,6 +23896,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23550,6 +23908,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23733,6 +24092,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23744,6 +24104,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23755,6 +24116,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23766,6 +24128,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23777,6 +24140,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23960,6 +24324,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23971,6 +24336,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23982,6 +24348,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23993,6 +24360,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -24004,6 +24372,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
