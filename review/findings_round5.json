@@ -1,0 +1,38 @@
+{
+  "round": 5,
+  "stage": "pcb",
+  "verdict": "pass",
+  "summary": "Round 5 PCB review (rev T5) verified that all Round 4 fixes (R4-001 XT60 polarity/D3 orientation, R4-002 R14/C45 relocation and V_BIAS_IN routing, and R4-004 via-in-pad removal on C13/C15/C47/C49/C50) are properly implemented with 0 DRC errors and full netlist parity (186 pins except intentional T4 pins 2/4), leaving three minor layout/DFM/power-neck items.",
+  "findings": [
+    {
+      "id": "R5-001",
+      "severity": "minor",
+      "category": "power",
+      "where": "J4.1 (+50V at 254.90, 59.60) and +50V F.Cu zone (242.0..259.0, 44.0..62.6)",
+      "problem": "The L-shaped +50V copper zone feeding J4.1 narrows to 7.50 mm in its vertical leg and 6.20 mm in its horizontal leg (where GND vias notch the lower edge), resulting in an IPC-2221 steady-state temperature rise above the project's <= 10 K guideline at 20 A DC.",
+      "evidence": "In HF_PA_2xHT20340S.kicad_pcb, Zone '+50V' (outline [(242.0, 44.0), (249.5, 44.0), (249.5, 56.2), (259.0, 56.2), (259.0, 62.6), (242.0, 62.6)]) has a 7.50 mm vertical leg (x = 242.0..249.5) and a 6.40 mm horizontal leg (y = 56.2..62.6) reduced to 6.20 mm across x = 250..256 by Power_50V 0.80 mm clearance around GND vias at (250/252/254/256, 63.60). On 70 um (2 oz) external copper at 20 A DC (BRIEF.md: 10 A per choke branch, 20 A total, target <= 10 K), IPC-2221 gives dT = 14.4 K at 7.50 mm and 19.7 K at 6.20 mm (versus 9.0 K on the 10.0 mm track). All 50 V clearances around J4.1 remain compliant (>= 1.40 mm to nearest GND vias at y = 63.60 and x = 260.30, 2.80 mm to J4.2 GND).",
+      "suggested_fix": "Extend the +50V zone vertical leg rightward to x = 250.40 mm (8.40 mm wide, leaving 0.95 mm clearance to J4.2 left edge at x = 251.35 mm) and shift the row of GND vias at y = 63.60 mm down to y = 65.20 mm so the horizontal leg can expand to y = 55.4..64.0 mm (up to 8.6 mm wide).",
+      "confidence": "high"
+    },
+    {
+      "id": "R5-002",
+      "severity": "minor",
+      "category": "decoupling",
+      "where": "C50.1 (390 pF C0G drain shunt, GND pad at 107.00, 127.475) vs C49.2 (107.00, 87.475)",
+      "problem": "Following manual adjustment of C50 in rev T5, C50.1 has zero GND stitching vias within 3 mm (nearest via is 3.56 mm away), increasing return-path inductance and introducing A/B drain-shunt ground asymmetry relative to C49.2.",
+      "evidence": "Per review/pack/pcb_check.md (section 4) and HF_PA_2xHT20340S.kicad_pcb, C49.2 has 3 GND vias within 3 mm (nearest at 1.24 mm: (107.20, 88.70), (108.80, 88.00), (105.00, 88.00)), whereas C50.1 has 0 GND vias within 3 mm; its nearest GND vias are at (105.410, 130.658) (3.56 mm center-to-center) and (101.956, 129.997) (5.64 mm). Because /D_B (Q2.3, C50.2, and the /D_B zone ending at y = 125.30 mm with 1.5 mm HV_dreny_do_GND clearance) blocks F.Cu GND north toward Q2.2, C50's HF return current must traverse ~3 mm of F.Cu copper before dropping to B.Cu.",
+      "suggested_fix": "Add 2-3 GND vias (0.8/0.4 mm) 0.25-0.40 mm outside C50.1 on the F.Cu GND pour (e.g., at (107.20, 128.70), (105.00, 128.00), and (108.90, 128.40)), keeping >= 2.3 mm edge-to-copper clearance to /D_B (y_max = 125.30 mm) and clear of J8 courtyard (y_min = 129.26 mm).",
+      "confidence": "high"
+    },
+    {
+      "id": "R5-003",
+      "severity": "minor",
+      "category": "layout",
+      "where": "C14.2 (160.475, 55.500), C16.1 (160.475, 140.500), C49.2 (107.000, 87.475)",
+      "problem": "Adjacent GND vias sit only 0.025-0.050 mm from the copper edges of SMD MLCC pads C14.2, C16.1, and C49.2, leaving a solder-mask dam narrower than typical 0.075-0.10 mm fabrication capability.",
+      "evidence": "In HF_PA_2xHT20340S.kicad_pcb, GND vias (0.80 mm pad, 0.40 mm drill, front tenting enabled) at (161.475, 55.500) and (161.475, 140.500) have 0.025 mm pad-edge clearance to C14.2 (x_max = 161.050 mm) and C16.1 (x_max = 161.050 mm), and via (108.800, 88.000) has 0.050 mm pad-edge clearance to C49.2 (x_max = 108.350 mm). If the thin solder-mask sliver peels during fabrication, the via pad edge can wick solder from the MLCC fillet.",
+      "suggested_fix": "Offset the vias at C14.2 and C16.1 by +0.30 mm in X (to x = 161.78 mm) and shift via (108.800, 88.000) at C49.2 by +0.25 mm in X (to x = 109.05 mm) to preserve a >= 0.25-0.30 mm solder-mask dam.",
+      "confidence": "high"
+    }
+  ]
+}
