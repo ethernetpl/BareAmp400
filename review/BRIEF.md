@@ -92,6 +92,23 @@ się w generatorze, a nie ręcznie w pliku `.kicad_sch`.
 - **Rozstaw przelotek zszywających (jeśli masz preferencję):** propozycja Claude'a: siatka 5 mm (λ/20 przy 30 MHz to ok. 250 mm, więc z dużym zapasem).
 - **Montaż:** ręczny (decyzja użytkownika 2026-12-08); pady mocy SMD pełne połączenie, THT GND z thermal relief na F.Cu:
 
+## Etap `pcb`, runda 5 (ostatnia): płytka rev T5 (dla recenzenta)
+Od rundy 4 (płytka rev T1) zmieniono tylko to, co poniżej (opis w `log.md`, sekcje „PCB rev T4” i „PCB rev T5”).
+Sprawdź, czy poprawki są poprawne i czy nie wprowadziły nowych błędów; uwag z rundy 4 nie powtarzaj.
+- **R4-001 przyjęta (rev T5):** polaryzacja XT60 sprawdzona przez użytkownika na próbce: **+ = gniazdo prostokątne,
+  − = gniazdo ze ściętymi narożnikami**. Footprint `AMASS_XT60PT-M`: pad 1 (+) na lokalnym y = +3,6, pad 2 (−) na −3,6,
+  znaki sitodruku zamienione. J4: pad 1 (+50V) na (254,9; 59,6), pad 2 (GND) na (254,9; 52,4); strefa +50V F.Cu
+  w kształcie L (242–249,5 × 44–56,2 oraz 242–259 × 56,2–62,6) od ścieżki 10 mm do J4.1. J3: pad 1 (Net-(D3-A)) na
+  (52,76; 139,4), pad 2 (GND) na (52,76; 146,6); D3 obrócona o 180°. Nowe przelotki GND przy J4.2 i J3.2.
+  Do oceny: szyjka strefy +50V przy J4 (ok. 6–7,5 mm szerokości przy 20 A) i odstępy 50 V wokół J4.
+- **R4-002 przyjęta (rev T4):** R14/C45 przeniesione na (102,6; 141,5/143,5), 6,5 mm od courtyardu J6 (więcej się
+  nie da: V_BIAS_IN przechodzi szczeliną 2,15 mm między bramką a tabem Q3). V_BIAS_IN nową ścieżką do źródła Q3.
+- **R4-003 przyjęta informacyjnie:** bez zmian na płytce (dobór śrub/podkładek przy montażu).
+- **R4-004 przyjęta (rev T4):** przelotki GND wyjęte z padów C13/C15/C47/C49/C50; użytkownik ręcznie poprawił
+  przelotki przy C50. Przelotki w dużych padach Q1/Q2 (źródła), R1/R3 (taby), J1, T1 zostają celowo
+  (zamówienie: przelotki zalane i zakryte albo montaż ręczny) – nie zgłaszaj ich ponownie.
+- `pcb_check.md` = raport skryptu dla rev T5 (OK 17, UWAGA 7, BŁĄD 0; fałszywy alarm +50V 0,25 mm jak niżej).
+
 ## Etap `pcb`, runda 4: płytka rev T1 po poprawkach użytkownika (dla recenzenta)
 - Oceniasz płytkę w obecnym stanie (rev T1). `HANDOFF.md` opisuje stan z przekazania (rev P); zmiany Q–T1 są w
   `project_notes.md` (początek pliku i sekcje Rev. Q, R) oraz na końcu `log.md`. Przy sprzeczności decyduje ten BRIEF.
