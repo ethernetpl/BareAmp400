@@ -60,3 +60,10 @@ STAN (2026-12-09, rev R - +12 V przez XT60, PTT przez jack 3,5 mm):
                           jack 3,5 mm stereo SMD, 1 A / 12 V DC; korpus 6 x 14,5 x 5, nos O5 dl. 2,5; piny 1 = sleeve, 2 = tip,
                           3 = ring (SJ-3523: bez pinu 4). Pola z biblioteki KiCad Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal,
                           zgodne z "Recommended PCB Layout" karty (obrot 180 st.).
+
+STAN (2026-12-11, rev T2 - zamienniki czesci niedostepnych):
+  OK  Vishay_IRF9520SPBF.pdf          (Vishay 91075, S11-1050 Rev. C) -> Q3: VGS(th) -2,0...-4,0 V, VGS +-20 V, D2PAK G-D(tab)-S
+  OK  Murata_GRM3195C2A103JA01D.pdf   (karta czesci Murata) -> C1-C4 10 nF C0G 100 V 1206
+  BRAK (serwery blokuja pobieranie skryptem; ogladane tylko w przegladarce): KEMET C1210W104KCRACTU (C1034 HV ArcShield),
+       KEMET C1206C103JARACTU, TDK C3225C0G2J103G125AA, KEMET C1210C391KDGACAUTO (C1080), Ohmite TBH25 (wymiary s. 2
+       sprawdzone w przegladarce), Panasonic ERJ8BQ, KOA RK73H, TE CRGP2512.
