@@ -490,3 +490,9 @@ Użytkownik sprawdził próbkę: Gemini miał rację (+ = gniazdo prostokątne, 
 Runda 5 | R5-001 | minor | przyjęta (do wykonania po zgodzie użytkownika) | Szyjka strefy +50V do J4.1: 7,5 mm (pion) i 6,2 mm (poziom, wcięcia od przelotek GND y = 63,6); IPC-2221 ΔT ok. 14–20 K przy 20 A na odcinku kilku mm (wobec 9 K na ścieżce 10 mm). Odcinek krótki, nad płytą Cu, ale tanio poprawić: poszerzyć pion do x = 250,4 i przesunąć rząd przelotek GND z y = 63,6 niżej, poziom do ok. 8 mm.
 Runda 5 | R5-002 | minor | do użytkownika | C50.1 bez przelotek GND w promieniu 3 mm (najbliższa 3,56 mm) po ręcznej zmianie użytkownika (commit c405d57: usunięte przelotki (107,2; 128,7), (108,8; 128), (104; 128)); C49.2 ma 3. Asymetria masy kondensatorów drenowych A/B. Zapytać, dlaczego usunięte; jeśli bez powodu – przywrócić 2–3 przelotki poza padem jak przy C49.
 Runda 5 | R5-003 | minor | przyjęta (tania) | Przelotki GND 0,025–0,05 mm od krawędzi padów C14.2, C16.1 (161,475; 55,5 / 140,5) i C49.2 (108,8; 88) – stan sprzed rev T4. Przesunąć o +0,3 mm w x (161,78) i +0,25 mm (109,05), grobla maski ≥ 0,25 mm.
+
+## PCB rev T6 (2026-12-11, zgoda użytkownika, `tools/rev_t6_fixes.py`): uwagi rundy 5 wdrożone
+- R5-001: strefa +50V do J4.1: pion 242–250,4, poziom 55,4–64,0 (wcześniej 242–249,5 / 56,2–62,6); rząd przelotek GND (248–256; 63,6) → y = 65,2.
+- R5-002: użytkownik usunął przelotki przy C50 bez powodu; przywrócone (104; 128), (105; 128), (107,2; 128,7), (109,05; 128) – układ jak przy C49. pcb_check: C49.2 i C50.1 po 3 przelotki w 3 mm, najbliższa 1,2 mm (symetria).
+- R5-003: przelotki (161,475 → 161,78; 55,5 i 140,5) przy C14.2/C16.1 i (108,8 → 109,05; 88) przy C49.2, odcinki dociągnięte.
+- DRC: 0 naruszeń, 0 niepołączonych, parity tylko T4. pcb_check_rev_T6.md: OK 17, UWAGA 7, BŁĄD 0.
