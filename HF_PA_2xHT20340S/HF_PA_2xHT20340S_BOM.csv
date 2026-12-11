@@ -29,7 +29,7 @@ Q3;1;IRF9520NS;Package_TO_SOT_SMD:TO-263-2;"rev L: P-MOSFET D2PAK (karta s. 8: 1
 R1;1;220;HF_PA:TO-220-2_Cutout;"20 W, TO-220 grubowarstwowy bezindukcyjny, na radiator; P=4,5 W przy 20 W";PWR220T-20-2200J;TAK
 R2;1;24;HF_PA:TO-220-2_Cutout;"20 W, TO-220 bezindukcyjny, na radiator; P=5,7 W przy 20 W";TBH25P24R0JE;TAK
 R3;1;220;HF_PA:TO-220-2_Cutout;"20 W, TO-220 bezindukcyjny, na radiator; P=1,8 W przy 20 W";PWR220T-20-2200J;TAK
-R4, R5;2;60;Resistor_SMD:R_2512_6332Metric;2 W 2512 grubowarstwowy (w szeregu E96: 60,4 ohm);CRP12FL4--60R4;TAK
+R4, R5;2;56;Resistor_SMD:R_2512_6332Metric;"2 W 2512 grubowarstwowy (rev T3: 56 ohm zamiast 60,4 ohm, decyzja użytkownika 2026-12-11; napięcie bramek -0,14 dB)";CRGP2512F56R;TAK
 R6, R7;2;10;Resistor_SMD:R_2816_7142Metric;3 W 2816 grubowarstwowy;SP123WJ0100T2E;TAK
 R8, R9;2;1k;Resistor_SMD:R_0805_2012Metric;"0,125 W 0805; izolacja RF zasilania bias";RC0805FR-071K;TAK
 R10, R11, R12, R13;4;4.7;Resistor_SMD:R_1206_3216Metric;"rezystor bramkowy, 2x4,7 ohm równolegle; min. 0,25 W 1206 (rev T2: grubowarstwowy 0,5 W, cienkowarstwowych brak na stanie)";ERJ8BQF4R7V;TAK

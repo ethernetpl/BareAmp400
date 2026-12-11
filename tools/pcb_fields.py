@@ -17,10 +17,12 @@ def main():
     net, pcb = sys.argv[1:3]
     root = ET.parse(net).getroot()
     data = {}
+    val = {}  # rev T3: takze wartosc (pole Value)
     for c in root.find("components").findall("comp"):
         fl = c.find("fields")
         f = {x.get("name"): (x.text or "") for x in (fl if fl is not None else [])}
         data[c.get("ref")] = {k: f.get(k, "") for k in NAMES}
+        val[c.get("ref")] = (c.findtext("value") or "")
     b = pcbnew.LoadBoard(pcb)
     n_set = 0
     missing = []
@@ -31,6 +33,9 @@ def main():
             if not ref.startswith("H"):
                 missing.append(ref)
             continue
+        if val.get(ref) and fp.GetValue() != val[ref]:
+            fp.SetValue(val[ref])
+            n_set += 1
         for k, v in d.items():
             new = not fp.HasField(k)
             if new or fp.GetFieldText(k) != v:

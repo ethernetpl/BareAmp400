@@ -464,3 +464,9 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
   60,4 Ω 3 W (obudowa odwrócona 1225), Knowles 390 pF 630 V (obudowa 1111, zakończenie Ag).
 - Do użytkownika: R4/R5 60,4 Ω ≥ 2 W 2512 brak na stanie (TME, Mouser); na stanie TE CRGP2512F56R 56 Ω 2 W = zmiana wartości.
   RG316-25 nieszukany. Karty nowych części nie są zapisane w review/datasheets/ (pobieranie wymaga zgody).
+
+## 2026-12-11 rev T3: R4/R5 56 Ω (decyzja użytkownika)
+- Obliczenie wpływu 60,4 → 56 Ω (README rev T3): napięcie bramek −0,14 dB, VGS szczyt −0,1 V, moc R4/R5 +4 %, WFS bez zmian.
+- Zgłoszone użytkownikowi przy okazji: na 1,8 MHz szczyt VGS przy 15 W ok. 9,7 V, przy 20 W > 10 V (reaktancja C3/C4 10 nF).
+- gen ERRORS 0, filecheck identical True, ERC 0; `tools/pcb_fields.py` synchronizuje teraz też Value; DRC 0/0, parity 2 T4,
+  geometria PCB bez zmian. Arkusz xlsx: przebudowa po zamknięciu pliku przez użytkownika (był otwarty).

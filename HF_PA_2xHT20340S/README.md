@@ -1,4 +1,4 @@
-# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. T2)
+# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. T3)
 
 Schemat w KiCad 10, wierne odwzorowanie odręcznego szkicu. Jedyny dodatek względem szkicu to
 rezystory bramkowe 2×4,7 Ω równolegle przy każdej bramce (R10‖R11, R12‖R13).
@@ -26,6 +26,13 @@ Rev. T1 (2026-12-10): tylko pola zakupowe, bez zmian elektrycznych (netlista ide
   `BOM/HF_PA_2xHT20340S_zakupy.xlsx` z `tools/make_bom_xlsx.py`.
 * Do decyzji: IRF9520NSPBF (Q3) wycofany; PWR220T-20 (R1–R3) nie znaleziony w TME/DigiKey; 390 pF C0G 1210 ≥ 500 V
   (C49/C50) brak w TME; 10 Ω 3 W tylko w 2512 (footprint 2816); C1–C4, C13–C16, R4/R5, R10–R13, R20 brak na stanie TME.
+Rev. T3 (2026-12-11, decyzja użytkownika): R4/R5 60,4 Ω → **56 Ω** (TE CRGP2512F56R, 2 W 2512, Mouser), bo 60,4 Ω ≥ 2 W
+nie ma na stanie. Obliczenie (tłumik + T1 4:1 + R4‖R5 ‖ C3–R6–R7–C4, bez Ciss): obciążenie bramek 12,1 → 11,7 Ω,
+napięcie bramek −0,14 dB, szczyt VGS przy 15 W o ok. 0,1 V niższy (14 MHz: 9,0 → 8,9 V), moc w R4/R5 +4 % (15 W, 1,8 MHz:
+1,53 → 1,60 W = 80 % z 2 W), WFS wejścia bez zmian (≤ 1,19). Netlista bez zmian; PCB: wartość i pola przez
+`tools/pcb_fields.py` (teraz także Value), DRC 0, geometria bez zmian. Uwaga przy okazji: na 1,8 MHz reaktancja C3/C4
+podnosi szczyt VGS (15 W: ok. 9,7 V; 20 W: ok. 10,7 V > +10 V), więc na 160 m sterowanie trzymać ok. 12 W.
+
 Rev. T2 (2026-12-11): zamienniki części niedostępnych, stany sprawdzone w przeglądarce (TME, gdy brak: Mouser). Bez zmian
 elektrycznych w netliście (identical True, ERC 0, DRC 0, geometria PCB bez zmian; pola zakupowe i Spec R10–R13 na PCB
 przez `tools/pcb_fields.py`).
@@ -36,7 +43,7 @@ przez `tools/pcb_fields.py`).
   14,5–15,0 mm, otwór 2,65–3,05 mm od góry; przy otworze w osi śruby płyty Cu mieści się w oknie PCB (zapas ≥ 0,29 mm).
 * R10–R13 Panasonic ERJ8BQF4R7V (grubowarstwowy 0,5 W; cienkowarstwowych brak na stanie), R20 KOA RK73H2ATTD1801F.
 * R6/R7: 2512 3 W (Royal Ohm) na polach 2816 – końcówki 2512 (2,5–3,2 mm od środka) leżą w polu 2816 (1,0–4,0 mm).
-* **Do decyzji:** R4/R5 60,4 Ω ≥ 2 W 2512 – brak w TME i Mouser; na stanie TE CRGP2512F56R 56 Ω 2 W (zmiana wartości).
+* R4/R5: rozstrzygnięte w rev T3 (56 Ω).
 * Arkusz `BOM/HF_PA_2xHT20340S_zakupy.xlsx` przebudowany; iBOM (BOM/ibom.html) do odświeżenia przez użytkownika.
 Wersja A (`HF_PA_600W`: 1:9, bifilar, AO3401A, opcje z Forte) nie jest już aktualna.
 Rev. C względem rev. B: kondensatory przy trymerach (C46, C47) mają 10 nF zamiast 100 nF.

@@ -7,7 +7,7 @@
 	(title_block
 		(title "Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)")
 		(date "2026-12-11")
-		(rev "T2")
+		(rev "T3")
 		(company "")
 		(comment 1 "Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm")
 		(comment 2 "Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)")
@@ -6742,7 +6742,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "60"
+		(property "Value" "56"
 			(at 89.662 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6786,7 +6786,7 @@
 				)
 			)
 		)
-		(property "Spec" "2 W 2512 grubowarstwowy (w szeregu E96: 60,4 ohm)"
+		(property "Spec" "2 W 2512 grubowarstwowy (rev T3: 56 ohm zamiast 60,4 ohm, decyzja użytkownika 2026-12-11; napięcie bramek -0,14 dB)"
 			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6797,7 +6797,7 @@
 				)
 			)
 		)
-		(property "MPN" "CRP12FL4--60R4"
+		(property "MPN" "CRGP2512F56R"
 			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6808,7 +6808,7 @@
 				)
 			)
 		)
-		(property "Producent" "Viking CRP12FL4--60R4 (60,4 ohm 3,5 W 1% 2512)"
+		(property "Producent" "TE Connectivity CRGP2512F56R (56 ohm 2 W 1% 2512)"
 			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6819,7 +6819,7 @@
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6830,7 +6830,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/crp12fl4--60r4/"
+		(property "Link" "https://www.mouser.pl/c/?q=CRGP2512F56R"
 			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6841,7 +6841,7 @@
 				)
 			)
 		)
-		(property "Zakup" "DO DECYZJI: 60,4 ohm 2512 >= 2 W brak w TME i Mouser 2026-12-11 (TME: min. 4000 szt.). Na stanie: TE CRGP2512F56R 56 ohm 2 W 2512 (Mouser 5238 szt.) = zmiana wartości R4/R5"
+		(property "Zakup" "Mouser: 5238 szt. 2026-12-11; 60,4 ohm 2512 >= 2 W brak na stanie (TME, Mouser) -> 56 ohm, decyzja użytkownika 2026-12-11"
 			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6888,7 +6888,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "60"
+		(property "Value" "56"
 			(at 98.552 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6932,7 +6932,7 @@
 				)
 			)
 		)
-		(property "Spec" "2 W 2512 grubowarstwowy (w szeregu E96: 60,4 ohm)"
+		(property "Spec" "2 W 2512 grubowarstwowy (rev T3: 56 ohm zamiast 60,4 ohm, decyzja użytkownika 2026-12-11; napięcie bramek -0,14 dB)"
 			(at 96.52 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6943,7 +6943,7 @@
 				)
 			)
 		)
-		(property "MPN" "CRP12FL4--60R4"
+		(property "MPN" "CRGP2512F56R"
 			(at 96.52 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6954,7 +6954,7 @@
 				)
 			)
 		)
-		(property "Producent" "Viking CRP12FL4--60R4 (60,4 ohm 3,5 W 1% 2512)"
+		(property "Producent" "TE Connectivity CRGP2512F56R (56 ohm 2 W 1% 2512)"
 			(at 96.52 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6965,7 +6965,7 @@
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 96.52 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6976,7 +6976,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/crp12fl4--60r4/"
+		(property "Link" "https://www.mouser.pl/c/?q=CRGP2512F56R"
 			(at 96.52 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6987,7 +6987,7 @@
 				)
 			)
 		)
-		(property "Zakup" "DO DECYZJI: 60,4 ohm 2512 >= 2 W brak w TME i Mouser 2026-12-11 (TME: min. 4000 szt.). Na stanie: TE CRGP2512F56R 56 ohm 2 W 2512 (Mouser 5238 szt.) = zmiana wartości R4/R5"
+		(property "Zakup" "Mouser: 5238 szt. 2026-12-11; 60,4 ohm 2512 >= 2 W brak na stanie (TME, Mouser) -> 56 ohm, decyzja użytkownika 2026-12-11"
 			(at 96.52 96.52 0)
 			(hide yes)
 			(show_name no)

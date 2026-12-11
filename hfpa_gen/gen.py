@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-11', rev='T2',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-11', rev='T3',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -98,8 +98,8 @@ s.text('R1-R3: TO-220 na radiatorze\n(ok. 12 W strat przy 20 W)', 3, 42, 1.1)
 # ======================================================================= GATE NETWORK
 s.wire(T1.p('3'), (29 * U, YA * U))
 s.wire(T1.p('4'), (29 * U, YB * U))
-R4 = s.part('R', 'R?', '60', 31.5, 38, fp=FP_2512, Spec='2 W 2512 grubowarstwowy (w szeregu E96: 60,4 ohm)')
-R5 = s.part('R', 'R?', '60', 35, 38, fp=FP_2512, Spec='2 W 2512 grubowarstwowy (w szeregu E96: 60,4 ohm)')
+R4 = s.part('R', 'R?', '56', 31.5, 38, fp=FP_2512, Spec='2 W 2512 grubowarstwowy (rev T3: 56 ohm zamiast 60,4 ohm, decyzja użytkownika 2026-12-11; napięcie bramek -0,14 dB)')
+R5 = s.part('R', 'R?', '56', 35, 38, fp=FP_2512, Spec='2 W 2512 grubowarstwowy (rev T3: 56 ohm zamiast 60,4 ohm, decyzja użytkownika 2026-12-11; napięcie bramek -0,14 dB)')
 for p in (R4, R5):
     s.wire((p.p('1')[0], YA * U), p.p('1'))
     s.wire(p.p('2'), (p.p('2')[0], YB * U))
@@ -441,9 +441,8 @@ BUY = [
     ('R2', 'TBH25P24R0JE', 'Mouser', 'Ohmite TBH25P24R0JE (24 ohm 25 W 5% TO-220, bezindukcyjny, izolowany tab)', _M + 'TBH25P24R0JE',
      'Mouser: 295 szt.' + _D + '; PWR220T-20-24R0 niedostępny w Mouser/TME/Farnell. Karta TBH: 9,91-10,41 x 14,5-15,0 mm, '
      'otwór O3,55-3,95 2,65-3,05 od góry, raster 4,83-5,33: mieści się w oknie PCB przy otworze M3 płyty (zapas >= 0,29 mm)'),
-    ('R4 R5', 'CRP12FL4--60R4', 'TME', 'Viking CRP12FL4--60R4 (60,4 ohm 3,5 W 1% 2512)', _tme('CRP12FL4--60R4'),
-     'DO DECYZJI: 60,4 ohm 2512 >= 2 W brak w TME i Mouser' + _D + ' (TME: min. 4000 szt.). Na stanie: TE CRGP2512F56R '
-     '56 ohm 2 W 2512 (Mouser 5238 szt.) = zmiana wartości R4/R5'),
+    ('R4 R5', 'CRGP2512F56R', 'Mouser', 'TE Connectivity CRGP2512F56R (56 ohm 2 W 1% 2512)', _M + 'CRGP2512F56R',
+     'Mouser: 5238 szt.' + _D + '; 60,4 ohm 2512 >= 2 W brak na stanie (TME, Mouser) -> 56 ohm, decyzja użytkownika 2026-12-11'),
     ('R6 R7', 'SP123WJ0100T2E', 'TME', 'Royal Ohm SP123WJ0100T2E (10 ohm 3 W 5% 2512)', _T + 'sp123wj0100t2e/rezystory-smd/royalohm/',
      'na stanie TME 2026-12-10; 2512 na polach 2816 pasuje (końcówki 2,5-3,2 mm od środka, pole 1,0-4,0 mm); 2816 brak w TME/Mouser'),
     ('R8 R9 R15', 'RC0805FR-071K', 'TME', 'Yageo RC0805FR-071KL (1k 1% 0,125 W 0805)', _T + 'rc0805fr-071k/rezystory-smd/yageo/rc0805fr-071kl/',
