@@ -132,7 +132,7 @@ def main():
 
     wl = wb.create_sheet("Legenda")
     for line in [
-        "HF_PA_2xHT20340S rev T2 – arkusz zakupowy (tools/make_bom_xlsx.py z pól schematu; źródło: tabela BUY w hfpa_gen/gen.py).",
+        "HF_PA_2xHT20340S rev T3 – arkusz zakupowy (tools/make_bom_xlsx.py z pól schematu; źródło: tabela BUY w hfpa_gen/gen.py).",
         "MPN = numer zamówieniowy sklepu (symbol TME; gdy części nie ma na stanie w TME – numer producenta w Mouser). Producent / część = "
         "producent i jego numer części z parametrami.",
         "Linki: TME – strona produktu; Mouser – wyszukiwanie po numerze (otwiera stronę produktu). Stany sprawdzone w "
