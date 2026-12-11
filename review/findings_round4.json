@@ -1,0 +1,48 @@
+{
+  "round": 4,
+  "stage": "pcb",
+  "verdict": "fail",
+  "summary": "PCB review (rev T1) verified netlist parity, track widths, high-voltage/RF clearances, and component footprints against datasheets in review/datasheets/. ERC/DRC show 0 violations (ignoring the two intentional T4 pin 2/4 parity warnings and silkscreen warnings), and the 186-pin netlist matches the PCB with no unexpected discrepancies. However, PCB release is blocked by a critical polarity reversal on both XT60 power connectors (J4 +50V and J3 +12V) relative to the Amass XT60PT-M datasheet, plus a physical mating obstruction on J6 where R14 and C45 block PHR-2 plug insertion. Two additional minor mechanical and DFM issues (tight fastener/wire clearances at J7/H13 and H2/H3, and open via-in-pad on SMD 1210 MLCCs C15, C49, and C50) should also be resolved.",
+  "findings": [
+    {
+      "id": "R4-001",
+      "severity": "blocker",
+      "category": "footprint",
+      "where": "J4 (HF_PA:AMASS_XT60PT-M at 261.65, 56.00, rot 0), J3 (HF_PA:AMASS_XT60PT-M at 46.01, 143.00, rot 180), footprint AMASS_XT60PT-M pads 1/2 and F.SilkS +/- markers",
+      "problem": "Electrical polarity (+ vs -) is reversed on both XT60 power connectors J4 (+50V/GND) and J3 (+12V/GND) compared to the physical Amass XT60PT-M connector housing, and the F.SilkS '+' and '-' labels follow the swapped pads rather than the real connector.",
+      "evidence": "Per review/datasheets/Amass_XT60PT-M.pdf (p. 1 CAD drawing in first-angle projection): looking into the mating pins with the PCB-mounting face (2-0.50*1.60 locating pegs) at the bottom, the square '+' cavity is on the left (matching the '+' embossed on that side wall) and the 45-degree chamfered '-' cavity is on the right. On HF_PA_2xHT20340S.kicad_pcb: (1) J4 (rot 0, mating face toward +x) maps pad 1 (+50V) to (254.90, 52.40) (right side when facing the pins = physically chamfered '-' cavity) and pad 2 (GND) to (254.90, 59.60) (left side = physically square '+' cavity); (2) J3 (rot 180, mating face toward -x) maps pad 1 (Net-(D3-A) -> D3 anode -> +12V) to (52.76, 146.60) (right side when facing the pins = physically chamfered '-' cavity) and pad 2 (GND) to (52.76, 139.40) (left side = physically square '+' cavity). Mating any standard XT60 female cable applies -50 V directly across +50V/GND (no reverse-polarity protection on +50V, destroying C48 and forward-biasing Q1/Q2 body diodes) and -12 V to J3 (blocked by D3).",
+      "suggested_fix": "Swap the local Y coordinates (+/-3.60 mm) and F.SilkS '+'/'-' labels of pad 1 and pad 2 inside HF_PA:AMASS_XT60PT-M so pad 1 (+) aligns with the square '+' cavity (for rot 0 facing +x: pad 1 at local y = +3.60 mm / J4 y = 59.60 mm, pad 2 at local y = -3.60 mm / J4 y = 52.40 mm; correspondingly J3.1 at y = 139.40 mm and J3.2 at y = 146.60 mm). Re-route Zone 2 (+50V), J4 GND pour/vias, and J3 +12V/GND connections to match, and verify polarity physically with a mated female XT60 plug and multimeter before power-up.",
+      "confidence": "high"
+    },
+    {
+      "id": "R4-002",
+      "severity": "major",
+      "category": "mechanical",
+      "where": "J6 (JST_PH_S2B-PH-SM4-TB at 89.175, 142.027, rot 90), R14 (98.337, 141.246), C45 (98.374, 144.240)",
+      "problem": "Mating insertion of the PHR-2 plug into horizontal side-entry header J6 is physically blocked by R14 and C45 sitting directly in front of the connector opening.",
+      "evidence": "J6 (rot 90, body span y = 138.08..145.98 mm) opens toward +x with its F.Fab mating edge at x = 93.69 mm. Directly ahead sit R14 (pad 1 left edge at x = 96.91 mm, y = 141.25 mm) and C45 (pad 2 left edge at x = 96.92 mm, y = 144.24 mm), leaving only 3.22-3.24 mm from the header mouth to the SMD pads (~3.65 mm to the component bodies). Per review/datasheets/JST_ePH.pdf (pp. 2 and 4, Side entry type SMT assembly drawing), the S2B-PH-SM4-TB header is 6.0 mm deep and the mated assembly with PHR-2 seated measures 9.6 mm from the header rear wall (~3.6 mm plug protrusion beyond the header front edge), before adding AWG #30-#24 wire exit (OD 0.8-1.5 mm) and bend radius. The PHR-2 rear face reaches x ~ 97.29 mm, overlapping R14/C45 solder pads (x = 96.91 mm) and colliding with both parts with zero wire-exit clearance.",
+      "suggested_fix": "Move R14 and C45 out of J6's mating corridor (for example, nearer Q3.G around x = 100-104 mm, y = 146-149 mm), or relocate/reorient J6 with at least 8-10 mm of unobstructed board keepout in front of the header mouth for PHR-2 insertion, gripping, and wire bend radius.",
+      "confidence": "high"
+    },
+    {
+      "id": "R4-003",
+      "severity": "minor",
+      "category": "mechanical",
+      "where": "J7 (243.84, 139.70) vs H13 (259.08, 137.16), H2 (264.00, 44.00) vs J4 (261.65, 56.00), H3 (44.74, 154.94) vs J3 (46.01, 143.00)",
+      "problem": "Tight mechanical clearances around mounting holes H13, H2, and H3 restrict M3 fastener/washer selection and leave minimal wire-bend space exiting J7.",
+      "evidence": "J7 (rot 90, F.Fab mouth at x = 248.35 mm, y = 135.75..143.65 mm) faces H13 (3.2 mm drill, 6.4 mm GND pad left edge at x = 255.88 mm, y = 133.96..140.36 mm). Subtracting the ~3.6 mm mated PHR-2 protrusion (JST_ePH.pdf pp. 2, 4) places the plug rear at x ~ 251.95 mm, leaving 3.93 mm to H13's copper pad edge (~4.3 mm to an M3 5.6 mm head, ~3.6 mm to an M3 7.0 mm washer) for the exiting wires. Additionally, H2 center is 4.25 mm from J4's housing (y = 48.25 mm) and its 6.4 mm pad is 0.80 mm from Edge.Cuts; H3 center is 4.19 mm from J3's housing (y = 150.75 mm), leaving <0.8 mm between a 7.0 mm M3 DIN 125 washer and the XT60 housings.",
+      "suggested_fix": "Shift J7 (or H13) to provide >= 8-10 mm clearance in front of J7's mouth for wire exit, and specify narrow M3 DIN 912 socket-head cap screws (5.5 mm head diameter, no wide washers) at H2, H3, and H4 unless those holes are shifted 1-2 mm away from J3/J4 and the board perimeter.",
+      "confidence": "high"
+    },
+    {
+      "id": "R4-004",
+      "severity": "minor",
+      "category": "dfm",
+      "where": "C15.1 (154.475, 140.50), C49.2 (107.00, 87.475), C50.1 (107.00, 127.475) (all C_1210_3225Metric, GND)",
+      "problem": "Open, un-tented 0.4 mm drill (0.8 mm pad) GND vias are placed inside or intersecting reflow SMD 1210 MLCC solder pads (F.Mask and F.Paste active).",
+      "evidence": "In HF_PA_2xHT20340S.kicad_pcb, C15.1 (pad span x = 153.90..155.05, y = 139.15..141.85 mm) contains an open GND via at (154.975, 141.366), while C49.2 (y = 86.90..88.05 mm) and C50.1 (y = 126.90..128.05 mm) intersect GND vias at (107.20, 88.00) and (107.20, 128.00). On a standard 2-layer PCB without plugged/capped via-in-pad (VIPPO), open vias inside 1.15 mm-wide MLCC pads wick solder into the barrel during reflow, risking dry joints, voids, or component skew/tombstoning on C49/C50 RF drain-shunt capacitors.",
+      "suggested_fix": "Offset these GND vias 0.3-0.5 mm outside the F.Mask pad opening with a solder-mask dam intact, tied back via a short, wide (1.5-2.0 mm) copper stub to maintain low ground inductance without solder wicking.",
+      "confidence": "high"
+    }
+  ]
+}
