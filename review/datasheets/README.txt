@@ -52,7 +52,7 @@ STAN (2026-12-09, rev Q - zasilanie 50 V przez XT60):
                           gniazdo XT60 meskie SMD poziome; 45 A ciagle / 60 A chwilowo, 500 V DC, 0,5 mOhm; korpus 22,7 x 15,5 x 8,4;
                           styki co 7,2; zatrzaski 2 x 0,5 x 1,6 mm, wystaja 1,5 mm, rozstaw 13,4, 10,35 od czola.
                           UWAGA: karta NIE podaje land patternu - pola lutownicze zmierzone ze skali rysunku (sprawdzic z probka).
-                          Polaryzacja (decyzja uzytkownika): + = styk przy scietych naroznikach (patrzac na czolo, plytka na dole: prawy).
+                          Polaryzacja (rev T5, sprawdzona na probce): + = gniazdo prostokatne (patrzac na czolo, plytka na dole: lewe), - = sciete narozniki.
 
 STAN (2026-12-09, rev R - +12 V przez XT60, PTT przez jack 3,5 mm):
   OK  Amass_XT60PT-M.pdf  -> takze J3 (+12V), ta sama karta co J4.

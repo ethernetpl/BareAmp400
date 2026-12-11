@@ -196,7 +196,8 @@ s.text('ZASILANIE DRENÓW: wspólne +50 V\n(osobne dławiki „A” / „B”)',
 
 # power entry
 # rev Q: jedno gniazdo SMD XT60PT-M (AMASS, karta V1.2 w review/datasheets/) zamiast zaciskow M5 J4/J5.
-# Pin 1 (+) = styk przy scietych naroznikach obudowy (patrzac na czolo, plytka na dole: prawy), pin 2 = GND.
+# Pin 1 (+) = gniazdo prostokatne (patrzac na czolo, plytka na dole: lewe), pin 2 = GND = gniazdo ze scietymi naroznikami.
+# (rev T5 2026-12-11: sprawdzone przez uzytkownika na probce, uwaga Gemini R4-001; wczesniej odwrotnie.)
 import kicad as _k
 _cnt0 = _k._cnt[0]
 J4 = s.part('Conn_XT60', 'J4', 'XT60PT-M', 92, 59, fp=LIB + ':AMASS_XT60PT-M', MPN='AMASS XT60PT-M',

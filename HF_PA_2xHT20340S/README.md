@@ -1,4 +1,4 @@
-# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. T3)
+# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. T5)
 
 Schemat w KiCad 10, wierne odwzorowanie odręcznego szkicu. Jedyny dodatek względem szkicu to
 rezystory bramkowe 2×4,7 Ω równolegle przy każdej bramce (R10‖R11, R12‖R13).
@@ -26,6 +26,14 @@ Rev. T1 (2026-12-10): tylko pola zakupowe, bez zmian elektrycznych (netlista ide
   `BOM/HF_PA_2xHT20340S_zakupy.xlsx` z `tools/make_bom_xlsx.py`.
 * Do decyzji: IRF9520NSPBF (Q3) wycofany; PWR220T-20 (R1–R3) nie znaleziony w TME/DigiKey; 390 pF C0G 1210 ≥ 500 V
   (C49/C50) brak w TME; 10 Ω 3 W tylko w 2512 (footprint 2816); C1–C4, C13–C16, R4/R5, R10–R13, R20 brak na stanie TME.
+Rev. T5 (2026-12-11, tylko footprint i PCB, schemat bez zmian): **polaryzacja XT60 J3/J4 odwrócona** (uwaga Gemini R4-001,
+potwierdzona przez użytkownika na próbce). Footprint AMASS_XT60PT-M: pad 1 (+) = gniazdo prostokątne (u dołu przy 0°),
+pad 2 (−) = ścięte narożniki. PCB (`tools/rev_t5_xt60.py`): pady i znaki +/− zamienione w J3/J4, strefa +50V w kształcie L
+do nowego J4.1, przelotki GND przy J4.2/J3.2, D3 obrócona o 180°. Stara płytka (rev Q–T4) podałaby −50 V na C48 i Q1/Q2.
+
+Rev. T4 (2026-12-11, tylko PCB, `tools/rev_t4_fixes.py`): R14/C45 poza drogą wtyku J6 (R4-002), przelotki GND poza padami
+C13/C15/C47/C49/C50 (R4-004).
+
 Rev. T3 (2026-12-11, decyzja użytkownika): R4/R5 60,4 Ω → **56 Ω** (TE CRGP2512F56R, 2 W 2512, Mouser), bo 60,4 Ω ≥ 2 W
 nie ma na stanie. Obliczenie (tłumik + T1 4:1 + R4‖R5 ‖ C3–R6–R7–C4, bez Ciss): obciążenie bramek 12,1 → 11,7 Ω,
 napięcie bramek −0,14 dB, szczyt VGS przy 15 W o ok. 0,1 V niższy (14 MHz: 9,0 → 8,9 V), moc w R4/R5 +4 % (15 W, 1,8 MHz:
@@ -121,7 +129,7 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
 ## Rev. Q (2026-12-09, zasilanie 50 V przez gniazdo SMD XT60)
 * J4 + J5 (zaciski M5 Würth 7466005R) zastąpione jednym gniazdem **AMASS XT60PT-M** (męskie, SMD, poziome; 45 A / 500 V DC,
   karta V1.2 w `review/datasheets/Amass_XT60PT-M.pdf`). J4.1 = +50V, J4.2 = GND; J5 usunięty.
-* Polaryzacja (decyzja użytkownika): patrząc na czoło gniazda, płytka na dole, + po prawej = styk przy ściętych narożnikach obudowy.
+* Polaryzacja (rev T5, sprawdzona przez użytkownika na próbce 2026-12-11): patrząc na czoło gniazda, płytka na dole, + po LEWEJ = gniazdo prostokątne; − = gniazdo ze ściętymi narożnikami. (Rev Q–T4 miały to odwrotnie: błąd wykryty w recenzji Gemini R4-001.)
 * Footprint `HF_PA:AMASS_XT60PT-M`: karta nie podaje land patternu; pola lutownicze zmierzone ze skali rysunku
   (zgodność z wymiarami karty ok. 1 %), pady 7,1 × 4,4 mm co 7,2 mm; zatrzaski w szczelinach NPTH 1,8 × 0,8 mm
   (wystają 1,5 mm, płytka 1,6 mm, nie wychodzą na spód). **Przed zamówieniem płytek przyłożyć próbkę do wydruku 1:1.**

@@ -3,12 +3,12 @@
 	(generator "hfpa_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "Gniazdo XT60 meskie SMD AMASS XT60PT-M (45 A, 500 V DC). 1 = +, 2 = -. Czolo w strone +x. Pola lutownicze ze skali rysunku karty V1.2 (karta nie podaje land patternu): sprawdzic z probka przed zamowieniem")
+	(descr "Gniazdo XT60 meskie SMD AMASS XT60PT-M (45 A, 500 V DC). 1 = + (u dolu, gniazdo prostokatne), 2 = - (u gory, sciete narozniki). Czolo w strone +x. Pola lutownicze ze skali rysunku karty V1.2 (karta nie podaje land patternu): sprawdzic z probka przed zamowieniem")
 	(tags "xt60 amass connector power smd")
 	(property "Reference" "REF**"
 		(at 0 -9.0 0)
 		(layer "F.SilkS")
-		(uuid "3af260d1-3d2c-521d-9940-3a9216482a9e")
+		(uuid "636b0d6d-1de2-584c-a0f4-6476273264b2")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "AMASS_XT60PT-M"
 		(at 0 9.0 0)
 		(layer "F.Fab")
-		(uuid "b6f7cead-103c-51e1-b20a-289b6e80cc73")
+		(uuid "fe71e845-3e12-5481-b0a9-6140b2082308")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "5af939e9-0b76-530f-b71f-f4ffa61449ef")
+		(uuid "2d6b084d-0898-54d9-baca-0e4673472c65")
 		(effects
 			(font
 				(size 1 1)
@@ -43,7 +43,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "cd033e8d-acc3-50e0-bcfb-2e4c2b9f6728")
+		(uuid "ea3d09e8-d180-5652-93d5-d7ad1b6da371")
 		(effects
 			(font
 				(size 1 1)
@@ -60,7 +60,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "313edd08-61b1-57d2-b394-deacc7d15828")
+		(uuid "0a0e31d2-67f6-5512-863e-ab486c23ebff")
 	)
 	(fp_line
 		(start -11.5 -7.9)
@@ -70,7 +70,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "d23b55c6-006b-519c-8a15-b1340c1d1af3")
+		(uuid "53546d1b-f63a-5742-8aea-3490caa0ba3b")
 	)
 	(fp_line
 		(start -11.5 7.9)
@@ -80,7 +80,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "4163cb11-5852-5e79-9a82-81d74a957610")
+		(uuid "e09da18c-2e73-54fd-af69-1a51f76779b3")
 	)
 	(fp_rect
 		(start -11.35 -7.75)
@@ -91,7 +91,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "d7c3784a-9c2a-5e39-8387-70bce453a79a")
+		(uuid "a405d162-d135-5c0a-95c8-a83368097c8d")
 	)
 	(fp_rect
 		(start -9.45 -5.35)
@@ -102,7 +102,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "cb1bf20e-5bc1-5fc8-a01d-24164b193778")
+		(uuid "fc183879-fe81-5684-867a-4c500a03da91")
 	)
 	(fp_rect
 		(start -9.45 1.9)
@@ -113,7 +113,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "fb32725a-3486-5573-ab77-0212e1837543")
+		(uuid "5a41a924-1fd1-5f7f-9d99-e40de639e99a")
 	)
 	(fp_rect
 		(start -11.6 -8.0)
@@ -124,12 +124,12 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "dc50f0d9-eee2-5a74-beae-117c96ced6c7")
+		(uuid "b41c82a1-23ae-55eb-8c11-5b57fa918334")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "e6b1cbb5-ce1d-5893-bba1-16cf9ee71bae")
+		(uuid "745fc379-dda0-564d-8b89-ea428af66428")
 		(effects
 			(font
 				(size 1 1)
@@ -138,9 +138,9 @@
 		)
 	)
 	(fp_text user "+"
-		(at -12.6 -3.6 0)
+		(at -12.6 3.6 0)
 		(layer "F.SilkS")
-		(uuid "f93ddabe-7bb8-5695-9e88-191eebb161d6")
+		(uuid "ed49bf17-8f57-57c9-b892-ab5c8d411b26")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -149,9 +149,9 @@
 		)
 	)
 	(fp_text user "-"
-		(at -12.6 3.6 0)
+		(at -12.6 -3.6 0)
 		(layer "F.SilkS")
-		(uuid "8232f6e2-059e-5b5f-900a-5af72d9c707d")
+		(uuid "9a2d9cce-92b9-5e8a-bc40-896714aa1733")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -160,32 +160,32 @@
 		)
 	)
 	(pad "1" smd roundrect
-		(at -6.75 -3.6)
-		(size 7.1 4.4)
-		(layers "F.Cu" "F.Mask")
-		(roundrect_rratio 0.2)
-		(uuid "fab46ca5-93a4-5d36-88cb-4b6e9c9a4660")
-	)
-	(pad "2" smd roundrect
 		(at -6.75 3.6)
 		(size 7.1 4.4)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.2)
-		(uuid "f6657084-e85d-5363-ac48-4d3e6ed2e045")
+		(uuid "517985ac-6489-58b1-89b3-420a0adc8687")
+	)
+	(pad "2" smd roundrect
+		(at -6.75 -3.6)
+		(size 7.1 4.4)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "513c7dde-543b-56e8-bd25-c5266c3ec0ef")
 	)
 	(pad "" np_thru_hole oval
 		(at 1.0 -6.7)
 		(size 1.8 0.8)
 		(drill oval 1.8 0.8)
 		(layers "*.Cu" "*.Mask")
-		(uuid "afbd22fc-34e1-5574-882f-0beae614cfe2")
+		(uuid "94e04135-fe64-50b8-a862-56ac0d1873e2")
 	)
 	(pad "" np_thru_hole oval
 		(at 1.0 6.7)
 		(size 1.8 0.8)
 		(drill oval 1.8 0.8)
 		(layers "*.Cu" "*.Mask")
-		(uuid "4771756d-4ea2-50d9-9e9b-ede9088a316c")
+		(uuid "9f878f4d-b890-5c13-a43f-fd17e106b813")
 	)
 	(model "${KIPRJMOD}/HF_PA.3dshapes/XT60PT-M_AMASS.wrl"
 		(offset (xyz 0 0 0))
