@@ -1,4 +1,4 @@
-# BRIEF projektu: HF_PA_2xHT20340S rev F
+# BRIEF projektu: HF_PA_2xHT20340S rev T1 (płytka po poprawkach użytkownika, 2026-12-10)
 
 Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wypełnij przed etapem, którego dotyczą.
 
@@ -6,16 +6,20 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
   po tłumiku Pi −4 dB / 50 Ω. Tor: BNC → tłumik → TLT 4:1 (T1) → bramki → Q1/Q2 → TLT 1:4 Guanella (T2, T3) →
   blokada DC → balun 1:1 (T4) → wyjście 50 Ω.
 - **Zakres częstotliwości:** 1,8–30 MHz (160–10 m), układ szerokopasmowy (decyzja użytkownika 2026-12-08).
-- **Zasilanie:** +50 V DC na J4/J5 (zaciski M5, przewód ≥2,5 mm²), ok. 10 A DC na każdą gałąź dławika przy pełnej mocy; C48 100 µF/100 V przy wejściu.
-  Osobno +12 V i PTT na J3. Bias: L7805 (z diodą w nóżce GND, ok. 5,6 V) → IRF9520N (przełącznik PTT) → trymery RV1/RV2 z R16/R17 (zakres do ok. 4,1 V).
+- **Zasilanie:** +50 V DC na J4 (gniazdo SMD AMASS XT60PT-M, 45 A; J4.1 = +50V, J4.2 = GND; rev Q), ok. 10 A DC na każdą
+  gałąź dławika przy pełnej mocy (20 A razem); C48 Panasonic EEVFK1K471M 470 µF / 80 V przy wejściu.
+  +12 V na J3 (drugie gniazdo XT60PT-M, przez diodę D3; rev R); PTT na J5 (jack 3,5 mm SMD SJ-3523-SMT: tip = PTT, sleeve = GND). Bias: L7805 (z diodą w nóżce GND, ok. 5,6 V) → IRF9520N (przełącznik PTT) → trymery RV1/RV2 z R16/R17 (zakres do ok. 4,1 V).
   Iq całkowite ok. 1,2 A (ok. 0,6 A na tranzystor). Dopuszczalne: Vdd 50 V (max 55 V), VGS −5…+10 V.
-- **Główne układy i datasheety (muszą być w `review/datasheets/`):** HT20340S, L7805CD2T (ST, D²PAK; karta l7805cv.pdf), IRF9520NSPBF (D²PAK), PWR220T-20, T106-26, Bourns 3269, 1N4148W (Diotec), Würth 7466005R (J4/J5), Panasonic FK EEVFK1K471M (C48), Fair-Rite 2843000302 (T1) i 2643102002 (T2–T4) (rev K, rdzenie wg Forte 600).
-- **Interfejsy:** J1 BNC 50 Ω wejście; J2 pigtail 50 Ω wyjście (kabel PTFE do gniazda N/UHF na panelu); J3 zacisk 3-pin (+12V, PTT zwierany do masy przy TX, GND).
+- **Główne układy i datasheety (muszą być w `review/datasheets/`):** HT20340S, L7805CD2T (ST, D²PAK; karta l7805cv.pdf), IRF9520NSPBF (D²PAK), PWR220T-20, T106-26, Bourns 3269, 1N4148W (Diotec), AMASS XT60PT-M (J3, J4), Same Sky SJ-352x-SMT (J5), JST ePH (J6–J8), Panasonic FK EEVFK1K471M (C48), Fair-Rite 2843000302 (T1) i 2643102002 (T2–T4) (rev K, rdzenie wg Forte 600).
+  Nieużywane już karty (nie oceniaj według nich): Würth 7466005R (dawne J4/J5 M5), IRF9520NPBF w TO-220 (jest D²PAK), 3296 (jest 3269), rdzeń 2643251002.
+- **Interfejsy:** J1 pola pod kabel PTFE 50 Ω do gniazda wejściowego; J2 = gniazdo wyjściowe na panelu, POZA płytką (kabel balunu T4 idzie wprost do niego);
+  J3 XT60 +12 V; J4 XT60 +50 V; J5 jack 3,5 mm PTT (zwierany do masy przy TX); J6–J8 JST PH SMD na diody LED w obudowie
+  (J6 + R18 4,7 kΩ: +12V; J7 + R19 22 kΩ 1206: +50V, ok. 2,2 mA; J8 + R20 1,8 kΩ: TX z BIAS_RAIL) (rev T).
 - **Chłodzenie:** Q1/Q2 (źródło = tył obudowy) na miedzianym rozpraszaczu z dobrą masą RF; R1–R3 (TO-220, 20 W) na radiatorze; L7805 izolowany od radiatora.
 - **Środowisko pracy / EMC / wymagania prawne:** DO UZUPEŁNIENIA.
 - **Płytka (warstwy, wymiary, grubość miedzi, materiał):** 228,34 × 120 mm (rev Q, skrócona z 252 × 120), naroża R3, z przodu występ 1,7 × 13 mm pod J5; FR-4 1,6 mm, 2 warstwy, 70 µm (2 oz); B.Cu = masa.
 - **Producent płytek i jego możliwości (min. ścieżka/odstęp, miedź):** PCBWay, 2 warstwy, 2 oz (decyzja użytkownika 2026-12-06). Reguły DRC przyjęte zachowawczo, do potwierdzenia w ofercie: ścieżka/odstęp 0,2/0,2 mm, wiertło ≥ 0,3 mm, via ≥ 0,6 mm, pierścień ≥ 0,15 mm.
-- **Montaż:** od rev L wyłącznie SMD (0805/1206/1210/2512/2816, D²PAK, 3269W, REDCUBE, elektrolit K16) plus Q1/Q2 i R1–R3 w oknach (nóżki lutowane płasko). Montaż ręczny (własny), decyzja użytkownika 2026-12-08.
+- **Montaż:** od rev L wyłącznie SMD (0805/1206/1210/2512/2816, D²PAK, 3269W, XT60PT-M, jack SJ-3523, JST PH, elektrolit K16) plus Q1/Q2 i R1–R3 w oknach (nóżki lutowane płasko). Montaż ręczny (własny), decyzja użytkownika 2026-12-08.
 
 ## Decyzje podjęte (recenzent nie ponawia ich bez NOWEGO dowodu)
 - **Szkic `main_scheme.jpg` (w paczce) jest schematem głównym i zawsze decyduje** (decyzja użytkownika 2026-12-08).
@@ -24,7 +28,8 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
   który nie ma wersji lustrzanej, więc Q1 i Q2 mają ten sam symbol i ten sam footprint (G=1, S=2, D=3); Q2 jest tylko
   graficznie odbity. Wynikła mała asymetria miedzi drenów (C49 między Q1 a osią, okno korpusu nad Q2) jest zaakceptowana.
 - Zatwierdzone odstępstwa od szkicu: R10–R13 (bramki 2×4,7 Ω), R16/R17 390 Ω, R15 1 kΩ, C45 bramka–źródło Q3,
-  C41 330 nF, D3, C49/C50 390 pF C0G zamiast 4×100 pF, wspólna sieć +50V, J4/J5/C48, wszystko SMD (rev L).
+  C41 330 nF, D3, C49/C50 390 pF C0G zamiast 4×100 pF, wspólna sieć +50V, C48, wszystko SMD (rev L), złącza XT60 J3/J4 i
+  jack J5 (rev Q/R), sygnalizacja LED J6–J8 z R18–R20 (rev T).
 - Wykonane wg szkicu (rev N): środek C3–R6–R7–C4 do masy; T2/T3 = 3 zw. kabla 25 Ω przez parę tulei 2643102002 na
   linię, końce kabli w pasie między rdzeniami (pady D_A nad osią, D_B pod osią); balun T4 3 zw.
 - Wykonane wg szkicu (rev O/P): balun T4 = dwa rdzenie jeden nad drugim, wyśrodkowane na osi płytki; oba końce kabla z
@@ -68,8 +73,9 @@ się w generatorze, a nie ręcznie w pliku `.kicad_sch`.
   R18–R20 na płytce; przekaźniki RX/TX (rev S) porzucone decyzją użytkownika.
 - **R1–R3:** w oknie nad tym samym rozpraszaczem. Tab PWR220T-20 izolowany (karta: 2 kV AC, Rthj 6,5 °C/W); przy R2 5,7 W ok. +37 K złącze–tab.
 - **U1 (L7805CD2T, D²PAK):** pole tabu na F.Cu = pin GND regulatora podniesiony diodą D1 (nie masa płytki); straty ok. 0,1 W.
-- **Złącza:** J1 i J2 to pola pod przewód PTFE do gniazd UHF w obudowie (rev J2); J1 lewa krawędź, J2 prawa krawędź;
-  J4/J5 (M5) i C48 w prawym górnym rogu; J3 przy dolnej krawędzi po lewej.
+- **Złącza:** J1 pola pod przewód PTFE (lewa krawędź); J2 poza płytką (rev P). J4 XT60 (+50 V) czołem 5 mm poza prawą
+  krawędzią, C48 obok w prawym górnym rogu; J3 XT60 (+12 V) i J5 jack PTT czołami 5 mm poza lewą (przednią) krawędzią;
+  J6–J8 JST PH rozmieszczone przez użytkownika (rev T).
 - **Rdzenie (rev K, wg Forte 600 / SP6GK):** T2/T3 po 1× Fair-Rite 2643102002 (rezerwacja 55 × 40 mm każdy), T4 2× 2643102002
   (55 × 55 mm, obrót 90°), T1 2843000302 (26 × 15 mm). L1/L2 (T106-26, pion) poziomo przy górnej/dolnej krawędzi.
   Szyna +50 V do L2 biegnie pionowo przez środek T4 (między padami, pod rdzeniami), x = 207 mm.
@@ -85,3 +91,22 @@ się w generatorze, a nie ręcznie w pliku `.kicad_sch`.
 - **Dopuszczalny przyrost temperatury ścieżek przy 10 A (np. 20 K):** propozycja Claude'a ≤ 10 K (wynik: 4 K przy 10 A, 9 K przy 20 A); do potwierdzenia.
 - **Rozstaw przelotek zszywających (jeśli masz preferencję):** propozycja Claude'a: siatka 5 mm (λ/20 przy 30 MHz to ok. 250 mm, więc z dużym zapasem).
 - **Montaż:** ręczny (decyzja użytkownika 2026-12-08); pady mocy SMD pełne połączenie, THT GND z thermal relief na F.Cu:
+
+## Etap `pcb`, runda 4: płytka rev T1 po poprawkach użytkownika (dla recenzenta)
+- Oceniasz płytkę w obecnym stanie (rev T1). `HANDOFF.md` opisuje stan z przekazania (rev P); zmiany Q–T1 są w
+  `project_notes.md` (początek pliku i sekcje Rev. Q, R) oraz na końcu `log.md`. Przy sprzeczności decyduje ten BRIEF.
+- Rundy 1–3 (`log.md`) dotyczyły schematu i rozmieszczenia; ich odrzucone uwagi nie wracają bez nowego dowodu.
+- `pcb_check.md` = deterministyczny przegląd skryptem `tools/pcb_check.py` tej samej płytki (OK 17, UWAGA 7, BŁĄD 0).
+  Znany fałszywy alarm: „+50V najwęższy odcinek 0,25 mm → ΔT 809 K przy 10 A” to ścieżka do R19 (dioda LED +50V,
+  ok. 2,2 mA), nie gałąź dławika. Odcinki 2 mm +50V to odejścia do C13–C16.
+- `drc.json`: oczekiwane są 2 ostrzeżenia parity „No pad found for pin 2/4” w T4 (decyzja rev P) i ostrzeżenia sitodruku.
+- `plyta_cu_rev_T.pdf`: rysunek płyty miedzianej 3 mm pod PCB (otwory M3, otwory tabów Q1/Q2/R1–R3; współrzędne arkusza KiCada).
+- `HF_PA_2xHT20340S.kicad_dru`: reguły odstępów RF/50 V; `HF_PA_2xHT20340S.kicad_pcb`: plik płytki (tekst S-expression),
+  wolno go czytać, żeby sprawdzić geometrię, ale liczby mierzalne weryfikuje DRC.
+- Współrzędne: `pcb_check.md` używa lokalnych współrzędnych płytki (0,0 = lewy górny róg); plik PCB i `placement.csv`
+  współrzędnych arkusza (lewy górny róg płytki = (50; 40)).
+- `board_bottom.png` jest widokiem od spodu, więc lustrzanym (lewa i prawa strona zamienione); spód = cała GND, białe
+  prostokąty to okna Q1/Q2 i R1–R3 w PCB.
+- Najbardziej interesuje użytkownika: pętle prądowe drenów i masa źródeł Q1/Q2; szyna +50 V do L2 pod rdzeniami T4;
+  BIAS_A/BIAS_B pod T1; nowe elementy rev T (J6–J8, R18–R20, ścieżki PTT/BIAS_RAIL) i ich odstęp od sieci RF;
+  zgodność footprintów XT60/jack/JST z kartami; odstępy 50 V przy oknach i otworach M3.

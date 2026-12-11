@@ -21,6 +21,8 @@ import sys
 from pathlib import Path
 
 MAX_DATASHEET_MB = 12.0  # sumarycznie, by zmiescic sie w limicie zapytania
+# karty elementow, ktorych juz nie ma w projekcie (zostaja w review/datasheets/ jako historia)
+UNUSED_DATASHEETS = {"Wurth_7466005R.pdf", "IRF9520NPBF.PDF", "3296.pdf", "rdzen-ferrytowy-mat43-2643251002.pdf"}
 
 
 def find_kicad_cli() -> str:
@@ -138,8 +140,8 @@ def main() -> int:
                     "--schematic-parity", "--all-track-errors",
                     "--output", str(pack / "drc.json"), str(pcb)], pack / "drc.json")
         for side in ("top", "bottom"):
-            run(f"render_{side}", [cli, "pcb", "render", "--side", side, "--width", "1800",
-                                   "--height", "1200", "--output", str(pack / f"board_{side}.png"),
+            run(f"render_{side}", [cli, "pcb", "render", "--side", side, "--width", "2700",
+                                   "--height", "1800", "--output", str(pack / f"board_{side}.png"),
                                    str(pcb)], pack / f"board_{side}.png")
         run("placement_csv", [cli, "pcb", "export", "pos", "--format", "csv", "--units", "mm",
                               "--output", str(pack / "placement.csv"), str(pcb)],
@@ -172,13 +174,33 @@ def main() -> int:
         shutil.copy2(bom_extra, pack / "bom_with_specs.csv")
         break
     if args.stage in ("fp", "place", "route", "pcb"):
+        used_fp = None  # na plytce: tylko footprinty projektu, ktore naprawde sa na PCB
+        if pcb.exists() and args.stage in ("place", "route", "pcb"):
+            import re
+            used_fp = set(re.findall(r'\(footprint "[^":]+:([^"]+)"', pcb.read_text(encoding="utf-8")))
         for mod in sorted(root.glob("*.pretty/*.kicad_mod")):
+            if used_fp is not None and mod.stem not in used_fp:
+                continue
             shutil.copy2(mod, pack / f"footprint_{mod.name}")
+    if args.stage in ("route", "pcb"):
+        # najnowszy przeglad skryptem tools/pcb_check.py, reguly DRU, plik plytki, rysunek plyty Cu
+        checks = sorted((work / "review").glob("pcb_check_*.md"), key=lambda f: f.stat().st_mtime)
+        if checks:
+            shutil.copy2(checks[-1], pack / "pcb_check.md")
+            manifest["pcb_check_source"] = checks[-1].name
+        for extra in (root / f"{stem}.kicad_dru", pcb):
+            if extra.exists():
+                shutil.copy2(extra, pack / extra.name)
+        plates = sorted((work / "review").glob("plyta_cu_*.pdf"), key=lambda f: f.stat().st_mtime)
+        if plates:
+            shutil.copy2(plates[-1], pack / plates[-1].name)
     ds_dir = work / "review" / "datasheets"
     used = 0.0
     skipped = []
     if ds_dir.exists():
         for f in sorted(ds_dir.glob("*.pdf")):
+            if f.name in UNUSED_DATASHEETS:
+                continue
             mb = f.stat().st_size / 1e6
             if used + mb > MAX_DATASHEET_MB:
                 skipped.append(f.name)

@@ -439,3 +439,13 @@ tools/pcb_check.py: BŁĄD 0, UWAGA 7 (te same kompromisy co przy przekazaniu).
   na polach 2816; Q3 IRF9520NSPBF wycofany (zamiennik Vishay IRF9520SPBF wymaga sprawdzenia karty); PWR220T-20 nie
   znaleziony w TME ani DigiKey; Mouser nie odpowiadał (brak numerów Mouser).
 - `BOM/HF_PA_2xHT20340S_zakupy.xlsx` przebudowany z pól schematu. iBOM użytkownika (BOM/ibom.html) do odświeżenia.
+
+## 2026-12-11 etap pcb, runda 4: paczka recenzji Gemini (płytka rev T1 użytkownika)
+- Bez regeneracji (generator PCB zamknięty). filecheck: identical True (39 sieci; pojedyncze piny J5.R i J6–J8.MP
+  zamierzone). Bramka: ERC 0, DRC 0 błędów, 2 ostrzeżenia = zamierzone parity T4; gate pass.
+- `tools/pcb_check.py` → `review/pcb_check_rev_T1.md`: OK 17, UWAGA 7, BŁĄD 0 (361 przelotek). „+50V 0,25 mm → ΔT 809 K”
+  to ścieżka do R19 (LED +50V, ok. 2,2 mA), fałszywy alarm skryptu; odcinki 2 mm to odejścia do C13–C16.
+- Uzupełniona informacja dla recenzenta: BRIEF (rev T1: XT60 J3/J4, jack J5, J6–J8, C48 470 µF/80 V, nieużywane karty,
+  sekcja „Etap pcb, runda 4”), nota w HANDOFF o zmianach Q–T1, REVIEWER_PROMPT (wejście etapu pcb), tytuł README.
+- `make_review_pack.py`: dołącza najnowszy pcb_check, `.kicad_dru`, `.kicad_pcb`, rysunek płyty Cu; tylko footprinty
+  obecne na PCB; pomija karty nieużywanych elementów; rendery 2700 × 1800.

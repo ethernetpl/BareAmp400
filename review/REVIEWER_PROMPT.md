@@ -32,6 +32,9 @@ i nie zakładasz, że coś jest poprawne tylko dlatego, że narzędzie nie zgło
 - Footprinty (etap `fp`): rozmiar pól lutowniczych i układ pinów zgodne z rysunkiem w datasheecie.
 
 ## Lista kontrolna: etap `pcb` (dodatkowo)
+Wejście dodatkowe: BRIEF.md (sekcja „Etap `pcb`”: co jest w paczce, znane fałszywe alarmy), `pcb_check.md` (przegląd
+skryptem z liczbami), `HF_PA_2xHT20340S.kicad_pcb` i `.kicad_dru` (tekst, do sprawdzenia geometrii i reguł),
+`plyta_cu_rev_*.pdf` (płyta Cu pod PCB), `HANDOFF.md`, `ROUTING_RULES.md`. Stosuj też listę z etapu `route` poniżej.
 - Pętle prądowe i ścieżki powrotu, ciągłość masy, poligony i przelotki zszywające.
 - Szerokości ścieżek względem prądu, odstępy względem napięć.
 - Pętle w zasilaniu przetwornic impulsowych: krytyczna pętla krótka, węzeł SW mały.

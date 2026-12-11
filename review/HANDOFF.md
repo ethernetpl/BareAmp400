@@ -5,6 +5,13 @@ wprowadził na prośbę użytkownika skryptami przez API pcbnew (`tools/tlt_rev_
 `tools/rev_p.py`), za każdym razem najpierw na kopii projektu. **Szkic `main_scheme/main_scheme.jpg` jest schematem
 głównym i zawsze decyduje** (wyjątek: LDMOS, patrz niżej). Historia zmian: README projektu (sekcje Rev. K–P), `review/log.md`.
 
+> **Aktualizacja 2026-12-11 (dla recenzji `pcb`, runda 4):** poniżej stan z chwili przekazania (rev P). Od tego czasu
+> płytkę zmieniali użytkownik i skrypty na jego prośbę: rev Q – +50 V przez XT60PT-M (J4; dawne J4/J5 M5 usunięte,
+> „J5 = GND” niżej jest nieaktualne), płytka skrócona do 228,34 × 120 mm; rev R – +12 V przez XT60 (J3) i PTT przez jack
+> 3,5 mm (J5) z przodu; rev T – J6–J8 JST PH na diody LED z R18–R20, ścieżki PTT/BIAS_RAIL i otwór H6 przy Q2 (użytkownik),
+> przelotki GND uzupełnione (361), otwory tabów w płycie Cu; rev T1 – tylko pola zakupowe. Szczegóły: README projektu i `log.md`.
+> Aktualny przegląd skryptem: `pcb_check.md` w paczce (OK 17, UWAGA 7, BŁĄD 0).
+
 ## Stan
 - Schemat rev P: 79 elementów (J2 poza płytką), 32 sieci, ERC 0.
 - PCB 228,34 × 120 mm (od rev Q; stan w tym pliku jest z rev P, zmiany Q–T: README projektu), 2 warstwy, miedź 70 µm (2 oz), FR-4 1,6 mm, PCBWay; płyta Cu 3 mm pod całym spodem.
