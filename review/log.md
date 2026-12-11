@@ -503,3 +503,6 @@ V-001 | minor | przyjęta | blok 2×2 pod Q1.2/Q2.2 miał 1,501 mm do /D_A,/D_B 
 V-002 | minor | przyjęta | kolumna x = 99,6 przy Q1.2/Q2.2 0,19 mm od padu → x = 99,5 (0,29 mm), 1,85 mm do bramki.
 V-003 | minor | przyjęta | wiertła na linii sitodruku: blok j.w., R1/R3/J1 o +0,25 mm dalej od padów.
 V-004 | minor | częściowo | (85; 140) przy J6.2 → (85; 139,8), tanio. (88; 107) między R6.2/R7.1 zostaje: to celowe uziemienie środka C3–R6–R7–C4 (szkic), przelotka zakryta maską (tenting F = yes), nie leży w padzie.
+
+## PCB rev T7 (2026-12-12, zgoda użytkownika, `tools/rev_t7_vias.py`): przelotki poza padami (rekomendacja A + V-001..V-004)
+22 przelotki przesunięte: Q1.2/Q2.2 blok 2×2 (100,4/101,6; 81,45/82,65 i +40), kolumna x 99,6 → 99,5, R1.2 (61,94; 77,65), R3.2 (85,94; 77,05/78,25), J1.2 (43,5; 95,4), T1.2 (54,15; 112), J6.2 (85; 139,8). DRC 0 / niepołączone 0 / parity tylko T4; brak przelotek w padach SMD; pcb_check_rev_T7.md: OK 17, UWAGA 7, BŁĄD 0 (Q.S: 8 przelotek w 5 mm, najbliższa 2,0 mm).

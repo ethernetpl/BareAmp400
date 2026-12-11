@@ -52,7 +52,7 @@ dren→bliższa linia 1,73 | 1,88; dren→dalsza linia 2,06 | 2,20; dren→L1/L2
 2. **BIAS_A/BIAS_B pod T1** (14,9 | 12,8 mm). Sprawdź w TX, czy na trymerach nie ma RF.
 3. **Ciasne odstępy mechaniczne** (z brył 3D): zwoje L1/L2 – pętle kabli T2/T3 ok. 1,8 mm; C48 – rdzeń T4 ok. 1,6 mm.
 4. **Zwężenia klasy RF_HiPwr** (TLT 1,8–3,5 mm, OUT 3,2–4,3 mm, L1/L2 3,5 mm): prądy RF policzone, termicznie z zapasem.
-5. **Przelotki w padzie źródła Q1.2/Q2.2** (otwarte): przy lutowaniu wciągają cynę; daj więcej cyny albo zamów zalane.
+5. **Przelotki w padzie źródła Q1.2/Q2.2** (otwarte): przy lutowaniu wciągają cynę; daj więcej cyny albo zamów zalane. **[rev T7: przelotki przeniesione poza pady, problem nieaktualny]**
 6. **Rozpraszacz/płyta Cu:** rysunek tylko na Dwgs.User; otwory M3 (H5–H14, **H12 przeniesiony do (250; 135) w rev O**),
    otwór ok. Ø12 pod J4, grubość do potwierdzenia mechanicznie.
 

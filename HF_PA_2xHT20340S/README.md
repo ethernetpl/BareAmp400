@@ -1,4 +1,4 @@
-# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. T5)
+# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. T7)
 
 Schemat w KiCad 10, wierne odwzorowanie odręcznego szkicu. Jedyny dodatek względem szkicu to
 rezystory bramkowe 2×4,7 Ω równolegle przy każdej bramce (R10‖R11, R12‖R13).
@@ -26,6 +26,14 @@ Rev. T1 (2026-12-10): tylko pola zakupowe, bez zmian elektrycznych (netlista ide
   `BOM/HF_PA_2xHT20340S_zakupy.xlsx` z `tools/make_bom_xlsx.py`.
 * Do decyzji: IRF9520NSPBF (Q3) wycofany; PWR220T-20 (R1–R3) nie znaleziony w TME/DigiKey; 390 pF C0G 1210 ≥ 500 V
   (C49/C50) brak w TME; 10 Ω 3 W tylko w 2512 (footprint 2816); C1–C4, C13–C16, R4/R5, R10–R13, R20 brak na stanie TME.
+Rev. T7 (2026-12-12, tylko PCB, `tools/rev_t7_vias.py`, konsultacja Gemini `review/consult_vias.json`): **żadnej przelotki
+w padach SMD**. Q1.2/Q2.2: 4 przelotki z padu źródła → blok 2×2 pod padem (1,7 mm od drenu), kolumna obok padu odsunięta
+do 0,29 mm; R1.2, R3.2, J1.2, T1.2 – przelotki tuż za padem; J6.2 przelotka −0,2 mm. Wpływ na indukcyjność źródła
++0,03–0,04 nH (≈ 0,008 Ω przy 30 MHz; źródłem jest głównie tab na płycie Cu) – pomijalny. VIPPO niepotrzebne.
+
+Rev. T6 (2026-12-11, tylko PCB, `tools/rev_t6_fixes.py`): uwagi rundy 5 – szersza strefa +50V do J4, przelotki przy C50,
+groble maski C14/C16/C49.
+
 Rev. T5 (2026-12-11, tylko footprint i PCB, schemat bez zmian): **polaryzacja XT60 J3/J4 odwrócona** (uwaga Gemini R4-001,
 potwierdzona przez użytkownika na próbce). Footprint AMASS_XT60PT-M: pad 1 (+) = gniazdo prostokątne (u dołu przy 0°),
 pad 2 (−) = ścięte narożniki. PCB (`tools/rev_t5_xt60.py`): pady i znaki +/− zamienione w J3/J4, strefa +50V w kształcie L
