@@ -11,7 +11,7 @@ LIB = 'HF_PA'
 os.makedirs(OUT, exist_ok=True)
 
 s = Sch('Wzmacniacz KF 2x HT20340S', PRJ, 'A3')
-s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-11', rev='T3',
+s.title_block = dict(title='Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)', date='2026-12-13', rev='T8',
                      company='', comments=['Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm',
                                            'Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)'])
 
@@ -389,7 +389,7 @@ s.text('1. HT20340S nie ma wersji lustrzanej: Q1 i Q2 mają identyczne wyprowadz
 s.shift(3 * U, 0)
 s.finalize()
 
-# ----------------------------------------------------------------------- dane zakupowe (rev T1 2026-12-10, rev T2 2026-12-11)
+# ----------------------------------------------------------------------- dane zakupowe (rev T1 2026-12-10, rev T2 2026-12-11, rev T8 2026-12-13: zamienniki, ceny w tools/bom_ceny.py)
 # MPN = numer zamowieniowy sklepu (TME: symbol TME; Mouser: numer producenta), Producent = producent + jego numer czesci,
 # Sklep, Link = strona produktu (TME /details/, Mouser wyszukiwanie po numerze -> strona produktu), Zakup = stan / uwaga.
 # Rev T2: stany sprawdzone w przegladarce 2026-12-11 (TME, gdy brak: Mouser). Te same pola czyta tools/make_bom_xlsx.py
@@ -397,6 +397,7 @@ s.finalize()
 _T = 'https://www.tme.eu/pl/details/'
 _M = 'https://www.mouser.pl/c/?q='
 _D = ' 2026-12-11'
+_D2 = ' 2026-12-13'
 
 
 def _tme(sym):
@@ -408,24 +409,28 @@ BUY = [
      _tme('GRM3195C2A103JA01D'), 'TME: 385 szt.' + _D + ' (zamiast KEMET C1206C103J1GACTU, brak)'),
     ('C13 C15', 'C1210W104KCRAC', 'TME', 'KEMET C1210W104KCRACTU (100nF X7R 500V 10% 1210)',
      _tme('C1210W104KCRAC'), 'TME: 4409 szt.' + _D + ' (zamiast Murata 250 V, brak; 500 V = mniejszy spadek C przy 50 V DC)'),
-    ('C14 C16', 'C1206C103JARACTU', 'TME', 'KEMET C1206C103JARACTU (10nF X7R 250V 5% 1206)',
-     _tme('C1206C103JARACTU'), 'TME: 464 szt.' + _D + ' (zamiast Walsin 1206B103K251CT, brak)'),
-    (' '.join('C%d' % i for i in range(17, 41)), 'C3225C0G2J103G125AA', 'Mouser', 'TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)',
-     _M + 'C3225C0G2J103G125AA', 'Mouser: 1558 szt.' + _D + '; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)'),
+    ('C14 C16', 'CC1206KKX7RB103', 'TME', 'Yageo CC1206KKX7RBBB103 (10nF X7R 500V 10% 1206)',
+     _tme('CC1206KKX7RB103'), 'TME: 49520 szt.' + _D2 + ' (rev T8 zamiast KEMET C1206C103JARACTU 250 V: taniej, 500 V)'),
+    (' '.join('C%d' % i for i in range(17, 41)), 'CC1210JKNPOZBN103', 'Mouser', 'Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)',
+     _M + 'CC1210JKNPOZBN103', 'Mouser: 7675 szt.' + _D2 + ' (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, '
+     '5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak'),
     ('C41', 'CC0805KKX7R9BB334', 'TME', 'Yageo CC0805KKX7R9BB334 (330nF X7R 50V 10% 0805)',
      _T + 'cc0805kkx7r9bb334/kondensatory-mlcc-smd/yageo/', 'na stanie TME 2026-12-10'),
-    ('C42 C43 C45 C46 C47', 'CC0805KRX7R9BB103', 'TME', 'Yageo CC0805KRX7R9BB103 (10nF X7R 50V 10% 0805)',
-     _T + 'cc0805krx7r9bb103/kondensatory-mlcc-smd/yageo/', 'na stanie TME 2026-12-10'),
-    ('C44', 'GRM31CR71E106KA12L', 'TME', 'Murata GRM31CR71E106KA12L (10uF X7R 25V 10% 1206)',
-     _T + 'grm31cr71e106ka12l/kondensatory-mlcc-smd/murata/', 'na stanie TME 2026-12-10'),
+    ('C42 C43 C45 C46 C47', 'GRM216R71H103KA01D', 'TME', 'Murata GRM216R71H103KA01D (10nF X7R 50V 10% 0805)',
+     _tme('GRM216R71H103KA01D'), 'TME: 15915 szt.' + _D2 + ' (rev T8 zamiast Yageo CC0805KRX7R9BB103: te same parametry)'),
+    ('C44', 'GRM31CR71E106MA12L', 'TME', 'Murata GRM31CR71E106MA12L (10uF X7R 25V 20% 1206)',
+     _tme('GRM31CR71E106MA12L'), 'TME: 3672 szt.' + _D2 + ' (rev T8 zamiast ...KA12L 10 %: tolerancja bez znaczenia na wyjściu 7805)'),
     ('C48', 'EEVFK1K471M', 'TME', 'Panasonic EEVFK1K471M', _T + 'eevfk1k471m/kondensatory-elektrolityczne-smd/panasonic/',
      'TME: 21 szt.' + _D),
-    ('C49 C50', 'C1210C391KDGACAUTO', 'Mouser', 'KEMET C1210C391KDGACAUTO (390pF C0G 1000V 10% 1210, AEC-Q200)',
-     _M + 'C1210C391KDGACAUTO', 'Mouser: 2556 szt.' + _D + '; w TME 390 pF C0G 1210 >= 500 V brak'),
-    ('D1 D2 D3', '1N4148W-DIO', 'TME', 'Diotec 1N4148W', _T + '1n4148w-dio/diody-uniwersalne-smd/diotec-semiconductor/1n4148w/',
-     'TME: 101663 szt.' + _D + '; sprawdź obudowę SOD-123F'),
-    ('J1 J2', '', 'TME', 'gniazdo UHF SO-239 na panel (w obudowie)', 'https://www.tme.eu/pl/katalog/?queryPhrase=SO-239',
-     'do wyboru; na płytce tylko pola pod kabel (J1) albo nic (J2)'),
+    ('C49 C50', '12107A391JAT2A', 'Mouser', 'KYOCERA AVX 12107A391JAT2A (390pF C0G 500V 5% 1210)',
+     _M + '12107A391JAT2A', 'Mouser: 1535 szt.' + _D2 + ' (rev T8 zamiast KEMET C1210C391KDGACAUTO 1000 V: spec. schematu '
+     'min. 500 V spełniona); w TME 390 pF C0G 1210 >= 500 V brak'),
+    ('D1 D2 D3', '1N4148W-AQ-DIO', 'TME', 'Diotec 1N4148W-AQ (SOD-123F, 100 V, 150 mA, AEC-Q101)', _tme('1N4148W-AQ-DIO'),
+     'TME: 15452 szt.' + _D2 + ' (rev T8 zamiast 1N4148W-DIO: ta sama obudowa SOD-123F; IFSM 1 A zamiast 4 A bez znaczenia)'),
+    ('J1', 'R-807', 'TME', 'XINYA R-807 (gniazdo UHF SO-239 na panel, izolacja PS)', _T + 'r-807/zlacza-uhf-i-mini-uhf/xinya-electronics/',
+     'TME: 2618 szt.' + _D2 + '; wejście ok. 20 W; izolacja z polistyrenu - lutować krótko'),
+    ('J2', 'UHF-202', 'TME', 'YIZN H3411 COPPER / UHF-202 (gniazdo UHF SO-239 na panel)', _T + 'uhf-202/zlacza-uhf-i-mini-uhf/yizn/h3411-copper/',
+     'TME: 2376 szt.' + _D2 + '; wyjście 600 W: materiału izolacji TME nie podaje - sprawdź (PTFE zalecane)'),
     ('J3 J4', 'XT60PT-M', 'TME', 'AMASS XT60PT-M', _T + 'xt60pt-m/zlacza-dc/amass/', 'TME: 1355 szt.' + _D),
     ('J5', 'SJ3523SMTTR', 'TME', 'Same Sky SJ-3523-SMT-TR', _T + 'sj3523smttr/zlacza-jack/same-sky-r/sj-3523-smt-tr/',
      'TME: 195 szt.' + _D),
@@ -450,23 +455,23 @@ BUY = [
      'na stanie TME 2026-12-10'),
     ('R10 R11 R12 R13', 'ERJ8BQF4R7V', 'TME', 'Panasonic ERJ8BQF4R7V (4,7 ohm grubowarstwowy 0,5 W 1% 1206)', _tme('ERJ8BQF4R7V'),
      'TME: 1087 szt.' + _D + '; cienkowarstwowych 4,7 ohm 1206 brak na stanie (Littelfuse TFR: min. 5000 szt.)'),
-    ('R14', 'RC0805FR-0747K', 'TME', 'Yageo RC0805FR-0747KL (47k 1% 0,125 W 0805)', _T + 'rc0805fr-0747k/rezystory-smd/yageo/rc0805fr-0747kl/',
-     'na stanie TME 2026-12-10'),
+    ('R14', 'CRCW080547K0FKTABC', 'TME', 'Vishay CRCW080547K0FKTABC (47k 1% 0,125 W 0805)', _tme('CRCW080547K0FKTABC'),
+     'TME: 109883 szt.' + _D2 + ' (rev T8 zamiast Yageo RC0805FR-0747KL: te same parametry)'),
     ('R16 R17', 'RC0805FR-07390R', 'TME', 'Yageo RC0805FR-07390RL (390 ohm 1% 0,125 W 0805)', _T + 'rc0805fr-07390rl/rezystory-smd/yageo/',
      'na stanie TME 2026-12-10'),
-    ('R18', 'RC0805FR-074K7', 'TME', 'Yageo RC0805FR-074K7L (4,7k 1% 0,125 W 0805)', _T + 'rc0805fr-074k7/rezystory-smd/yageo/rc0805fr-074k7l/',
-     'na stanie TME 2026-12-10'),
+    ('R18', 'CRCW08054K70FKTABC', 'TME', 'Vishay CRCW08054K70FKTABC (4,7k 1% 0,125 W 0805)', _tme('CRCW08054K70FKTABC'),
+     'TME: 216917 szt.' + _D2 + ' (rev T8 zamiast Yageo RC0805FR-074K7L: te same parametry)'),
     ('R19', 'RC1206FR-0722K', 'TME', 'Yageo RC1206FR-0722KL (22k 1% 0,25 W 1206)', _T + 'rc1206fr-0722k/rezystory-smd/yageo/rc1206fr-0722kl/',
      'na stanie TME 2026-12-10'),
-    ('R20', 'RK73H2ATTD1801F', 'TME', 'KOA RK73H2ATTD1801F (1,8k 1% 0,25 W 0805)', _tme('RK73H2ATTD1801F'),
-     'TME: 24000 szt.' + _D + ', min. 10 szt. (zamiast Yageo, min. 100)'),
-    ('RV1 RV2', '3269W1102GLF-BOU-0', 'TME', 'Bourns 3269W-1-102GLF', _T + '3269w1102glf-bou-0/potencjometry-smd-wieloobrotowe/bourns/3269w-1-102glf/',
-     'TME: 1495 szt. w magazynie zewnętrznym' + _D + ' (dłuższa dostawa)'),
+    ('R20', 'ERA6AEB182V', 'TME', 'Panasonic ERA6AEB182V (1,8k 0,1% 0,125 W 0805, cienkowarstwowy)', _tme('ERA6AEB182V'),
+     'TME: 1762 szt.' + _D2 + ' (rev T8 zamiast KOA RK73H2ATTD1801F, min. 10 szt.; spec. 0,125 W, LED ok. 2 mA)'),
+    ('RV1 RV2', '3269W-1-102GLF', 'Mouser', 'Bourns 3269W-1-102GLF', _M + '3269W-1-102GLF',
+     'Mouser: 1386 szt.' + _D2 + ' (rev T8: w TME tylko zamówienie specjalne, min. 27 szt. = 334,53 zł)'),
     ('T1', '2843000302', 'Mouser', 'Fair-Rite 2843000302 (rdzeń)', _M + '2843000302', 'Mouser: 17464 szt.' + _D + '; w TME 0 szt.'),
     ('T2 T3 T4', '2643102002', 'TME', 'Fair-Rite 2643102002 (2 rdzenie na element; kabel osobno)', _T + '2643102002/ferryty-walcowe/fair-rite/',
      'TME: 346 szt.' + _D + '; 2 szt. na element'),
-    ('U1', 'L7805CD2T', 'TME', 'ST L7805CD2T-TR', _T + 'l7805cd2t/stabilizatory-napiecia-nieregulowane/stmicroelectronics/l7805cd2t-tr/',
-     'TME: 3243 szt.' + _D),
+    ('U1', 'MC7805CD2TG', 'TME', 'onsemi MC7805CD2TG (7805, 1 A, D2PAK: 1=IN, 2/tab=GND, 3=OUT)', _tme('MC7805CD2TG'),
+     'TME: 909 szt.' + _D2 + ' (rev T8 zamiast ST L7805CD2T-TR 1,5 A: ten sam D2PAK i pinout, obciążenie ok. 15 mA)'),
 ]
 _byref = {p.ref: p for p in s.parts if not p.sym['power']}
 for refs_, mpn_, shop_, maker_, link_, note_ in BUY:

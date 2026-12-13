@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "Wzmacniacz KF push-pull 2x HT20340S (wg szkicu, TLT 1:4)")
-		(date "2026-12-11")
-		(rev "T3")
+		(date "2026-12-13")
+		(rev "T8")
 		(company "")
 		(comment 1 "Wg szkicu odręcznego; dodane tylko rezystory bramkowe 2x4,7 ohm")
 		(comment 2 "Q1, Q2: HT20340S, identyczne wyprowadzenia (brak wersji lustrzanej)")
@@ -5757,7 +5757,7 @@
 				)
 			)
 		)
-		(property "MPN" "-"
+		(property "MPN" "R-807"
 			(at 20.32 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -5768,7 +5768,7 @@
 				)
 			)
 		)
-		(property "Producent" "gniazdo UHF SO-239 na panel (w obudowie)"
+		(property "Producent" "XINYA R-807 (gniazdo UHF SO-239 na panel, izolacja PS)"
 			(at 20.32 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -5790,7 +5790,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/katalog/?queryPhrase=SO-239"
+		(property "Link" "https://www.tme.eu/pl/details/r-807/zlacza-uhf-i-mini-uhf/xinya-electronics/"
 			(at 20.32 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -5801,7 +5801,7 @@
 				)
 			)
 		)
-		(property "Zakup" "do wyboru; na płytce tylko pola pod kabel (J1) albo nic (J2)"
+		(property "Zakup" "TME: 2618 szt. 2026-12-13; wejście ok. 20 W; izolacja z polistyrenu - lutować krótko"
 			(at 20.32 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -9281,7 +9281,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1210C391KDGACAUTO"
+		(property "MPN" "12107A391JAT2A"
 			(at 180.34 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -9292,7 +9292,7 @@
 				)
 			)
 		)
-		(property "Producent" "KEMET C1210C391KDGACAUTO (390pF C0G 1000V 10% 1210, AEC-Q200)"
+		(property "Producent" "KYOCERA AVX 12107A391JAT2A (390pF C0G 500V 5% 1210)"
 			(at 180.34 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -9314,7 +9314,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C1210C391KDGACAUTO"
+		(property "Link" "https://www.mouser.pl/c/?q=12107A391JAT2A"
 			(at 180.34 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -9325,7 +9325,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 2556 szt. 2026-12-11; w TME 390 pF C0G 1210 >= 500 V brak"
+		(property "Zakup" "Mouser: 1535 szt. 2026-12-13 (rev T8 zamiast KEMET C1210C391KDGACAUTO 1000 V: spec. schematu min. 500 V spełniona); w TME 390 pF C0G 1210 >= 500 V brak"
 			(at 180.34 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -9503,7 +9503,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1210C391KDGACAUTO"
+		(property "MPN" "12107A391JAT2A"
 			(at 180.34 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -9514,7 +9514,7 @@
 				)
 			)
 		)
-		(property "Producent" "KEMET C1210C391KDGACAUTO (390pF C0G 1000V 10% 1210, AEC-Q200)"
+		(property "Producent" "KYOCERA AVX 12107A391JAT2A (390pF C0G 500V 5% 1210)"
 			(at 180.34 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -9536,7 +9536,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C1210C391KDGACAUTO"
+		(property "Link" "https://www.mouser.pl/c/?q=12107A391JAT2A"
 			(at 180.34 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -9547,7 +9547,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 2556 szt. 2026-12-11; w TME 390 pF C0G 1210 >= 500 V brak"
+		(property "Zakup" "Mouser: 1535 szt. 2026-12-13 (rev T8 zamiast KEMET C1210C391KDGACAUTO 1000 V: spec. schematu min. 500 V spełniona); w TME 390 pF C0G 1210 >= 500 V brak"
 			(at 180.34 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -10093,7 +10093,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1206C103JARACTU"
+		(property "MPN" "CC1206KKX7RB103"
 			(at 231.14 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -10104,7 +10104,7 @@
 				)
 			)
 		)
-		(property "Producent" "KEMET C1206C103JARACTU (10nF X7R 250V 5% 1206)"
+		(property "Producent" "Yageo CC1206KKX7RBBB103 (10nF X7R 500V 10% 1206)"
 			(at 231.14 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -10126,7 +10126,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c1206c103jaractu/"
+		(property "Link" "https://www.tme.eu/pl/details/cc1206kkx7rb103/"
 			(at 231.14 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -10137,7 +10137,7 @@
 				)
 			)
 		)
-		(property "Zakup" "TME: 464 szt. 2026-12-11 (zamiast Walsin 1206B103K251CT, brak)"
+		(property "Zakup" "TME: 49520 szt. 2026-12-13 (rev T8 zamiast KEMET C1206C103JARACTU 250 V: taniej, 500 V)"
 			(at 231.14 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -10759,7 +10759,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1206C103JARACTU"
+		(property "MPN" "CC1206KKX7RB103"
 			(at 231.14 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -10770,7 +10770,7 @@
 				)
 			)
 		)
-		(property "Producent" "KEMET C1206C103JARACTU (10nF X7R 250V 5% 1206)"
+		(property "Producent" "Yageo CC1206KKX7RBBB103 (10nF X7R 500V 10% 1206)"
 			(at 231.14 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -10792,7 +10792,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/c1206c103jaractu/"
+		(property "Link" "https://www.tme.eu/pl/details/cc1206kkx7rb103/"
 			(at 231.14 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -10803,7 +10803,7 @@
 				)
 			)
 		)
-		(property "Zakup" "TME: 464 szt. 2026-12-11 (zamiast Walsin 1206B103K251CT, brak)"
+		(property "Zakup" "TME: 49520 szt. 2026-12-13 (rev T8 zamiast KEMET C1206C103JARACTU 250 V: taniej, 500 V)"
 			(at 231.14 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -11806,7 +11806,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 304.8 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11817,7 +11817,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 304.8 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11839,7 +11839,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 304.8 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11850,7 +11850,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 304.8 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11951,7 +11951,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 311.15 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11962,7 +11962,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 311.15 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11984,7 +11984,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 311.15 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11995,7 +11995,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 311.15 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12096,7 +12096,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 317.5 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12107,7 +12107,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 317.5 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12129,7 +12129,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 317.5 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12140,7 +12140,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 317.5 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12241,7 +12241,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 323.85 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12252,7 +12252,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 323.85 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12274,7 +12274,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 323.85 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12285,7 +12285,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 323.85 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12386,7 +12386,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 330.2 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12397,7 +12397,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 330.2 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12419,7 +12419,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 330.2 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12430,7 +12430,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 330.2 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12531,7 +12531,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 336.55 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12542,7 +12542,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 336.55 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12564,7 +12564,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 336.55 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12575,7 +12575,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 336.55 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12676,7 +12676,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 304.8 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12687,7 +12687,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 304.8 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12709,7 +12709,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 304.8 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12720,7 +12720,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 304.8 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12821,7 +12821,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 311.15 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12832,7 +12832,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 311.15 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12854,7 +12854,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 311.15 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12865,7 +12865,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 311.15 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12966,7 +12966,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 317.5 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12977,7 +12977,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 317.5 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12999,7 +12999,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 317.5 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13010,7 +13010,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 317.5 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13111,7 +13111,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 323.85 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13122,7 +13122,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 323.85 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13144,7 +13144,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 323.85 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13155,7 +13155,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 323.85 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13256,7 +13256,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 330.2 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13267,7 +13267,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 330.2 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13289,7 +13289,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 330.2 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13300,7 +13300,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 330.2 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13401,7 +13401,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 336.55 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13412,7 +13412,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 336.55 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13434,7 +13434,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 336.55 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13445,7 +13445,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 336.55 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13546,7 +13546,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 304.8 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13557,7 +13557,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 304.8 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13579,7 +13579,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 304.8 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13590,7 +13590,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 304.8 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13691,7 +13691,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 311.15 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13702,7 +13702,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 311.15 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13724,7 +13724,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 311.15 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13735,7 +13735,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 311.15 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13836,7 +13836,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 317.5 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13847,7 +13847,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 317.5 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13869,7 +13869,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 317.5 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13880,7 +13880,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 317.5 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13981,7 +13981,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 323.85 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13992,7 +13992,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 323.85 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -14014,7 +14014,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 323.85 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -14025,7 +14025,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 323.85 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -14126,7 +14126,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 330.2 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -14137,7 +14137,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 330.2 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -14159,7 +14159,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 330.2 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -14170,7 +14170,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 330.2 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -14271,7 +14271,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 336.55 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -14282,7 +14282,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 336.55 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -14304,7 +14304,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 336.55 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -14315,7 +14315,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 336.55 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -14416,7 +14416,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 304.8 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14427,7 +14427,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 304.8 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14449,7 +14449,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 304.8 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14460,7 +14460,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 304.8 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14561,7 +14561,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 311.15 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14572,7 +14572,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 311.15 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14594,7 +14594,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 311.15 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14605,7 +14605,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 311.15 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14706,7 +14706,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 317.5 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14717,7 +14717,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 317.5 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14739,7 +14739,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 317.5 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14750,7 +14750,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 317.5 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14851,7 +14851,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 323.85 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14862,7 +14862,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 323.85 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14884,7 +14884,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 323.85 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14895,7 +14895,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 323.85 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14996,7 +14996,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 330.2 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -15007,7 +15007,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 330.2 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -15029,7 +15029,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 330.2 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -15040,7 +15040,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 330.2 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -15141,7 +15141,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3225C0G2J103G125AA"
+		(property "MPN" "CC1210JKNPOZBN103"
 			(at 336.55 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -15152,7 +15152,7 @@
 				)
 			)
 		)
-		(property "Producent" "TDK C3225C0G2J103G125AA (10nF C0G 630V 2% 1210)"
+		(property "Producent" "Yageo CC1210JKNPOZBN103 (10nF C0G/NP0 630V 5% 1210)"
 			(at 336.55 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -15174,7 +15174,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.mouser.pl/c/?q=C3225C0G2J103G125AA"
+		(property "Link" "https://www.mouser.pl/c/?q=CC1210JKNPOZBN103"
 			(at 336.55 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -15185,7 +15185,7 @@
 				)
 			)
 		)
-		(property "Zakup" "Mouser: 1558 szt. 2026-12-11; w TME 10nF C0G 630V 1210 brak (TDK ...J125AA = 0 szt.)"
+		(property "Zakup" "Mouser: 7675 szt. 2026-12-13 (rev T8 zamiast TDK C3225C0G2J103G125AA 2 %: ten sam C0G 630 V 1210, 5 % bez znaczenia w blokadzie DC 12x10 nF); w TME 10nF C0G 630V 1210 brak"
 			(at 336.55 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -15435,7 +15435,7 @@
 				)
 			)
 		)
-		(property "MPN" "-"
+		(property "MPN" "UHF-202"
 			(at 383.54 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -15446,7 +15446,7 @@
 				)
 			)
 		)
-		(property "Producent" "gniazdo UHF SO-239 na panel (w obudowie)"
+		(property "Producent" "YIZN H3411 COPPER / UHF-202 (gniazdo UHF SO-239 na panel)"
 			(at 383.54 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -15468,7 +15468,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/katalog/?queryPhrase=SO-239"
+		(property "Link" "https://www.tme.eu/pl/details/uhf-202/zlacza-uhf-i-mini-uhf/yizn/h3411-copper/"
 			(at 383.54 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -15479,7 +15479,7 @@
 				)
 			)
 		)
-		(property "Zakup" "do wyboru; na płytce tylko pola pod kabel (J1) albo nic (J2)"
+		(property "Zakup" "TME: 2376 szt. 2026-12-13; wyjście 600 W: materiału izolacji TME nie podaje - sprawdź (PTFE zalecane)"
 			(at 383.54 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -16318,7 +16318,7 @@
 				)
 			)
 		)
-		(property "MPN" "L7805CD2T"
+		(property "MPN" "MC7805CD2TG"
 			(at 76.2 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -16340,7 +16340,7 @@
 				)
 			)
 		)
-		(property "Producent" "ST L7805CD2T-TR"
+		(property "Producent" "onsemi MC7805CD2TG (7805, 1 A, D2PAK: 1=IN, 2/tab=GND, 3=OUT)"
 			(at 76.2 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -16362,7 +16362,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/l7805cd2t/stabilizatory-napiecia-nieregulowane/stmicroelectronics/l7805cd2t-tr/"
+		(property "Link" "https://www.tme.eu/pl/details/mc7805cd2tg/"
 			(at 76.2 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -16373,7 +16373,7 @@
 				)
 			)
 		)
-		(property "Zakup" "TME: 3243 szt. 2026-12-11"
+		(property "Zakup" "TME: 909 szt. 2026-12-13 (rev T8 zamiast ST L7805CD2T-TR 1,5 A: ten sam D2PAK i pinout, obciążenie ok. 15 mA)"
 			(at 76.2 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -16467,7 +16467,7 @@
 				)
 			)
 		)
-		(property "MPN" "1N4148W-DIO"
+		(property "MPN" "1N4148W-AQ-DIO"
 			(at 76.2 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -16489,7 +16489,7 @@
 				)
 			)
 		)
-		(property "Producent" "Diotec 1N4148W"
+		(property "Producent" "Diotec 1N4148W-AQ (SOD-123F, 100 V, 150 mA, AEC-Q101)"
 			(at 76.2 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -16511,7 +16511,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/1n4148w-dio/diody-uniwersalne-smd/diotec-semiconductor/1n4148w/"
+		(property "Link" "https://www.tme.eu/pl/details/1n4148w-aq-dio/"
 			(at 76.2 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -16522,7 +16522,7 @@
 				)
 			)
 		)
-		(property "Zakup" "TME: 101663 szt. 2026-12-11; sprawdź obudowę SOD-123F"
+		(property "Zakup" "TME: 15452 szt. 2026-12-13 (rev T8 zamiast 1N4148W-DIO: ta sama obudowa SOD-123F; IFSM 1 A zamiast 4 A bez znaczenia)"
 			(at 76.2 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -16624,7 +16624,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0805KRX7R9BB103"
+		(property "MPN" "GRM216R71H103KA01D"
 			(at 83.82 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -16635,7 +16635,7 @@
 				)
 			)
 		)
-		(property "Producent" "Yageo CC0805KRX7R9BB103 (10nF X7R 50V 10% 0805)"
+		(property "Producent" "Murata GRM216R71H103KA01D (10nF X7R 50V 10% 0805)"
 			(at 83.82 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -16657,7 +16657,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/cc0805krx7r9bb103/kondensatory-mlcc-smd/yageo/"
+		(property "Link" "https://www.tme.eu/pl/details/grm216r71h103ka01d/"
 			(at 83.82 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -16668,7 +16668,7 @@
 				)
 			)
 		)
-		(property "Zakup" "na stanie TME 2026-12-10"
+		(property "Zakup" "TME: 15915 szt. 2026-12-13 (rev T8 zamiast Yageo CC0805KRX7R9BB103: te same parametry)"
 			(at 83.82 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -16924,7 +16924,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0805KRX7R9BB103"
+		(property "MPN" "GRM216R71H103KA01D"
 			(at 93.98 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -16935,7 +16935,7 @@
 				)
 			)
 		)
-		(property "Producent" "Yageo CC0805KRX7R9BB103 (10nF X7R 50V 10% 0805)"
+		(property "Producent" "Murata GRM216R71H103KA01D (10nF X7R 50V 10% 0805)"
 			(at 93.98 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -16957,7 +16957,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/cc0805krx7r9bb103/kondensatory-mlcc-smd/yageo/"
+		(property "Link" "https://www.tme.eu/pl/details/grm216r71h103ka01d/"
 			(at 93.98 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -16968,7 +16968,7 @@
 				)
 			)
 		)
-		(property "Zakup" "na stanie TME 2026-12-10"
+		(property "Zakup" "TME: 15915 szt. 2026-12-13 (rev T8 zamiast Yageo CC0805KRX7R9BB103: te same parametry)"
 			(at 93.98 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -17070,7 +17070,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71E106KA12L"
+		(property "MPN" "GRM31CR71E106MA12L"
 			(at 101.6 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -17081,7 +17081,7 @@
 				)
 			)
 		)
-		(property "Producent" "Murata GRM31CR71E106KA12L (10uF X7R 25V 10% 1206)"
+		(property "Producent" "Murata GRM31CR71E106MA12L (10uF X7R 25V 20% 1206)"
 			(at 101.6 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -17103,7 +17103,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/grm31cr71e106ka12l/kondensatory-mlcc-smd/murata/"
+		(property "Link" "https://www.tme.eu/pl/details/grm31cr71e106ma12l/"
 			(at 101.6 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -17114,7 +17114,7 @@
 				)
 			)
 		)
-		(property "Zakup" "na stanie TME 2026-12-10"
+		(property "Zakup" "TME: 3672 szt. 2026-12-13 (rev T8 zamiast ...KA12L 10 %: tolerancja bez znaczenia na wyjściu 7805)"
 			(at 101.6 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -17517,7 +17517,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-0747K"
+		(property "MPN" "CRCW080547K0FKTABC"
 			(at 111.76 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -17528,7 +17528,7 @@
 				)
 			)
 		)
-		(property "Producent" "Yageo RC0805FR-0747KL (47k 1% 0,125 W 0805)"
+		(property "Producent" "Vishay CRCW080547K0FKTABC (47k 1% 0,125 W 0805)"
 			(at 111.76 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -17550,7 +17550,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/rc0805fr-0747k/rezystory-smd/yageo/rc0805fr-0747kl/"
+		(property "Link" "https://www.tme.eu/pl/details/crcw080547k0fktabc/"
 			(at 111.76 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -17561,7 +17561,7 @@
 				)
 			)
 		)
-		(property "Zakup" "na stanie TME 2026-12-10"
+		(property "Zakup" "TME: 109883 szt. 2026-12-13 (rev T8 zamiast Yageo RC0805FR-0747KL: te same parametry)"
 			(at 111.76 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -17663,7 +17663,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0805KRX7R9BB103"
+		(property "MPN" "GRM216R71H103KA01D"
 			(at 121.92 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -17674,7 +17674,7 @@
 				)
 			)
 		)
-		(property "Producent" "Yageo CC0805KRX7R9BB103 (10nF X7R 50V 10% 0805)"
+		(property "Producent" "Murata GRM216R71H103KA01D (10nF X7R 50V 10% 0805)"
 			(at 121.92 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -17696,7 +17696,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/cc0805krx7r9bb103/kondensatory-mlcc-smd/yageo/"
+		(property "Link" "https://www.tme.eu/pl/details/grm216r71h103ka01d/"
 			(at 121.92 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -17707,7 +17707,7 @@
 				)
 			)
 		)
-		(property "Zakup" "na stanie TME 2026-12-10"
+		(property "Zakup" "TME: 15915 szt. 2026-12-13 (rev T8 zamiast Yageo CC0805KRX7R9BB103: te same parametry)"
 			(at 121.92 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -17944,7 +17944,7 @@
 				)
 			)
 		)
-		(property "MPN" "1N4148W-DIO"
+		(property "MPN" "1N4148W-AQ-DIO"
 			(at 129.54 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -17966,7 +17966,7 @@
 				)
 			)
 		)
-		(property "Producent" "Diotec 1N4148W"
+		(property "Producent" "Diotec 1N4148W-AQ (SOD-123F, 100 V, 150 mA, AEC-Q101)"
 			(at 129.54 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -17988,7 +17988,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/1n4148w-dio/diody-uniwersalne-smd/diotec-semiconductor/1n4148w/"
+		(property "Link" "https://www.tme.eu/pl/details/1n4148w-aq-dio/"
 			(at 129.54 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -17999,7 +17999,7 @@
 				)
 			)
 		)
-		(property "Zakup" "TME: 101663 szt. 2026-12-11; sprawdź obudowę SOD-123F"
+		(property "Zakup" "TME: 15452 szt. 2026-12-13 (rev T8 zamiast 1N4148W-DIO: ta sama obudowa SOD-123F; IFSM 1 A zamiast 4 A bez znaczenia)"
 			(at 129.54 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -18236,7 +18236,7 @@
 				)
 			)
 		)
-		(property "MPN" "3269W1102GLF-BOU-0"
+		(property "MPN" "3269W-1-102GLF"
 			(at 152.4 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -18269,7 +18269,7 @@
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 152.4 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -18280,7 +18280,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/3269w1102glf-bou-0/potencjometry-smd-wieloobrotowe/bourns/3269w-1-102glf/"
+		(property "Link" "https://www.mouser.pl/c/?q=3269W-1-102GLF"
 			(at 152.4 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -18291,7 +18291,7 @@
 				)
 			)
 		)
-		(property "Zakup" "TME: 1495 szt. w magazynie zewnętrznym 2026-12-11 (dłuższa dostawa)"
+		(property "Zakup" "Mouser: 1386 szt. 2026-12-13 (rev T8: w TME tylko zamówienie specjalne, min. 27 szt. = 334,53 zł)"
 			(at 152.4 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -18473,7 +18473,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0805KRX7R9BB103"
+		(property "MPN" "GRM216R71H103KA01D"
 			(at 161.29 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -18484,7 +18484,7 @@
 				)
 			)
 		)
-		(property "Producent" "Yageo CC0805KRX7R9BB103 (10nF X7R 50V 10% 0805)"
+		(property "Producent" "Murata GRM216R71H103KA01D (10nF X7R 50V 10% 0805)"
 			(at 161.29 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -18506,7 +18506,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/cc0805krx7r9bb103/kondensatory-mlcc-smd/yageo/"
+		(property "Link" "https://www.tme.eu/pl/details/grm216r71h103ka01d/"
 			(at 161.29 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -18517,7 +18517,7 @@
 				)
 			)
 		)
-		(property "Zakup" "na stanie TME 2026-12-10"
+		(property "Zakup" "TME: 15915 szt. 2026-12-13 (rev T8 zamiast Yageo CC0805KRX7R9BB103: te same parametry)"
 			(at 161.29 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -18831,7 +18831,7 @@
 				)
 			)
 		)
-		(property "MPN" "3269W1102GLF-BOU-0"
+		(property "MPN" "3269W-1-102GLF"
 			(at 185.42 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -18864,7 +18864,7 @@
 				)
 			)
 		)
-		(property "Sklep" "TME"
+		(property "Sklep" "Mouser"
 			(at 185.42 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -18875,7 +18875,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/3269w1102glf-bou-0/potencjometry-smd-wieloobrotowe/bourns/3269w-1-102glf/"
+		(property "Link" "https://www.mouser.pl/c/?q=3269W-1-102GLF"
 			(at 185.42 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -18886,7 +18886,7 @@
 				)
 			)
 		)
-		(property "Zakup" "TME: 1495 szt. w magazynie zewnętrznym 2026-12-11 (dłuższa dostawa)"
+		(property "Zakup" "Mouser: 1386 szt. 2026-12-13 (rev T8: w TME tylko zamówienie specjalne, min. 27 szt. = 334,53 zł)"
 			(at 185.42 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -19068,7 +19068,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0805KRX7R9BB103"
+		(property "MPN" "GRM216R71H103KA01D"
 			(at 194.31 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -19079,7 +19079,7 @@
 				)
 			)
 		)
-		(property "Producent" "Yageo CC0805KRX7R9BB103 (10nF X7R 50V 10% 0805)"
+		(property "Producent" "Murata GRM216R71H103KA01D (10nF X7R 50V 10% 0805)"
 			(at 194.31 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -19101,7 +19101,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/cc0805krx7r9bb103/kondensatory-mlcc-smd/yageo/"
+		(property "Link" "https://www.tme.eu/pl/details/grm216r71h103ka01d/"
 			(at 194.31 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -19112,7 +19112,7 @@
 				)
 			)
 		)
-		(property "Zakup" "na stanie TME 2026-12-10"
+		(property "Zakup" "TME: 15915 szt. 2026-12-13 (rev T8 zamiast Yageo CC0805KRX7R9BB103: te same parametry)"
 			(at 194.31 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -19424,7 +19424,7 @@
 				)
 			)
 		)
-		(property "MPN" "1N4148W-DIO"
+		(property "MPN" "1N4148W-AQ-DIO"
 			(at 39.37 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -19446,7 +19446,7 @@
 				)
 			)
 		)
-		(property "Producent" "Diotec 1N4148W"
+		(property "Producent" "Diotec 1N4148W-AQ (SOD-123F, 100 V, 150 mA, AEC-Q101)"
 			(at 39.37 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -19468,7 +19468,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/1n4148w-dio/diody-uniwersalne-smd/diotec-semiconductor/1n4148w/"
+		(property "Link" "https://www.tme.eu/pl/details/1n4148w-aq-dio/"
 			(at 39.37 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -19479,7 +19479,7 @@
 				)
 			)
 		)
-		(property "Zakup" "TME: 101663 szt. 2026-12-11; sprawdź obudowę SOD-123F"
+		(property "Zakup" "TME: 15452 szt. 2026-12-13 (rev T8 zamiast 1N4148W-DIO: ta sama obudowa SOD-123F; IFSM 1 A zamiast 4 A bez znaczenia)"
 			(at 39.37 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -19807,7 +19807,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-074K7"
+		(property "MPN" "CRCW08054K70FKTABC"
 			(at 27.94 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -19818,7 +19818,7 @@
 				)
 			)
 		)
-		(property "Producent" "Yageo RC0805FR-074K7L (4,7k 1% 0,125 W 0805)"
+		(property "Producent" "Vishay CRCW08054K70FKTABC (4,7k 1% 0,125 W 0805)"
 			(at 27.94 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -19840,7 +19840,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/rc0805fr-074k7/rezystory-smd/yageo/rc0805fr-074k7l/"
+		(property "Link" "https://www.tme.eu/pl/details/crcw08054k70fktabc/"
 			(at 27.94 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -19851,7 +19851,7 @@
 				)
 			)
 		)
-		(property "Zakup" "na stanie TME 2026-12-10"
+		(property "Zakup" "TME: 216917 szt. 2026-12-13 (rev T8 zamiast Yageo RC0805FR-074K7L: te same parametry)"
 			(at 27.94 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -20703,7 +20703,7 @@
 				)
 			)
 		)
-		(property "MPN" "RK73H2ATTD1801F"
+		(property "MPN" "ERA6AEB182V"
 			(at 109.22 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -20714,7 +20714,7 @@
 				)
 			)
 		)
-		(property "Producent" "KOA RK73H2ATTD1801F (1,8k 1% 0,25 W 0805)"
+		(property "Producent" "Panasonic ERA6AEB182V (1,8k 0,1% 0,125 W 0805, cienkowarstwowy)"
 			(at 109.22 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -20736,7 +20736,7 @@
 				)
 			)
 		)
-		(property "Link" "https://www.tme.eu/pl/details/rk73h2attd1801f/"
+		(property "Link" "https://www.tme.eu/pl/details/era6aeb182v/"
 			(at 109.22 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -20747,7 +20747,7 @@
 				)
 			)
 		)
-		(property "Zakup" "TME: 24000 szt. 2026-12-11, min. 10 szt. (zamiast Yageo, min. 100)"
+		(property "Zakup" "TME: 1762 szt. 2026-12-13 (rev T8 zamiast KOA RK73H2ATTD1801F, min. 10 szt.; spec. 0,125 W, LED ok. 2 mA)"
 			(at 109.22 240.03 0)
 			(hide yes)
 			(show_name no)

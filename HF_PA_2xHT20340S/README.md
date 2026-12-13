@@ -1,4 +1,4 @@
-# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. T7)
+# HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. T8)
 
 Schemat w KiCad 10, wierne odwzorowanie odręcznego szkicu. Jedyny dodatek względem szkicu to
 rezystory bramkowe 2×4,7 Ω równolegle przy każdej bramce (R10‖R11, R12‖R13).
@@ -26,6 +26,12 @@ Rev. T1 (2026-12-10): tylko pola zakupowe, bez zmian elektrycznych (netlista ide
   `BOM/HF_PA_2xHT20340S_zakupy.xlsx` z `tools/make_bom_xlsx.py`.
 * Do decyzji: IRF9520NSPBF (Q3) wycofany; PWR220T-20 (R1–R3) nie znaleziony w TME/DigiKey; 390 pF C0G 1210 ≥ 500 V
   (C49/C50) brak w TME; 10 Ω 3 W tylko w 2512 (footprint 2816); C1–C4, C13–C16, R4/R5, R10–R13, R20 brak na stanie TME.
+Rev. T8 (2026-12-13, tylko pola zakupowe schematu; netlista identical, ERC/PCB bez zmian): tańsze zamienniki z
+`review/zamienniki.xls` sprawdzone w TME/Mouser (ocena w `review/log.md`): C14/C16, C17–C40 (Yageo C0G 630 V, Mouser),
+C42–C47, C49/C50 (AVX C0G 500 V), D1–D3, R14, R18, R20, U1 (onsemi MC7805CD2TG), J1 (XINYA R-807); RV1/RV2 do Mouser.
+Arkusz `BOM/HF_PA_2xHT20340S_zakupy.xlsx`: jeden wiersz na część, kolumny Ilość (do zamówienia z minimum i progami
+sklepu), Cena jedn., Cena i Uwaga (wysyłka / zamiennik); ceny w `tools/bom_ceny.py`. Na PCB pola zakupowe
+(iBOM) zaktualizują się po Update PCB from Schematic albo `tools/pcb_fields.py`.
 Rev. T7 (2026-12-12, tylko PCB, `tools/rev_t7_vias.py`, konsultacja Gemini `review/consult_vias.json`): **żadnej przelotki
 w padach SMD**. Q1.2/Q2.2: 4 przelotki z padu źródła → blok 2×2 pod padem (1,7 mm od drenu), kolumna obok padu odsunięta
 do 0,29 mm; R1.2, R3.2, J1.2, T1.2 – przelotki tuż za padem; J6.2 przelotka −0,2 mm. Wpływ na indukcyjność źródła

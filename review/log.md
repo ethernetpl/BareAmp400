@@ -506,3 +506,23 @@ V-004 | minor | częściowo | (85; 140) przy J6.2 → (85; 139,8), tanio. (88; 1
 
 ## PCB rev T7 (2026-12-12, zgoda użytkownika, `tools/rev_t7_vias.py`): przelotki poza padami (rekomendacja A + V-001..V-004)
 22 przelotki przesunięte: Q1.2/Q2.2 blok 2×2 (100,4/101,6; 81,45/82,65 i +40), kolumna x 99,6 → 99,5, R1.2 (61,94; 77,65), R3.2 (85,94; 77,05/78,25), J1.2 (43,5; 95,4), T1.2 (54,15; 112), J6.2 (85; 139,8). DRC 0 / niepołączone 0 / parity tylko T4; brak przelotek w padach SMD; pcb_check_rev_T7.md: OK 17, UWAGA 7, BŁĄD 0 (Q.S: 8 przelotek w 5 mm, najbliższa 2,0 mm).
+
+## Zamienniki BOM (2026-12-13, `review/zamienniki.xls` od Gemini): ocena, schemat rev T8 (tylko pola zakupowe)
+Ceny i stany sprawdzone w przeglądarce (TME, Mouser), zasada użytkownika: tańszy zamiennik zostaje główną pozycją,
+jeśli jest technicznie równy lub lepszy; koszty wysyłki brane pod uwagę. Ceny: `tools/bom_ceny.py`.
+- przyjęta | C14/C16 Yageo CC1206KKX7RBBB103 500 V (1,14 zamiast 1,62 zł).
+- przyjęta | C17–C40 Yageo CC1210JKNPOZBN103 C0G 630 V 1210 5 % (Mouser 44,64 zamiast 90,24 zł).
+- przyjęta | C42/C43/C45–C47 Murata GRM216R71H103KA01D (0,70 zamiast 1,77 zł); C44 GRM31CR71E106MA12L ±20 % (1,70 zamiast 2,01 zł).
+- przyjęta | C49/C50 KYOCERA AVX 12107A391JAT2A C0G 500 V 1210 (Mouser 14,44 zamiast 19,18 zł; schemat: min. 500 V).
+- przyjęta | D1–D3 Diotec 1N4148W-AQ SOD-123F; R14/R18 Vishay CRCW0805; R20 Panasonic ERA6AEB182V (bez minimum 10 szt.).
+- przyjęta | U1 onsemi MC7805CD2TG (D2PAK 1=IN, 2/tab=GND, 3=OUT jak L7805; 1 A przy ok. 15 mA). Wartość symbolu zostaje L7805CD2T.
+- przyjęta | J1 XINYA R-807 (izolacja PS, wejście ok. 20 W); J2 zostaje YIZN UHF-202 (600 W).
+- przyjęta | linka FLRY-B 1,5 mm² na L1/L2 zamiast szpuli drutu (izolacja 60 V nominalnie: sprawdzić temperaturę dławików).
+- odrzucona | C1–C4 z DigiKey: oszczędność 1,76 zł, osobna wysyłka.
+- odrzucona | R2 Ohmite TCH35P24R0JE: oszczędność 1,32 zł, położenie otworu nie sprawdzone w karcie.
+- odrzucona | R10–R13 Yageo RC1206FR-074R7 0,25 W: gorzej niż 0,5 W, a szacunkowo ok. 0,2 W na rezystor przy 30 MHz.
+- odrzucona | RV1/RV2 SR Passives 1806WSMD-1K: rozstaw nóżek 6,7 mm zamiast 4,83 mm (footprint 3269W). Bourns 3269W
+  przeniesiony do Mouser (TME: tylko zamówienie specjalne, minimum 27 szt. = 334,53 zł).
+- odrzucona | RG142 McGill z DigiKey Marketplace: osobna wysyłka, koszt nieznany; zostaje Telegärtner z TME.
+- do użytkownika | kabel 25 Ω T2/T3 jako 2× RG316 równolegle: zmiana budowy linii TLT 600 W.
+- bez zmian (recenzent: brak tańszego, potwierdzone ceną) | C13/C15, C41, C48, J3–J8, L1/L2, Q3, R1/R3, R4–R9, R15–R17, R19, T1–T4.
