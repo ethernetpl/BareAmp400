@@ -22,7 +22,7 @@ Fakty poniżej pochodzą z README.md i BOM projektu. Pola `DO UZUPEŁNIENIA` wyp
 - **Montaż:** od rev L wyłącznie SMD (0805/1206/1210/2512/2816, D²PAK, 3269W, XT60PT-M, jack SJ-3523, JST PH, elektrolit K16) plus Q1/Q2 i R1–R3 w oknach (nóżki lutowane płasko). Montaż ręczny (własny), decyzja użytkownika 2026-12-08.
 
 ## Decyzje podjęte (recenzent nie ponawia ich bez NOWEGO dowodu)
-- **Szkic `main_scheme.jpg` (w paczce) jest schematem głównym i zawsze decyduje** (decyzja użytkownika 2026-12-08).
+- **Szkic `SO6OO_main_scheme.jpg` (w paczce) jest schematem głównym i zawsze decyduje** (decyzja użytkownika 2026-12-08).
   Rozbieżność schematu, BOM, konstrukcji lub płytki ze szkicem jest błędem, chyba że jest wymieniona na tej liście.
 - **Wyjątek: tranzystory.** Szkic narysowano dla MRF300 (MRF300AN/BN mają wersje lustrzane). Projekt używa HT20340S,
   który nie ma wersji lustrzanej, więc Q1 i Q2 mają ten sam symbol i ten sam footprint (G=1, S=2, D=3); Q2 jest tylko

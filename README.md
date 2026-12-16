@@ -1,5 +1,7 @@
 # HF_PA: pętla Claude (senior) + Gemini (junior) dla wzmacniacza 2× HT20340S
 
+> **Pochodzenie projektu:** płytka PCB i cały projekt powstały na bazie schematu krótkofalowca Eugene **SO6OO** (odręczny szkic `main_scheme/SO6OO_main_scheme.jpg`, schemat główny projektu).
+
 Ten folder zawiera projekt KiCad 10 (rev F), generator schematu `hfpa_gen` oraz gotową pętlę recenzji:
 Claude Code projektuje i poprawia, Gemini (Twoje płatne konto Google) recenzuje, aż schemat przejdzie ERC
 i recenzent da wynik `pass`.

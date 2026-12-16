@@ -2,7 +2,7 @@
 
 Generator PCB (`hfpa_pcb/build.py`) jest zamknięty od tagu `handoff-to-user`. Zmiany po przekazaniu (rev M–P) Claude
 wprowadził na prośbę użytkownika skryptami przez API pcbnew (`tools/tlt_rev_m.py`, `tools/rev_n.py`, `tools/rev_o.py`,
-`tools/rev_p.py`), za każdym razem najpierw na kopii projektu. **Szkic `main_scheme/main_scheme.jpg` jest schematem
+`tools/rev_p.py`), za każdym razem najpierw na kopii projektu. **Szkic `main_scheme/SO6OO_main_scheme.jpg` jest schematem
 głównym i zawsze decyduje** (wyjątek: LDMOS, patrz niżej). Historia zmian: README projektu (sekcje Rev. K–P), `review/log.md`.
 
 > **Aktualizacja 2026-12-11 (dla recenzji `pcb`, runda 4):** poniżej stan z chwili przekazania (rev P). Od tego czasu

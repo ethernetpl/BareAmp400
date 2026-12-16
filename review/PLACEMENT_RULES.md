@@ -1,6 +1,6 @@
 # Wytyczne rozmieszczenia elementów: HF_PA_2xHT20340S (od rev F, stan rev P)
 
-> **Stan rev P (2026-12-08):** szkic `main_scheme/main_scheme.jpg` zawsze decyduje; zatwierdzone odstępstwa w
+> **Stan rev P (2026-12-08):** szkic `main_scheme/SO6OO_main_scheme.jpg` zawsze decyduje; zatwierdzone odstępstwa w
 > `review/BRIEF.md` („Decyzje podjęte”), opis aktualnej płytki w `review/HANDOFF.md`. Poniższe wytyczne poprawiono do rev P.
 
 Dokument dla Claude'a (rozmieszcza) i dla recenzenta Gemini (ocenia). Wytyczne wynikają z README projektu, BOM,

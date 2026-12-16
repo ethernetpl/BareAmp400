@@ -115,7 +115,7 @@ C4 = s.part('C', 'C?', '10n', XR, 31.5, fp=FP_C1206, Spec='C0G 100 V')
 R6 = s.part('R', 'R?', '10', XR, 34.5, fp=FP_2816, Spec='3 W 2816 grubowarstwowy')
 R7 = s.part('R', 'R?', '10', XR, 41.5, fp=FP_2816, Spec='3 W 2816 grubowarstwowy')
 C5 = s.part('C', 'C?', '10n', XR, 44.5, fp=FP_C1206, Spec='C0G 100 V')
-# rev N: srodek lancucha do masy, jak na szkicu main_scheme.jpg (symbol masy miedzy 10 ohm)
+# rev N: srodek lancucha do masy, jak na szkicu SO6OO_main_scheme.jpg (symbol masy miedzy 10 ohm)
 _rm = (R6.p('2')[0], round((R6.p('2')[1] + R7.p('1')[1]) / 2 / U) * U)
 s.wire(R6.p('2'), _rm, R7.p('1'))
 s.wire(_rm, (_rm[0] + 2 * U, _rm[1])); s.gnd((_rm[0] + 2 * U, _rm[1]))
@@ -220,7 +220,7 @@ s.text('UWAGA: tylko JEDEN zasilacz 50 V.\nDreny Q1/Q2 są zwarte DC przez T2/T3
 # ======================================================================= OUTPUT TLT 1:4 (Guanella, 2 lines)
 XT = 110
 T2 = s.part('TLT_Line', 'T?', 'TLT 1:4 linia 1', XT, 26, fp=FP_CORE_G,
-            Spec='3 zw. kabla 25 ohm PTFE (RG316-25) przez parę rdzeni Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm) obok siebie, jak dwuotworowy; wg szkicu main_scheme.jpg (rev N); Guanella 1:4: wejścia równolegle, wyjścia szeregowo',
+            Spec='3 zw. kabla 25 ohm PTFE (RG316-25) przez parę rdzeni Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm) obok siebie, jak dwuotworowy; wg szkicu SO6OO_main_scheme.jpg (rev N); Guanella 1:4: wejścia równolegle, wyjścia szeregowo',
             MPN='nawijany')
 T3 = s.part('TLT_Line', 'T?', 'TLT 1:4 linia 2', XT, 50, fp=FP_CORE_D, Spec='jak T2', MPN='nawijany')
 fpos(T3, (XT, 47.4, 0, None), (XT, 53.4, 0, None))
@@ -255,7 +255,7 @@ s.label('OUT_B', (XC * U, 44 * U))
 s.text('BLOKADA DC\n%s-%s, %s-%s:\n10 nF C0G 630 V' % (bank[0], bank[11], bank[12], bank[23]), 117, 19, 1.1, True)
 
 T4 = s.part('TLT_Line', 'T?', 'Balun 1:1', 137, 38, fp=FP_BALUN,
-            Spec='3 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) jeden nad drugim; wg szkicu main_scheme.jpg (rev N-P; Forte: 2 zw.); wyjście (piny 2/4) kablem wprost do gniazda J2 na panelu', MPN='nawijany')
+            Spec='3 zw. kabla koncentrycznego PTFE 50 ohm (RG142/RG303) przez 2 rdzenie Fair-Rite 2643102002 (mat. 43) jeden nad drugim; wg szkicu SO6OO_main_scheme.jpg (rev N-P; Forte: 2 zw.); wyjście (piny 2/4) kablem wprost do gniazda J2 na panelu', MPN='nawijany')
 fpos(T4, (137, 34.6, 0, None), (137, 41.6, 0, None))
 s.wire((XC * U, 37 * U), T4.p('1'))
 s.wire((XC * U, 39 * U), T4.p('3'))

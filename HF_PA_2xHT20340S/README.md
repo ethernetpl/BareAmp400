@@ -1,5 +1,7 @@
 # HF_PA_2xHT20340S – wzmacniacz KF push-pull 2× HT20340S (rev. T8)
 
+> **Pochodzenie projektu:** płytka PCB i cały projekt powstały na bazie schematu krótkofalowca Eugene **SO6OO** (odręczny szkic `main_scheme/SO6OO_main_scheme.jpg`, schemat główny projektu).
+
 Schemat w KiCad 10, wierne odwzorowanie odręcznego szkicu. Jedyny dodatek względem szkicu to
 rezystory bramkowe 2×4,7 Ω równolegle przy każdej bramce (R10‖R11, R12‖R13).
 
@@ -184,7 +186,7 @@ Rev. D względem rev. C (po recenzji), netlista bez zmian, 31 sieci:
   po „Update footprints from library” uruchom skrypt ponownie). Render: `review/render_3d_wejscie_bias.png`.
 * Zmiany PCB: `tools/rev_o.py`. ERC 0, DRC 0 błędów, parity 0, pcb_check bez błędów (`review/pcb_check_rev_O.md`).
 
-## Rev. N (2026-12-08, decyzje użytkownika: szkic `main_scheme/main_scheme.jpg` zawsze decyduje)
+## Rev. N (2026-12-08, decyzje użytkownika: szkic `main_scheme/SO6OO_main_scheme.jpg` zawsze decyduje)
 Szkic narysowano dla MRF300; projekt używa HT20340S z jednym footprintem dla Q1/Q2 (bez wersji lustrzanej), więc
 niewielka asymetria miedzi drenów przy C49/C50 i oknie Q2 jest zaakceptowana.
 * **Środek łańcucha C3–R6–R7–C4 do masy**, jak na szkicu (symbol masy między 10 Ω, ten sam co przy źródłach).
@@ -202,7 +204,7 @@ niewielka asymetria miedzi drenów przy C49/C50 i oknie Q2 jest zaakceptowana.
 
 ## Rev. M (2026-12-08, TLT 1:4 wykonany jak na szkicu i w Forte 600)
 Schemat elektrycznie bez zmian (netlista identyczna, ERC 0). Zmienione tylko footprinty T2/T3 i sekcja drenów na PCB.
-* Szkic `main_scheme/main_scheme.jpg` i Forte (`TLT_Trafo`: jeden pad na dren po obu stronach osi, rys. 2.35d pracy
+* Szkic `main_scheme/SO6OO_main_scheme.jpg` i Forte (`TLT_Trafo`: jeden pad na dren po obu stronach osi, rys. 2.35d pracy
   „Optimization HF amplifier TLT”) prowadzą końce kabli obu linii do środka, między rdzenie. Rev K–L miały pady na
   środku każdego rdzenia (40 mm od siebie): kolejność A, B, A, B wymuszała obejście padu T3.3 przez gałąź D_B i
   asymetrię dróg drenowych (13 kw | 8 kw miedzi, potem objazd D_A, wariant C).

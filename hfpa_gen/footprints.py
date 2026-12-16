@@ -93,14 +93,14 @@ def write_all(d):
             notes=[('1', -22, -7.2), ('3', -22, 7.2), ('2', 22, -7.2), ('4', 22, 7.2)],
             fab=[(-14.3, -12.95, 14.3, 12.95)]),
         # rev N (szkic decyduje): T2/T3 - kazda linia przez PARE tulei Fair-Rite 2643102002 (OD 25,9 x dl. 28,6 mm)
-        # obok siebie jak rdzen dwuotworowy, 3 zw. (szkic main_scheme.jpg). Osie tulei prostopadle do osi plytki (Y),
+        # obok siebie jak rdzen dwuotworowy, 3 zw. (szkic SO6OO_main_scheme.jpg). Osie tulei prostopadle do osi plytki (Y),
         # oba konce kabla wychodza z blizszego czola (od strony osi plytki): wejscie z lewego otworu, wyjscie z prawego;
         # petle na dalszym czole. Pady jak w rev M (pas miedzy T2 i T3): D_A nad osia, D_B pod osia, konce kabli T2 i T3
         # krzyzuja sie w powietrzu. Gorny = T2 (tuleje nad osia), dolny = T3 (lustro, 1<->3 i 2<->4 zamienione).
         **{n: _fp(
             n, 'Linia koncentryczna TLT 1:4 (Guanella): 3 zw. przez parę tulei Fair-Rite 2643102002 (mat. 43, OD 25,9 x '
             'ID 12,8 x dł. 28,6 mm) obok siebie, jak rdzeń dwuotworowy, osie tulei prostopadle do osi płytki (szkic '
-            'main_scheme.jpg, rev N). Oba końce kabla z bliższego czoła: wejście z lewego otworu, wyjście z prawego; '
+            'SO6OO_main_scheme.jpg, rev N). Oba końce kabla z bliższego czoła: wejście z lewego otworu, wyjście z prawego; '
             'pętle na dalszym czole (rezerwacja 4,4 mm). Pady D_A (pin 1 obu linii) nad osią, D_B (pin 3) pod osią, '
             'końce kabli T2 i T3 krzyżują się w powietrzu (koszulka). 1-2 = żyła, 3-4 = ekran. ' + d,
             'coax tlt guanella binocular ferrite cores pads 2643102002',
@@ -136,7 +136,7 @@ def write_all(d):
         # 3 zw. RG142; oba konce kabla z lewego czola: poczatek (gorny otwor) -> pady 1/3 po lewej (OUT_A/OUT_B, symetrycznie
         # wokol osi), koniec (dolny otwor) -> kabel owija dolny rdzen i idzie wprost do gniazda J2 (rev P, jak na szkicu).
         'Coax_Balun_2x2643102002_Osiowy': _fp(
-            'Coax_Balun_2x2643102002_Osiowy', 'Balun 1:1 wg szkicu main_scheme.jpg: 3 zw. kabla PTFE 50 ohm (RG142/RG303) przez '
+            'Coax_Balun_2x2643102002_Osiowy', 'Balun 1:1 wg szkicu SO6OO_main_scheme.jpg: 3 zw. kabla PTFE 50 ohm (RG142/RG303) przez '
             '2 rdzenie Fair-Rite 2643102002 (mat. 43, OD 25,9 x dł. 28,6 mm) jeden nad drugim, osie wzdłuż X, środek na osi '
             'płytki. Oba końce kabla z lewego czoła: początek z górnego otworu -> pady 1 (żyła) / 3 (ekran) po lewej; koniec '
             'z dolnego otworu (piny 2/4) -> kabel owija dolny rdzeń (rezerwacja do y +32) i biegnie do prawej krawędzi płytki, '
