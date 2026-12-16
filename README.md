@@ -1,6 +1,6 @@
-# BareAmp400 / HF_PA: wzmacniacz KF push-pull 2× HT20340S (ok. 600 W, +50 V)
+# BareAmp400 / HF_PA: wzmacniacz KF push-pull 2× HT20340S (ok. 400 W, +50 V)
 
-Otwarty projekt wzmacniacza mocy KF (push-pull, 2× LDMOS HT20340S, ok. 600 W wyjścia, zasilanie +50 V):
+Otwarty projekt wzmacniacza mocy KF (push-pull, 2× LDMOS HT20340S, ok. 400 W wyjścia, zasilanie +50 V):
 schemat i płytka PCB w KiCad 10, generator schematu w Pythonie, BOM z zamiennikami oraz opis procesu projektowania.
 
 ## Pochodzenie
@@ -23,7 +23,7 @@ projektowanie i poprawki) oraz **Gemini** (Google; niezależna recenzja). Opis t
 
 > Projekt przeszedł ERC/DRC i recenzje, ale nie był sprawdzony w działaniu i wymaga weryfikacji. Należy go traktować
 > jako punkt wyjścia, a nie gotowy, sprawdzony układ. Przed zamówieniem płytek i pierwszym włączeniem konieczny jest
-> niezależny przegląd: to układ 600 W na 50 V, a błąd kosztuje tranzystory i może być niebezpieczny.
+> niezależny przegląd: to układ 400 W na 50 V, a błąd kosztuje tranzystory i może być niebezpieczny.
 
 ## Licencja
 
@@ -242,7 +242,7 @@ JSON) jako `review\findings_roundN.json`.
   zapisane w `CLAUDE.md` i `review\BRIEF.md`; Claude i Gemini nie zmieniają ich bez nowego dowodu.
 * **Prywatność.** Do Gemini trafia tylko zawartość `review\pack\` i `review\datasheets\`.
 * **To pomoc, nie certyfikat.** ERC, DRC i dwa modele AI nie wyłapią wszystkich błędów. Przed zamówieniem płytek i
-  pierwszym włączeniem 50 V wymagany jest niezależny przegląd; to układ 600 W.
+  pierwszym włączeniem 50 V wymagany jest niezależny przegląd; to układ 400 W.
 
 ## 9. Rozmieszczenie elementów na PCB: Claude rozmieszcza, Gemini recenzuje
 
@@ -263,7 +263,7 @@ rozpraszacz miedziany, radiator, obudowa, otwory montażowe. Bez tych danych Cla
 **Ważne:**
 * Plik PCB jest wynikiem generatora do chwili rozpoczęcia ręcznego routingu. Potem generator jest zamknięty
   (nadpisałby ręczne zmiany).
-* Rozmieszczenie 600 W / 50 V / RF zawsze wymaga przeglądu w KiCadzie. Gemini ocenia to, co da się
+* Rozmieszczenie 400 W / 50 V / RF zawsze wymaga przeglądu w KiCadzie. Gemini ocenia to, co da się
   zmierzyć z pozycji i renderów, a nie zachowanie układu w pracy.
 
 ## 10. Kolejne etapy
@@ -271,6 +271,6 @@ rozpraszacz miedziany, radiator, obudowa, otwory montażowe. Bez tych danych Cla
 * Kolejność etapów: `sch` → `fp` → `place` → `route` → ręczne poprawki → `pcb` (recenzja poprawionej wersji).
   Projekt jest obecnie na etapie `pcb`: komenda `/pcb-loop pcb B` robi DRC, rendery i recenzję Gemini; pliku PCB
   nie zmienia, tylko zwraca listę poprawek do wykonania w KiCadzie.
-* Gerbery i zamówienie dopiero po niezależnym przeglądzie. To układ 600 W na 50 V.
+* Gerbery i zamówienie dopiero po niezależnym przeglądzie. To układ 400 W na 50 V.
 * Po utworzeniu PCB każda zmiana schematu przez generator wymaga w KiCadzie *Tools → Update PCB from Schematic*
   i sprawdzenia listy zmian w oknie aktualizacji.
